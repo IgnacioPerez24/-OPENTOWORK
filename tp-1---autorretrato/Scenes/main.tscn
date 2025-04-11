@@ -1,0 +1,27 @@
+[gd_scene load_steps=4 format=3 uid="uid://dmcnfvkkakhwe"]
+
+[ext_resource type="Script" uid="uid://ctqh4sy5medfd" path="res://Scripts/main.gd" id="1_jjgbg"]
+[ext_resource type="PackedScene" uid="uid://ccfrwwaow7bu8" path="res://Scenes/DialogueManager.tscn" id="2_bo1nx"]
+[ext_resource type="PackedScene" uid="uid://c20dksb60w2n8" path="res://Scenes/transitioner.tscn" id="3_8gbba"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_jjgbg")
+
+[node name="DialogueManager" parent="." instance=ExtResource("2_bo1nx")]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+offset_left = 582.0
+offset_top = 645.0
+offset_right = 582.0
+offset_bottom = 645.0
+grow_vertical = 0
+size_flags_horizontal = 4
+
+[node name="Transitioner" parent="." instance=ExtResource("3_8gbba")]
+visible = false
+offset_left = 614.0
+offset_top = 370.0
+offset_right = 614.0
+offset_bottom = 370.0
