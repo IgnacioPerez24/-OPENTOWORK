@@ -1,0 +1,106 @@
+extends CharacterBody2D
+
+@export var speed = 250
+@export var friction = 1
+@export var acceleration = 0.5
+
+@onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
+
+var current_anim = ""
+var last_direction = Vector2.RIGHT  
+
+func get_input() -> Vector2:
+	var input = Vector2()
+	if Input.is_action_pressed("player_right"):
+		input.x += 1
+	if Input.is_action_pressed("player_left"):
+		input.x -= 1
+	if Input.is_action_pressed("player_down"):
+		input.y += 1
+	if Input.is_action_pressed("player_up"):
+		input.y -= 1
+	return input
+
+func _process(delta):
+	var direction = get_input()
+
+	if direction.length() > 0:
+		velocity = velocity.lerp(direction.normalized() * speed, acceleration)
+		last_direction = direction.normalized()
+		play_direction_animation(last_direction)
+	else:
+		velocity = velocity.lerp(Vector2.ZERO, friction)
+		play_idle_animation()
+	
+	move_and_slide()
+
+func play_direction_animation(direction: Vector2) -> void:
+	direction = direction.normalized()
+	var new_anim = ""
+	var flip = false
+
+	if abs(direction.x) > 0.5 and abs(direction.y) <= 0.5:
+		new_anim = "walk"
+		flip = direction.x < 0
+
+	elif direction.x > 0.5 and direction.y < -0.5:
+		new_anim = "walk-ne"
+		flip = true
+	elif direction.x < -0.5 and direction.y < -0.5:
+		new_anim = "walk-ne"
+		flip = false
+
+	elif direction.x > 0.5 and direction.y > 0.5:
+		new_anim = "walk-se"
+		flip = false
+	elif direction.x < -0.5 and direction.y > 0.5:
+		new_anim = "walk-se"
+		flip = true
+
+	elif direction.y < -0.5:
+		new_anim = "walk-n"
+		flip = false
+	elif direction.y > 0.5:
+		new_anim = "walk-s"
+		flip = false
+
+	if animated_sprite.animation != new_anim or !animated_sprite.is_playing():
+		animated_sprite.play(new_anim)
+
+	animated_sprite.flip_h = flip
+	current_anim = new_anim
+
+func play_idle_animation():
+	var idle_anim = ""
+	var flip = false
+	var dir = last_direction
+
+	if abs(dir.x) > 0.5 and abs(dir.y) <= 0.5:
+		idle_anim = "idle"
+		flip = dir.x < 0
+	elif dir.x > 0.5 and dir.y < -0.5:
+		idle_anim = "idle-ne"
+		flip = false
+	elif dir.x < -0.5 and dir.y < -0.5:
+		idle_anim = "idle-ne"
+		flip = true
+	elif dir.x > 0.5 and dir.y > 0.5:
+		idle_anim = "idle-se"
+		flip = false
+	elif dir.x < -0.5 and dir.y > 0.5:
+		idle_anim = "idle-se"
+		flip = true
+	elif dir.y < -0.5:
+		idle_anim = "idle-n"
+		flip = false
+	elif dir.y > 0.5:
+		idle_anim = "idle-s"
+		flip = false
+	else:
+		idle_anim = "idle"
+
+	if animated_sprite.animation != idle_anim or !animated_sprite.is_playing():
+		animated_sprite.play(idle_anim)
+
+	animated_sprite.flip_h = flip
+	current_anim = idle_anim

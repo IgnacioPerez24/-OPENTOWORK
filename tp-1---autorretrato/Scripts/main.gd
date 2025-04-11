@@ -1,9 +1,12 @@
 extends Node2D
 
-const ICON = preload("res://icon.svg")
+const PLAYER_ICON = preload("res://Sprites/Icons/Player_icon.png")
+
+var dialogues : Array[Dialogue] = [
+]
 
 func _ready() -> void:
 	
-	var dialogue : Dialogue = Dialogue.new("HOlaaa" , 10, ICON)
+	var dialogue : Dialogue = Dialogue.new("HOlaaa" , 10, PLAYER_ICON , true)
 	
-	GAME_MANAGER.dialogue_manager.Put_One_Dialogue(dialogue, 1)
+	GAME_MANAGER.dialogue_manager.Put_One_Dialogue(dialogue, 0.1)

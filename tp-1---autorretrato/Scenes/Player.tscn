@@ -1,0 +1,22 @@
+[gd_scene load_steps=4 format=3 uid="uid://sbd7vtc8660i"]
+
+[ext_resource type="SpriteFrames" uid="uid://djhe6mtewu5al" path="res://Sprites/Player/sunnyside_world_chatacter_anim_human_v1.0.res" id="1_kyqiw"]
+[ext_resource type="Script" uid="uid://c31sreu0ijdyh" path="res://Scripts/Player Scripts/Player.gd" id="2_gntrk"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_rpqav"]
+radius = 6.0
+height = 18.0
+
+[node name="Player" type="CharacterBody2D"]
+scale = Vector2(1.01232, 1.02371)
+script = ExtResource("2_gntrk")
+speed = 200
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -2)
+shape = SubResource("CapsuleShape2D_rpqav")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = ExtResource("1_kyqiw")
+animation = &"walk-se"
+frame_progress = 0.361582

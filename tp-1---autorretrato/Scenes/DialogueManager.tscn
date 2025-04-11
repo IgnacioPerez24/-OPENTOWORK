@@ -1,7 +1,11 @@
-[gd_scene load_steps=3 format=3 uid="uid://ccfrwwaow7bu8"]
+[gd_scene load_steps=5 format=3 uid="uid://ccfrwwaow7bu8"]
 
 [ext_resource type="Script" uid="uid://dkx8dj6lxwig4" path="res://Scripts/Dialogue_Manager.gd" id="1_v0m8h"]
+[ext_resource type="Texture2D" uid="uid://crruw865tovg0" path="res://Sprites/Icons/Text_Background.png" id="3_efesr"]
 [ext_resource type="Texture2D" uid="uid://hy7v372d8sjb" path="res://icon.svg" id="3_xqcfr"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6vqd0"]
+texture = ExtResource("3_efesr")
 
 [node name="DialogueManager" type="Control"]
 layout_mode = 3
@@ -11,6 +15,15 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_v0m8h")
+
+[node name="PanelContainer2" type="PanelContainer" parent="."]
+layout_mode = 2
+offset_left = 548.0
+offset_top = 578.0
+offset_right = 548.0
+offset_bottom = 618.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="HBoxContainer" type="HBoxContainer" parent="."]
 layout_mode = 1
@@ -25,6 +38,7 @@ offset_right = 20.0
 offset_bottom = -30.0
 grow_horizontal = 2
 grow_vertical = 0
+theme_override_constants/separation = 0
 alignment = 1
 
 [node name="TextureRect" type="TextureRect" parent="HBoxContainer"]
@@ -35,6 +49,7 @@ expand_mode = 2
 [node name="PanelContainer" type="PanelContainer" parent="HBoxContainer"]
 clip_contents = true
 layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_6vqd0")
 
 [node name="MarginContainer" type="MarginContainer" parent="HBoxContainer/PanelContainer"]
 layout_mode = 2
@@ -50,7 +65,7 @@ size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_font_sizes/normal_font_size = 36
 bbcode_enabled = true
-text = "Holasdssssssssssssssssssssssssssssssssssssssssssss"
+text = "fff"
 fit_content = true
 scroll_active = false
 autowrap_mode = 0

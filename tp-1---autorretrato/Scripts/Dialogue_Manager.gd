@@ -14,12 +14,6 @@ var OnDialogue : bool = false
 signal LargeDialogueFinished
 signal OneDialogueFinished
 
-#IMAGENES DIALOGOS
-var fairy_texture : Texture2D = preload("res://icon.svg")
-var girl_texture : Texture2D = preload("res://icon.svg")
-var final_girl_texture : Texture2D = preload("res://icon.svg")
-var cat_texture : Texture2D = preload("res://icon.svg")
-var mom_texture : Texture2D = preload("res://icon.svg")
 
 func _ready() -> void:
 	h_box_container.hide()
@@ -60,6 +54,7 @@ func Put_One_Dialogue(dialogue: Dialogue, time_in : float):
 		rich_text_label.text = dialogue.text
 		h_box_container.show()
 		if dialogue.text == "": h_box_container.hide()
+		texture_rect.texture = dialogue.image
 		var tween : Tween = create_tween().set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_LINEAR)
 		if dialogue.Typing_Active:
 			tween.tween_property(rich_text_label,"visible_ratio",1,dialogue.Time_To_Out/dialogue.Typing_Speed)
