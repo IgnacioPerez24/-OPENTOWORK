@@ -1,0 +1,14 @@
+[remap]
+
+importer="aseprite_wizard.plugin.noop"
+type="PackedDataContainer"
+uid="uid://cbsu2h7puaooe"
+path="res://.godot/imported/left_tex.aseprite-d256820ad14a816adcd343cc8af20cc8.res"
+
+[deps]
+
+source_file="res://Sprites/Icons/left_tex.aseprite"
+dest_files=["res://.godot/imported/left_tex.aseprite-d256820ad14a816adcd343cc8af20cc8.res"]
+
+[params]
+
