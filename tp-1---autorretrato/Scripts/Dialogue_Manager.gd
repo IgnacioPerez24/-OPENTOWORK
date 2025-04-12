@@ -1,69 +1,125 @@
 extends Control
 
-#https://docs.godotengine.org/en/stable/tutorials/ui/bbcode_in_richtextlabel.html
 class_name Dialogue_Manager
 
 var rnd : RandomNumberGenerator = RandomNumberGenerator.new()
 
-@onready var rich_text_label: RichTextLabel = $HBoxContainer/PanelContainer/MarginContainer/RichTextLabel
+@onready var rich_text_label: RichTextLabel = $HBoxContainer/PanelContainer/MarginContainer/HBoxContainer/RichTextLabel
 @onready var h_box_container: HBoxContainer = $HBoxContainer
 @onready var texture_rect: TextureRect = $HBoxContainer/TextureRect
+@onready var confirm_texture: TextureRect = $"HBoxContainer/PanelContainer/MarginContainer/HBoxContainer/Confirm Texture"
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
 
 var OnDialogue : bool = false
+var DialogueEnded : bool = false
+var is_typing: bool = false
+var skip_typing: bool = false
 
 signal LargeDialogueFinished
 signal OneDialogueFinished
-
 
 func _ready() -> void:
 	h_box_container.hide()
 	rich_text_label.visible_characters = 1
 	GAME_MANAGER.dialogue_manager = self
+	animation_player.play("Confirm texture idle")
+
 func _process(delta: float) -> void:
 	pass
 	
-func Put_Dialogue(dialogues: Array[Dialogue], time_in : float):
-	if dialogues and !OnDialogue:
+func Put_Dialogue(dialogues: Array[Dialogue], time_in: float):
+	if dialogues and not OnDialogue:
 		await get_tree().create_timer(time_in).timeout
 		OnDialogue = true
+
 		for dialogue in dialogues:
+			DialogueEnded = false
+			skip_typing = false
+			is_typing = false
+			confirm_texture.hide()  # Ocultamos al inicio
+
 			rich_text_label.text = dialogue.text
-			#rich_text_label.visible_characters = 1000
+			rich_text_label.visible_ratio = 0
 			h_box_container.show()
-			if dialogue.text == "": h_box_container.hide()
+
+			if dialogue.text == "":
+				h_box_container.hide()
+
 			if dialogue.image != null:
 				texture_rect.texture = dialogue.image
 				texture_rect.show()
-			else: texture_rect.hide()
-			
-			var tween : Tween = create_tween().set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_LINEAR)
+			else:
+				texture_rect.hide()
+
 			if dialogue.Typing_Active:
-				tween.tween_property(rich_text_label,"visible_ratio",1,dialogue.Time_To_Out/dialogue.Typing_Speed)
-			else: 
+				is_typing = true
+				var tween := create_tween().set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_LINEAR)
+				tween.tween_property(rich_text_label, "visible_ratio", 1, dialogue.Time_To_Out / dialogue.Typing_Speed)
+
+				while tween.is_running():
+					if skip_typing:
+						tween.kill()
+						rich_text_label.visible_ratio = 1
+						break
+					await get_tree().process_frame
+				is_typing = false
+			else:
 				rich_text_label.visible_ratio = 1
-				
-			await get_tree().create_timer(dialogue.Time_To_Out).timeout
+
+			confirm_texture.show()  # Mostramos al finalizar
+
+			# Esperamos a que el jugador presione para continuar
+			DialogueEnded = true
+			while DialogueEnded:
+				await get_tree().process_frame
+
+			confirm_texture.hide()  # Lo ocultamos antes de pasar al siguiente
 			OneDialogueFinished.emit()
+
 		h_box_container.hide()
 		OnDialogue = false
-		LargeDialogueFinished.emit()	
-func Put_One_Dialogue(dialogue: Dialogue, time_in : float):
-	if dialogue != null and !OnDialogue:
+		LargeDialogueFinished.emit()
+
+
+func Put_One_Dialogue(dialogue: Dialogue, time_in: float) -> void:
+	if dialogue != null and not OnDialogue:
 		await get_tree().create_timer(time_in).timeout
 		OnDialogue = true
+		DialogueEnded = false
+		skip_typing = false
+		is_typing = false
+		confirm_texture.hide()  # Ocultamos al inicio
+
 		rich_text_label.text = dialogue.text
+		rich_text_label.visible_ratio = 0
 		h_box_container.show()
-		if dialogue.text == "": h_box_container.hide()
-		texture_rect.texture = dialogue.image
-		var tween : Tween = create_tween().set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_LINEAR)
+
+		if dialogue.text == "":
+			h_box_container.hide()
+
+		if dialogue.image != null:
+			texture_rect.texture = dialogue.image
+			texture_rect.show()
+		else:
+			texture_rect.hide()
+
 		if dialogue.Typing_Active:
-			tween.tween_property(rich_text_label,"visible_ratio",1,dialogue.Time_To_Out/dialogue.Typing_Speed)
-		else: 
+			is_typing = true
+			var tween := create_tween().set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_LINEAR)
+			tween.tween_property(rich_text_label, "visible_ratio", 1, dialogue.Time_To_Out / dialogue.Typing_Speed)
+
+			while tween.is_running():
+				if skip_typing:
+					tween.kill()
+					rich_text_label.visible_ratio = 1
+					break
+				await get_tree().process_frame
+			is_typing = false
+		else:
 			rich_text_label.visible_ratio = 1
-		await get_tree().create_timer(dialogue.Time_To_Out).timeout
-		OnDialogue = false
-		OneDialogueFinished.emit()
-		h_box_container.hide()
+
+		confirm_texture.show()  # Mostramos al finalizar
+		DialogueEnded = true
 func Put_Random_Dialogue(large_dialogues : Array,time_in : float):
 	randomize()
 	var n : int = rnd.randi_range(0,large_dialogues.size()-1)
@@ -71,7 +127,16 @@ func Put_Random_Dialogue(large_dialogues : Array,time_in : float):
 func Put_One_Random_Dialogue(dialogues: Array[Dialogue],time_in : float):
 	randomize()
 	var n : int = rnd.randi_range(0,dialogues.size()-1)
-	Put_One_Dialogue(dialogues[n],time_in)	
+	Put_One_Dialogue(dialogues[n],time_in)
+
+func _input(event: InputEvent) -> void:
+	if Input.is_action_just_pressed("ui_accept") and OnDialogue:
+		if is_typing:
+			skip_typing = true
+		elif DialogueEnded:
+			DialogueEnded = false  # Esto hace que se salga del `while` en el diálogo
+			# No escondemos el h_box acá, porque se oculta al final del diálogo o en OneDialogueFinished
+
 
 ### BBCode Help
 #BOLD [b]{text}[/b]

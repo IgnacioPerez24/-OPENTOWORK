@@ -1,11 +1,57 @@
-[gd_scene load_steps=5 format=3 uid="uid://ccfrwwaow7bu8"]
+[gd_scene load_steps=15 format=3 uid="uid://ccfrwwaow7bu8"]
 
 [ext_resource type="Script" uid="uid://dkx8dj6lxwig4" path="res://Scripts/Dialogue_Manager.gd" id="1_v0m8h"]
 [ext_resource type="Texture2D" uid="uid://crruw865tovg0" path="res://Sprites/Icons/Text_Background.png" id="3_efesr"]
 [ext_resource type="Texture2D" uid="uid://hy7v372d8sjb" path="res://icon.svg" id="3_xqcfr"]
+[ext_resource type="Texture2D" uid="uid://3xu34sll4cux" path="res://Sprites/Icons/confirmation texture.png" id="4_6vqd0"]
+[ext_resource type="Texture2D" uid="uid://is8cmd1jki8h" path="res://Sprites/Icons/Confirmation texture/confirmation texture2.png" id="5_xh647"]
+[ext_resource type="Texture2D" uid="uid://bmnjf0cf4ox4p" path="res://Sprites/Icons/Confirmation texture/confirmation texture3.png" id="6_supwe"]
+[ext_resource type="Texture2D" uid="uid://cku2smoxq72eq" path="res://Sprites/Icons/Confirmation texture/confirmation texture4.png" id="7_aaewa"]
+[ext_resource type="Texture2D" uid="uid://dicxgyxt0ks1k" path="res://Sprites/Icons/Confirmation texture/confirmation texture5.png" id="8_1c28u"]
+[ext_resource type="Texture2D" uid="uid://w085ds1d4ena" path="res://Sprites/Icons/Confirmation texture/confirmation texture6.png" id="9_iwaar"]
+[ext_resource type="Texture2D" uid="uid://c8wbcd4gxca3x" path="res://Sprites/Icons/Confirmation texture/confirmation texture7.png" id="10_2f3t3"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6vqd0"]
 texture = ExtResource("3_efesr")
+
+[sub_resource type="Animation" id="Animation_wttwm"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HBoxContainer/PanelContainer/MarginContainer/HBoxContainer/Confirm Texture:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("4_6vqd0")]
+}
+
+[sub_resource type="Animation" id="Animation_rxnb2"]
+resource_name = "Confirm texture idle"
+length = 0.70001
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HBoxContainer/PanelContainer/MarginContainer/HBoxContainer/Confirm Texture:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("4_6vqd0"), ExtResource("5_xh647"), ExtResource("6_supwe"), ExtResource("7_aaewa"), ExtResource("8_1c28u"), ExtResource("9_iwaar"), ExtResource("10_2f3t3")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_7ye8c"]
+_data = {
+&"Confirm texture idle": SubResource("Animation_rxnb2"),
+&"RESET": SubResource("Animation_wttwm")
+}
 
 [node name="DialogueManager" type="Control"]
 layout_mode = 3
@@ -58,7 +104,10 @@ theme_override_constants/margin_top = 2
 theme_override_constants/margin_right = 4
 theme_override_constants/margin_bottom = 2
 
-[node name="RichTextLabel" type="RichTextLabel" parent="HBoxContainer/PanelContainer/MarginContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/PanelContainer/MarginContainer"]
+layout_mode = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="HBoxContainer/PanelContainer/MarginContainer/HBoxContainer"]
 texture_filter = 1
 layout_mode = 2
 size_flags_horizontal = 4
@@ -71,3 +120,14 @@ scroll_active = false
 autowrap_mode = 0
 visible_characters = 0
 visible_ratio = 0.0
+
+[node name="Confirm Texture" type="TextureRect" parent="HBoxContainer/PanelContainer/MarginContainer/HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("4_6vqd0")
+expand_mode = 3
+stretch_mode = 6
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_7ye8c")
+}
