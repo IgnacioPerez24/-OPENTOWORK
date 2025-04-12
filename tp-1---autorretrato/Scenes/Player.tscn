@@ -3,21 +3,20 @@
 [ext_resource type="SpriteFrames" uid="uid://djhe6mtewu5al" path="res://Sprites/Player/sunnyside_world_chatacter_anim_human_v1.0.res" id="1_kyqiw"]
 [ext_resource type="Script" uid="uid://c31sreu0ijdyh" path="res://Scripts/Player Scripts/Player.gd" id="2_gntrk"]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_rpqav"]
-radius = 3.95132
-height = 7.90264
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kyqiw"]
+size = Vector2(6.91481, 4.8842)
 
 [node name="Player" type="CharacterBody2D"]
 scale = Vector2(1.01232, 1.02371)
 script = ExtResource("2_gntrk")
 speed = 20
 acceleration = 0.25
+run_speed = 70
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 sprite_frames = ExtResource("1_kyqiw")
-animation = &"walk-se"
-frame_progress = 0.361582
+animation = &"run-se"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, 3.90736)
-shape = SubResource("CapsuleShape2D_rpqav")
+position = Vector2(0.493915, 4.39578)
+shape = SubResource("RectangleShape2D_kyqiw")

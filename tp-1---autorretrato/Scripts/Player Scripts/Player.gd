@@ -1,8 +1,11 @@
 extends CharacterBody2D
 
 @export var speed = 250
-@export var friction = 1
 @export var acceleration = 0.5
+@export var run_speed = 400
+@export var run_acceleration = 1
+@export var friction = 1
+
 
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 
@@ -22,51 +25,49 @@ func get_input() -> Vector2:
 	return input
 
 func _process(delta):
-
 	if not GAME_MANAGER.dialogue_manager.is_showing_dialogues:
-		
 		var direction = get_input()
 
 		if direction.length() > 0:
-			velocity = velocity.lerp(direction.normalized() * speed, acceleration)
+			var target_speed = run_speed if is_running() else speed
+			var target_acceleration = run_acceleration if is_running() else acceleration
+			velocity = velocity.lerp(direction.normalized() * target_speed, target_acceleration)
 			last_direction = direction.normalized()
 			play_direction_animation(last_direction)
 		else:
 			velocity = velocity.lerp(Vector2.ZERO, friction)
 			play_idle_animation()
-		
+
 		move_and_slide()
-	else :
+	else:
 		play_idle_animation()
 
 func play_direction_animation(direction: Vector2) -> void:
 	direction = direction.normalized()
 	var new_anim = ""
 	var flip = false
+	var is_run = is_running()
 
 	if abs(direction.x) > 0.5 and abs(direction.y) <= 0.5:
-		new_anim = "walk"
+		new_anim = "run" if is_run else "walk"
 		flip = direction.x < 0
-
 	elif direction.x > 0.5 and direction.y < -0.5:
-		new_anim = "walk-ne"
+		new_anim = "run-ne" if is_run else "walk-ne"
 		flip = true
 	elif direction.x < -0.5 and direction.y < -0.5:
-		new_anim = "walk-ne"
+		new_anim = "run-ne" if is_run else "walk-ne"
 		flip = false
-
 	elif direction.x > 0.5 and direction.y > 0.5:
-		new_anim = "walk-se"
+		new_anim = "run-se" if is_run else "walk-se"
 		flip = false
 	elif direction.x < -0.5 and direction.y > 0.5:
-		new_anim = "walk-se"
+		new_anim = "run-se" if is_run else "walk-se"
 		flip = true
-
 	elif direction.y < -0.5:
-		new_anim = "walk-n"
+		new_anim = "run-n" if is_run else "walk-n"
 		flip = false
 	elif direction.y > 0.5:
-		new_anim = "walk-s"
+		new_anim = "run-s" if is_run else "walk-s"
 		flip = false
 
 	if animated_sprite.animation != new_anim or !animated_sprite.is_playing():
@@ -74,6 +75,7 @@ func play_direction_animation(direction: Vector2) -> void:
 
 	animated_sprite.flip_h = flip
 	current_anim = new_anim
+
 
 func play_idle_animation():
 	var idle_anim = ""
@@ -109,3 +111,6 @@ func play_idle_animation():
 
 	animated_sprite.flip_h = flip
 	current_anim = idle_anim
+
+func is_running() -> bool:
+	return Input.is_action_pressed("player_run")

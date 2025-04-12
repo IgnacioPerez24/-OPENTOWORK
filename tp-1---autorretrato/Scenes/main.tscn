@@ -22,19 +22,10 @@ offset_bottom = 370.0
 [node name="Player" parent="." instance=ExtResource("4_jjvhh")]
 position = Vector2(552, 336)
 
-[node name="Camera2D" type="Camera2D" parent="."]
-position = Vector2(553, 335)
-zoom = Vector2(2.265, 2.265)
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
 
-[node name="DialogueManager" parent="Camera2D" instance=ExtResource("4_kry3j")]
-anchors_preset = 0
-anchor_right = 0.0
-anchor_bottom = 0.0
-offset_left = -4.0
-offset_top = 165.0
-offset_right = -4.0
-offset_bottom = 165.0
-grow_horizontal = 1
-grow_vertical = 1
-pivot_offset = Vector2(1, -47)
-metadata/_edit_use_anchors_ = true
+[node name="DialogueManager" parent="CanvasLayer" instance=ExtResource("4_kry3j")]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(553, 338)
+zoom = Vector2(3.95, 3.95)
