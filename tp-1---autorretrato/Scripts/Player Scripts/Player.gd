@@ -22,17 +22,22 @@ func get_input() -> Vector2:
 	return input
 
 func _process(delta):
-	var direction = get_input()
 
-	if direction.length() > 0:
-		velocity = velocity.lerp(direction.normalized() * speed, acceleration)
-		last_direction = direction.normalized()
-		play_direction_animation(last_direction)
-	else:
-		velocity = velocity.lerp(Vector2.ZERO, friction)
+	if not GAME_MANAGER.dialogue_manager.is_showing_dialogues:
+		
+		var direction = get_input()
+
+		if direction.length() > 0:
+			velocity = velocity.lerp(direction.normalized() * speed, acceleration)
+			last_direction = direction.normalized()
+			play_direction_animation(last_direction)
+		else:
+			velocity = velocity.lerp(Vector2.ZERO, friction)
+			play_idle_animation()
+		
+		move_and_slide()
+	else :
 		play_idle_animation()
-	
-	move_and_slide()
 
 func play_direction_animation(direction: Vector2) -> void:
 	direction = direction.normalized()

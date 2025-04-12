@@ -14,6 +14,7 @@ var OnDialogue : bool = false
 var DialogueEnded : bool = false
 var is_typing: bool = false
 var skip_typing: bool = false
+var is_showing_dialogues: bool = false
 
 signal LargeDialogueFinished
 signal OneDialogueFinished
@@ -24,11 +25,12 @@ func _ready() -> void:
 	GAME_MANAGER.dialogue_manager = self
 	animation_player.play("Confirm texture idle")
 
-func _process(delta: float) -> void:
+func _process(delta: float) -> void: 
 	pass
 	
 func Put_Dialogue(dialogues: Array[Dialogue], time_in: float):
 	if dialogues and not OnDialogue:
+		is_showing_dialogues = true
 		await get_tree().create_timer(time_in).timeout
 		OnDialogue = true
 
@@ -36,7 +38,7 @@ func Put_Dialogue(dialogues: Array[Dialogue], time_in: float):
 			DialogueEnded = false
 			skip_typing = false
 			is_typing = false
-			confirm_texture.hide()  # Ocultamos al inicio
+			confirm_texture.hide()  
 
 			rich_text_label.text = dialogue.text
 			rich_text_label.visible_ratio = 0
@@ -66,29 +68,30 @@ func Put_Dialogue(dialogues: Array[Dialogue], time_in: float):
 			else:
 				rich_text_label.visible_ratio = 1
 
-			confirm_texture.show()  # Mostramos al finalizar
+			confirm_texture.show()  
 
-			# Esperamos a que el jugador presione para continuar
 			DialogueEnded = true
 			while DialogueEnded:
 				await get_tree().process_frame
 
-			confirm_texture.hide()  # Lo ocultamos antes de pasar al siguiente
+			confirm_texture.hide()  
 			OneDialogueFinished.emit()
 
 		h_box_container.hide()
 		OnDialogue = false
+		is_showing_dialogues = false
 		LargeDialogueFinished.emit()
 
 
 func Put_One_Dialogue(dialogue: Dialogue, time_in: float) -> void:
 	if dialogue != null and not OnDialogue:
+		is_showing_dialogues = true
 		await get_tree().create_timer(time_in).timeout
 		OnDialogue = true
 		DialogueEnded = false
 		skip_typing = false
 		is_typing = false
-		confirm_texture.hide()  # Ocultamos al inicio
+		confirm_texture.hide() 
 
 		rich_text_label.text = dialogue.text
 		rich_text_label.visible_ratio = 0
@@ -118,8 +121,9 @@ func Put_One_Dialogue(dialogue: Dialogue, time_in: float) -> void:
 		else:
 			rich_text_label.visible_ratio = 1
 
-		confirm_texture.show()  # Mostramos al finalizar
+		confirm_texture.show() 
 		DialogueEnded = true
+		is_showing_dialogues = false
 func Put_Random_Dialogue(large_dialogues : Array,time_in : float):
 	randomize()
 	var n : int = rnd.randi_range(0,large_dialogues.size()-1)
@@ -134,8 +138,7 @@ func _input(event: InputEvent) -> void:
 		if is_typing:
 			skip_typing = true
 		elif DialogueEnded:
-			DialogueEnded = false  # Esto hace que se salga del `while` en el diálogo
-			# No escondemos el h_box acá, porque se oculta al final del diálogo o en OneDialogueFinished
+			DialogueEnded = false  
 
 
 ### BBCode Help
