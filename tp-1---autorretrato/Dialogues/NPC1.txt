@@ -1,0 +1,6 @@
+npc: Hola Ignacio, Como va el dia
+player: Hola, Persona desconocida...
+player: Bien, creo
+npc: Me alegro
+npc: ...
+npc: YA CONSEGUISTE LABURO?

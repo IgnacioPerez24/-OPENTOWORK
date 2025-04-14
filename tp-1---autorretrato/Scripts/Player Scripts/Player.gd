@@ -12,7 +12,11 @@ class_name Player
 var current_anim = ""
 var last_direction = Vector2.RIGHT  
 var habilities : Array[String] = []
+var interactuable
 
+
+func _ready() -> void:
+	GAME_MANAGER.player = self
 
 func _process(delta):
 	if not GAME_MANAGER.dialogue_manager.is_showing_dialogues and GAME_MANAGER.player_can_moove:
@@ -42,6 +46,11 @@ func get_input() -> Vector2:
 		input.y += 1
 	if Input.is_action_pressed("player_up"):
 		input.y -= 1
+	
+	if Input.is_action_pressed("player_interact") and interactuable:
+		interactuable.interact()
+	
+	
 	return input
 
 func play_direction_animation(direction: Vector2) -> void:
