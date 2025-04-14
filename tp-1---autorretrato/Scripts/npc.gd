@@ -4,12 +4,14 @@ class_name NPC
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 
 @export var npc_name : String = ""
-@export var icon : Texture 
+@export var icon : Texture = preload("res://Sprites/Icons/recruiter_icon.png")
 @export_file("*.txt")
 var dialogue_file_path: String
 
 func interact():
 	if dialogue_file_path != "":
+		GAME_MANAGER.NPC_ICON = icon
+		GAME_MANAGER.reload_icons()
 		var dialogues = GAME_MANAGER.dialogue_manager.load_dialogues_from_txt(dialogue_file_path)
 		GAME_MANAGER.dialogue_manager.Put_Dialogue(dialogues, 0.1)
 
