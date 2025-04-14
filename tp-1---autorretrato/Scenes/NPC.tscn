@@ -1,0 +1,21 @@
+[gd_scene load_steps=5 format=3 uid="uid://ch02nb52li7me"]
+
+[ext_resource type="Script" uid="uid://bxuo36xk55ohs" path="res://Scripts/npc.gd" id="1_xs5w8"]
+[ext_resource type="Texture2D" uid="uid://crh06oaikv2nf" path="res://Sprites/NPCs/NPC 1 Icon.png" id="2_7fgga"]
+[ext_resource type="Texture2D" uid="uid://2vh7p4gu8quy" path="res://Sprites/NPCs/NPC 1.png" id="3_17t5b"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xs5w8"]
+size = Vector2(12, 18)
+
+[node name="Npc" type="Node2D"]
+script = ExtResource("1_xs5w8")
+icon = ExtResource("2_7fgga")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("3_17t5b")
+
+[node name="RigidBody2D" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_xs5w8")
