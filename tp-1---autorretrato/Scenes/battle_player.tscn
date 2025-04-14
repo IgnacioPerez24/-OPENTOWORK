@@ -12,3 +12,5 @@ sprite_frames = ExtResource("2_piakt")
 animation = &"idle-ne"
 frame = 3
 frame_progress = 0.0340687
+
+[connection signal="animation_looped" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_looped"]

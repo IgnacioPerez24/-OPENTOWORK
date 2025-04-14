@@ -13,3 +13,7 @@ func _ready() -> void:
 func get_damage(damage : int):
 	animated_sprite_2d.play("hurt")
 	confidence - damage
+
+func _on_animated_sprite_2d_animation_looped() -> void:
+	if animated_sprite_2d.animation != "idle-ne":
+		animated_sprite_2d.play("idle-ne")

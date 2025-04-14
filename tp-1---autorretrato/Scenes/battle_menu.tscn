@@ -22,52 +22,55 @@ grow_vertical = 0
 script = ExtResource("1_7hw4e")
 
 [node name="Background" type="PanelContainer" parent="."]
-layout_mode = 0
-offset_left = -192.0
-offset_top = 11.0
-offset_right = 365.0
-offset_bottom = 215.0
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -579.0
+offset_top = 184.0
+offset_right = 379.0
+offset_bottom = 259.0
+grow_horizontal = 2
+grow_vertical = 0
 theme_override_styles/panel = SubResource("StyleBoxTexture_7hw4e")
 
-[node name="TextureRect" type="TextureRect" parent="Background"]
+[node name="TextureRect" type="NinePatchRect" parent="Background"]
 layout_mode = 2
 texture = ExtResource("1_5lnxc")
-stretch_mode = 5
+patch_margin_left = 6
+patch_margin_top = 4
+patch_margin_right = 5
+patch_margin_bottom = 5
 
 [node name="MarginContainer" type="MarginContainer" parent="Background"]
 layout_mode = 2
-theme_override_constants/margin_left = 40
-theme_override_constants/margin_top = 45
-theme_override_constants/margin_right = 30
+theme_override_constants/margin_left = 45
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 45
+theme_override_constants/margin_bottom = 25
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Background/MarginContainer"]
 layout_mode = 2
 theme_override_constants/separation = 45
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Background/MarginContainer/HBoxContainer"]
-layout_mode = 2
-theme_override_constants/separation = 45
-
-[node name="Button" type="Button" parent="Background/MarginContainer/HBoxContainer/VBoxContainer"]
+[node name="Button" type="Button" parent="Background/MarginContainer/HBoxContainer"]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("1_73636")
 text = "Presentarse"
 
-[node name="Button2" type="Button" parent="Background/MarginContainer/HBoxContainer/VBoxContainer"]
+[node name="Button2" type="Button" parent="Background/MarginContainer/HBoxContainer"]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("1_73636")
 text = "Habilidades"
 
-[node name="VBoxContainer2" type="VBoxContainer" parent="Background/MarginContainer/HBoxContainer"]
-layout_mode = 2
-theme_override_constants/separation = 45
-
-[node name="Button" type="Button" parent="Background/MarginContainer/HBoxContainer/VBoxContainer2"]
+[node name="Button3" type="Button" parent="Background/MarginContainer/HBoxContainer"]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("1_73636")
 text = "Experiencia"
 
-[node name="Button2" type="Button" parent="Background/MarginContainer/HBoxContainer/VBoxContainer2"]
+[node name="Button4" type="Button" parent="Background/MarginContainer/HBoxContainer"]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("1_73636")
 text = "Huir"
