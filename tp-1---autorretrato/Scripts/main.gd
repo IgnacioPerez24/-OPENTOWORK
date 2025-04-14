@@ -4,7 +4,8 @@ const PLAYER_ICON = preload("res://Sprites/Icons/Player_icon.png")
 const RECRUITER_ICON = preload("res://Sprites/Icons/recruiter_icon.png")
 
 #var dialogues : Array[Dialogue] = [
-	#var d1 : Dialogue = Dialogue.new(PLAYER_ICON ,"Hola ")
+	#var d1 : Dialogue = Dialogue.new(PLAYER_ICON ,"Hola "),
+	#var
 #]
 
 func _ready() -> void:
