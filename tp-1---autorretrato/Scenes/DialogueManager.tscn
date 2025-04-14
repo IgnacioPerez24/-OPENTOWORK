@@ -68,6 +68,7 @@ grow_vertical = 2
 script = ExtResource("1_v0m8h")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="."]
+visible = false
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5

@@ -12,6 +12,7 @@ texture = ExtResource("5_qluqn")
 texture = ExtResource("5_qluqn")
 
 [node name="DecisionPop-up" type="Control"]
+visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

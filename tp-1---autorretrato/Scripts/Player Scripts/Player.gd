@@ -1,4 +1,5 @@
 extends CharacterBody2D
+class_name Player
 
 @export var speed = 250
 @export var acceleration = 0.5
@@ -6,26 +7,15 @@ extends CharacterBody2D
 @export var run_acceleration = 1
 @export var friction = 1
 
-
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 
 var current_anim = ""
 var last_direction = Vector2.RIGHT  
+var habilities : Array[String] = []
 
-func get_input() -> Vector2:
-	var input = Vector2()
-	if Input.is_action_pressed("player_right"):
-		input.x += 1
-	if Input.is_action_pressed("player_left"):
-		input.x -= 1
-	if Input.is_action_pressed("player_down"):
-		input.y += 1
-	if Input.is_action_pressed("player_up"):
-		input.y -= 1
-	return input
 
 func _process(delta):
-	if not GAME_MANAGER.dialogue_manager.is_showing_dialogues:
+	if not GAME_MANAGER.dialogue_manager.is_showing_dialogues and GAME_MANAGER.player_can_moove:
 		var direction = get_input()
 
 		if direction.length() > 0:
@@ -41,6 +31,18 @@ func _process(delta):
 		move_and_slide()
 	else:
 		play_idle_animation()
+
+func get_input() -> Vector2:
+	var input = Vector2()
+	if Input.is_action_pressed("player_right"):
+		input.x += 1
+	if Input.is_action_pressed("player_left"):
+		input.x -= 1
+	if Input.is_action_pressed("player_down"):
+		input.y += 1
+	if Input.is_action_pressed("player_up"):
+		input.y -= 1
+	return input
 
 func play_direction_animation(direction: Vector2) -> void:
 	direction = direction.normalized()
@@ -75,7 +77,6 @@ func play_direction_animation(direction: Vector2) -> void:
 
 	animated_sprite.flip_h = flip
 	current_anim = new_anim
-
 
 func play_idle_animation():
 	var idle_anim = ""

@@ -18,3 +18,8 @@ func _ready() -> void:
 	var dialogues : Array[Dialogue] = [dialogue, dialogue1, dialogue2, dialogue3]
 	
 	GAME_MANAGER.dialogue_manager.Put_Dialogue(dialogues, 0.1)
+
+
+func _puerta_entered(body: Node2D) -> void:
+	if body is Player:
+		GAME_MANAGER.decision_pop_up.Show_Decision("Ya te vas?")
