@@ -1,15 +1,65 @@
-[gd_scene load_steps=5 format=3 uid="uid://ch02nb52li7me"]
+[gd_scene load_steps=9 format=3 uid="uid://ch02nb52li7me"]
 
 [ext_resource type="Script" uid="uid://bxuo36xk55ohs" path="res://Scripts/npc.gd" id="1_xs5w8"]
 [ext_resource type="Texture2D" uid="uid://crh06oaikv2nf" path="res://Sprites/NPCs/NPC 1 Icon.png" id="2_7fgga"]
+[ext_resource type="Texture2D" uid="uid://dl5ukl27wccn8" path="res://Sprites/UI/Buttons/E.png" id="3_7fgga"]
 [ext_resource type="Texture2D" uid="uid://2vh7p4gu8quy" path="res://Sprites/NPCs/NPC 1.png" id="3_17t5b"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xs5w8"]
 size = Vector2(12, 18)
 
+[sub_resource type="Animation" id="Animation_17t5b"]
+resource_name = "E Anim"
+length = 0.2
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("E:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, -5), Vector2(0, -17)]
+}
+
+[sub_resource type="Animation" id="Animation_faxwx"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("E:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -5)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_fcq3e"]
+_data = {
+&"E Anim": SubResource("Animation_17t5b"),
+&"RESET": SubResource("Animation_faxwx")
+}
+
 [node name="Npc" type="Node2D"]
 script = ExtResource("1_xs5w8")
 icon = ExtResource("2_7fgga")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_xs5w8")
+
+[node name="E" type="Sprite2D" parent="."]
+position = Vector2(0, -5)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_7fgga")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("3_17t5b")
@@ -19,3 +69,11 @@ texture = ExtResource("3_17t5b")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D"]
 position = Vector2(0, -2)
 shape = SubResource("RectangleShape2D_xs5w8")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_fcq3e")
+}
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="area_exited" from="Area2D" to="." method="_on_area_2d_area_exited"]

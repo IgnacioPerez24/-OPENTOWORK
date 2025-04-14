@@ -140,6 +140,26 @@ func _input(event: InputEvent) -> void:
 		elif DialogueEnded:
 			DialogueEnded = false  
 
+func load_dialogues_from_txt(path: String) -> Array[Dialogue]:
+	var file := FileAccess.open(path, FileAccess.READ)
+	var dialogues: Array[Dialogue] = []
+	
+	while not file.eof_reached():
+		var line := file.get_line().strip_edges()
+		if line == "" or ":" not in line:
+			continue
+		
+		var parts := line.split(":", false, 2)
+		if parts.size() < 2:
+			continue
+		
+		var speaker := parts[0].strip_edges().to_lower()
+		var text := parts[1].strip_edges()
+		
+		var icon = GAME_MANAGER.ICONS.get(speaker, GAME_MANAGER.DEFAULT_ICON)
+		dialogues.append(Dialogue.new(icon, text))
+	
+	return dialogues
 
 ### BBCode Help
 #BOLD [b]{text}[/b]

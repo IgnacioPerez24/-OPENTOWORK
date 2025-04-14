@@ -1,7 +1,10 @@
-[gd_scene load_steps=4 format=3 uid="uid://sbd7vtc8660i"]
+[gd_scene load_steps=5 format=3 uid="uid://sbd7vtc8660i"]
 
 [ext_resource type="SpriteFrames" uid="uid://djhe6mtewu5al" path="res://Sprites/Player/sunnyside_world_chatacter_anim_human_v1.0.res" id="1_kyqiw"]
 [ext_resource type="Script" uid="uid://c31sreu0ijdyh" path="res://Scripts/Player Scripts/Player.gd" id="2_gntrk"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_kyqiw"]
+radius = 13.8641
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kyqiw"]
 size = Vector2(6.91481, 4.8842)
@@ -12,6 +15,11 @@ script = ExtResource("2_gntrk")
 speed = 20
 acceleration = 0.25
 run_speed = 40
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_kyqiw")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 sprite_frames = ExtResource("1_kyqiw")
