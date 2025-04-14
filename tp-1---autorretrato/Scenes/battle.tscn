@@ -1,0 +1,36 @@
+[gd_scene load_steps=6 format=3 uid="uid://rtvdyjkf4gmh"]
+
+[ext_resource type="Script" uid="uid://cxx35j1ipi2" path="res://Scripts/Battle.gd" id="1_oxf17"]
+[ext_resource type="PackedScene" uid="uid://dp1gkceyth70s" path="res://Scenes/battle_player.tscn" id="2_1ruyk"]
+[ext_resource type="Texture2D" uid="uid://d1w1qrq7o5ljp" path="res://Sprites/Icons/recruiter_icon.png" id="3_1ruyk"]
+[ext_resource type="PackedScene" uid="uid://dncclvh65gv8x" path="res://Scenes/battle_menu.tscn" id="4_1otgo"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1otgo"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_1ruyk")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Battle" type="Node2D"]
+script = ExtResource("1_oxf17")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(198, 112)
+zoom = Vector2(2.955, 2.955)
+
+[node name="Battle player" parent="." instance=ExtResource("2_1ruyk")]
+position = Vector2(70, 173)
+
+[node name="Enemy" type="AnimatedSprite2D" parent="."]
+position = Vector2(289, 69)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_1otgo")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Battle menu" parent="CanvasLayer" instance=ExtResource("4_1otgo")]
