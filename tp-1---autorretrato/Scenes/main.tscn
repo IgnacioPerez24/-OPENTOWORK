@@ -40,6 +40,5 @@ shape = SubResource("RectangleShape2D_21xkr")
 
 [node name="Npc" parent="." instance=ExtResource("6_6bp64")]
 position = Vector2(477, 333)
-npc_name = ""
 
 [connection signal="body_entered" from="Area2D" to="." method="_puerta_entered"]
