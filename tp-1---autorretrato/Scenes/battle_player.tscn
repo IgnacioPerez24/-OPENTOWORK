@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://dp1gkceyth70s"]
+
+[ext_resource type="Script" uid="uid://dol0qmx8ccsmm" path="res://Scripts/battle_player.gd" id="1_ukwgs"]
+[ext_resource type="SpriteFrames" uid="uid://djhe6mtewu5al" path="res://Sprites/Player/sunnyside_world_chatacter_anim_human_v1.0.res" id="2_piakt"]
+
+[node name="Battle player" type="Node2D"]
+script = ExtResource("1_ukwgs")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(4, 4)
+sprite_frames = ExtResource("2_piakt")
+animation = &"idle-ne"
+frame = 3
+frame_progress = 0.0340687
