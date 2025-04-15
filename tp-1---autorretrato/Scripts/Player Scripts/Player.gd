@@ -68,7 +68,7 @@ func mining():
 	else:
 		collision_shape_2d_left.disabled = false
 	
-	await get_tree().create_timer(1.0).timeout
+	await get_tree().create_timer(0.1).timeout
 	
 	is_mining = false
 	collision_shape_2d_left.disabled = true
