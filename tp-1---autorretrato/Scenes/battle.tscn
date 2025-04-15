@@ -1,4 +1,4 @@
-[gd_scene load_steps=29 format=3 uid="uid://rtvdyjkf4gmh"]
+[gd_scene load_steps=31 format=3 uid="uid://rtvdyjkf4gmh"]
 
 [ext_resource type="Script" uid="uid://cxx35j1ipi2" path="res://Scripts/Battle.gd" id="1_oxf17"]
 [ext_resource type="PackedScene" uid="uid://dp1gkceyth70s" path="res://Scenes/battle_player.tscn" id="2_1ruyk"]
@@ -56,6 +56,13 @@ animations = [{
 "name": &"idle",
 "speed": 5.0
 }]
+
+[sub_resource type="Gradient" id="Gradient_cwdtu"]
+offsets = PackedFloat32Array(1)
+colors = PackedColorArray(0.0784314, 0.0784314, 0.0784314, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ljaiu"]
+gradient = SubResource("Gradient_cwdtu")
 
 [sub_resource type="Animation" id="Animation_s1dsa"]
 resource_name = "Intro"
@@ -144,6 +151,18 @@ tracks/6/keys = {
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [false, true]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("CanvasLayer/TextureRect/TextureRect:modulate")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(1.4, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
 }
 
 [sub_resource type="Animation" id="Animation_5gfn5"]
@@ -266,6 +285,18 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("12_cwdtu")
+expand_mode = 5
+stretch_mode = 5
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/TextureRect"]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_ljaiu")
 
 [node name="Battle menu" parent="CanvasLayer" instance=ExtResource("4_1otgo")]
 

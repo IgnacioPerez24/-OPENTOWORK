@@ -46,6 +46,7 @@ position = Vector2(477, 333)
 [node name="Npc2" parent="." instance=ExtResource("6_6bp64")]
 position = Vector2(479, 386)
 icon = ExtResource("7_344ge")
+is_pc = true
 
 [node name="Sprite2D" parent="Npc2" index="2"]
 position = Vector2(1, -3)

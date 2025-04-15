@@ -5,6 +5,7 @@ class_name NPC
 
 @export var npc_name : String = ""
 @export var icon : Texture = preload("res://Sprites/Icons/recruiter_icon.png")
+@export var is_pc : bool = false
 @export_file("*.txt")
 var dialogue_file_path: String
 
