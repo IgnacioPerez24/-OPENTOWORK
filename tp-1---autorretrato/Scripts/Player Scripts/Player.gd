@@ -8,33 +8,73 @@ class_name Player
 @export var friction = 1
 
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var collision_shape_2d_right: CollisionShape2D = $Area2D2/CollisionShape2D_right
+@onready var collision_shape_2d_left: CollisionShape2D = $Area2D2/CollisionShape2D_left
 
 var current_anim = ""
 var last_direction = Vector2.RIGHT  
 var habilities : Array[String] = []
 var interactuable
+var is_facing_right: bool = true
+var is_mining: bool = false  # Para evitar que se mueva mientras mina
 
 
 func _ready() -> void:
 	GAME_MANAGER.player = self
+	animated_sprite.connect("frame_changed", _on_animation_frame_changed)
+
 
 func _process(delta):
 	if not GAME_MANAGER.dialogue_manager.is_showing_dialogues and GAME_MANAGER.player_can_moove:
-		var direction = get_input()
+		
+		if Input.is_action_pressed("player_picaxe_hit") and not is_mining: 
+			start_mining()
+			return
+		
+		if not is_mining:
+			var direction = get_input()
 
-		if direction.length() > 0:
-			var target_speed = run_speed if is_running() else speed
-			var target_acceleration = run_acceleration if is_running() else acceleration
-			velocity = velocity.lerp(direction.normalized() * target_speed, target_acceleration)
-			last_direction = direction.normalized()
-			play_direction_animation(last_direction)
-		else:
-			velocity = velocity.lerp(Vector2.ZERO, friction)
-			play_idle_animation()
+			if direction.length() > 0:
+				var target_speed = run_speed if is_running() else speed
+				var target_acceleration = run_acceleration if is_running() else acceleration
+				velocity = velocity.lerp(direction.normalized() * target_speed, target_acceleration)
+				last_direction = direction.normalized()
+				play_direction_animation(last_direction)
+			else:
+				velocity = velocity.lerp(Vector2.ZERO, friction)
+				play_idle_animation()
 
-		move_and_slide()
+			move_and_slide()
 	else:
 		play_idle_animation()
+
+
+
+func start_mining():
+	is_mining = true
+	animated_sprite.play("mining")
+	velocity = Vector2.ZERO
+
+
+func _on_animation_frame_changed():
+	if animated_sprite.animation == "mining" and animated_sprite.frame == 9:
+		mining()
+
+
+func mining():
+	print("¡Minería activada!")
+	if is_facing_right:
+		collision_shape_2d_right.disabled = false
+	else:
+		collision_shape_2d_left.disabled = false
+	
+	await get_tree().create_timer(1.0).timeout
+	
+	is_mining = false
+	collision_shape_2d_left.disabled = true
+	collision_shape_2d_right.disabled = true
+	
+
 
 func get_input() -> Vector2:
 	var input = Vector2()
@@ -50,8 +90,8 @@ func get_input() -> Vector2:
 	if Input.is_action_pressed("player_interact") and interactuable:
 		interactuable.interact()
 	
-	
 	return input
+
 
 func play_direction_animation(direction: Vector2) -> void:
 	direction = direction.normalized()
@@ -85,7 +125,9 @@ func play_direction_animation(direction: Vector2) -> void:
 		animated_sprite.play(new_anim)
 
 	animated_sprite.flip_h = flip
+	is_facing_right = not flip 
 	current_anim = new_anim
+
 
 func play_idle_animation():
 	var idle_anim = ""
@@ -120,7 +162,9 @@ func play_idle_animation():
 		animated_sprite.play(idle_anim)
 
 	animated_sprite.flip_h = flip
+	is_facing_right = not flip  
 	current_anim = idle_anim
+
 
 func is_running() -> bool:
 	return Input.is_action_pressed("player_run")
