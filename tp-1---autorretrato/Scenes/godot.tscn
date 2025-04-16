@@ -1,10 +1,99 @@
-[gd_scene load_steps=4 format=3 uid="uid://1pocuejdvbag"]
+[gd_scene load_steps=15 format=3 uid="uid://1pocuejdvbag"]
 
 [ext_resource type="Script" uid="uid://btumnsg2uasen" path="res://Scripts/Experience.gd" id="1_vvhan"]
 [ext_resource type="Texture2D" uid="uid://cujcf7v3dau8s" path="res://Sprites/World/Godot.png" id="2_gjokc"]
+[ext_resource type="Texture2D" uid="uid://ccbgb4p4dcaya" path="res://Sprites/World/Godot5.png" id="3_bc1cb"]
+[ext_resource type="Texture2D" uid="uid://bdpt4c2g1l438" path="res://Sprites/World/Godot6.png" id="4_vtg1l"]
+[ext_resource type="Texture2D" uid="uid://dmd72slkd2l0m" path="res://Sprites/World/Godot8.png" id="6_2wtty"]
+[ext_resource type="Texture2D" uid="uid://c5jnqpcyq8ofh" path="res://Sprites/World/Godot9.png" id="7_2js11"]
+[ext_resource type="Texture2D" uid="uid://tc07215fls0j" path="res://Sprites/World/Godot10.png" id="7_2qteu"]
+[ext_resource type="Texture2D" uid="uid://ddaothk0luuwd" path="res://Sprites/World/Godot11.png" id="8_2wtty"]
+[ext_resource type="Texture2D" uid="uid://dnpro3ti1cp6w" path="res://Sprites/World/Godot12.png" id="9_2js11"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_m7ykb"]
 radius = 16.0312
+
+[sub_resource type="Animation" id="Animation_vvhan"]
+resource_name = "recibe_hit"
+length = 0.15
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Godot:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, -0.171042, 0.167552, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_gjokc"]
+resource_name = "destroy"
+length = 0.6
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Godot:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("3_bc1cb"), ExtResource("4_vtg1l"), ExtResource("6_2wtty"), ExtResource("7_2js11"), ExtResource("7_2qteu"), ExtResource("8_2wtty"), ExtResource("9_2js11")]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.6),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"make_recolectable"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_incss"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Godot:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_gjokc")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Godot:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_m7ykb"]
+_data = {
+&"RESET": SubResource("Animation_incss"),
+&"destroy": SubResource("Animation_gjokc"),
+&"recibe_hit": SubResource("Animation_vvhan")
+}
 
 [node name="Godot" type="Node2D"]
 script = ExtResource("1_vvhan")
@@ -18,6 +107,11 @@ shape = SubResource("CircleShape2D_m7ykb")
 
 [node name="Godot" type="Sprite2D" parent="."]
 texture = ExtResource("2_gjokc")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_m7ykb")
+}
 
 [connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

@@ -57,7 +57,7 @@ func start_mining():
 
 
 func _on_animation_frame_changed():
-	if animated_sprite.animation == "mining" and animated_sprite.frame == 9:
+	if animated_sprite.animation == "mining" and animated_sprite.frame == 7:
 		mining()
 
 
