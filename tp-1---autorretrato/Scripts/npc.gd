@@ -8,6 +8,7 @@ class_name NPC
 @export var is_pc : bool = false
 @export_file("*.txt")
 var dialogue_file_path: String
+var recruiters : Array[Recruiter] 
 
 func interact():
 	if dialogue_file_path != "":

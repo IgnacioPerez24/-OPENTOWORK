@@ -48,4 +48,5 @@ func fly_to_player():
 
 func _on_tween_finished():
 	GAME_MANAGER.player.give_exp(25)
+	print("Player experience: " + str(GAME_MANAGER.player.experience))
 	queue_free()

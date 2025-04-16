@@ -1,6 +1,6 @@
 extends Node2D
 
-@onready var enemy: AnimatedSprite2D = $Enemy
+@onready var enemy: AnimatedSprite2D = $Recruiter
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 
 func _ready() -> void:

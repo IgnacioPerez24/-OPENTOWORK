@@ -1,0 +1,49 @@
+[gd_scene load_steps=11 format=3 uid="uid://dj85aogiujyrr"]
+
+[ext_resource type="Texture2D" uid="uid://5nycpgyo22lm" path="res://Sprites/NPCs/Recruiter/recruiter1.png" id="1_8by28"]
+[ext_resource type="Texture2D" uid="uid://pobcxeelo2ac" path="res://Sprites/NPCs/Recruiter/recruiter2.png" id="2_ob7k0"]
+[ext_resource type="Texture2D" uid="uid://bpiuhpfi5cbhm" path="res://Sprites/NPCs/Recruiter/recruiter3.png" id="3_8nuii"]
+[ext_resource type="Texture2D" uid="uid://dfjj2kj3v7p5e" path="res://Sprites/NPCs/Recruiter/recruiter4.png" id="4_dh1wj"]
+[ext_resource type="Texture2D" uid="uid://cgy4wp84dpx6f" path="res://Sprites/NPCs/Recruiter/recruiter5.png" id="5_v3eo2"]
+[ext_resource type="Texture2D" uid="uid://bw4dgc1tcq4c5" path="res://Sprites/NPCs/Recruiter/recruiter6.png" id="6_vgew1"]
+[ext_resource type="Texture2D" uid="uid://0ecqvkcdbx3g" path="res://Sprites/NPCs/Recruiter/recruiter7.png" id="7_pllwi"]
+[ext_resource type="Texture2D" uid="uid://dlcmyeoc5hbrk" path="res://Sprites/NPCs/Recruiter/recruiter8.png" id="8_isbsl"]
+[ext_resource type="Script" uid="uid://dfrikee38frf0" path="res://Scripts/recruiter.gd" id="9_ob7k0"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1otgo"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_8by28")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_ob7k0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_8nuii")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_dh1wj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_v3eo2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_vgew1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_pllwi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_isbsl")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[node name="Recruiter" type="AnimatedSprite2D"]
+scale = Vector2(1.5, 1.5)
+sprite_frames = SubResource("SpriteFrames_1otgo")
+animation = &"idle"
+script = ExtResource("9_ob7k0")

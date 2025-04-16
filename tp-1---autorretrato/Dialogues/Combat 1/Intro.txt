@@ -1,0 +1,3 @@
+recruiter:Hola, Ignacio. Gracias por venir. 
+recruiter:Para comenzar la entrevista...
+recruiter:Tenes disponibilidad de 14 horas diarias?

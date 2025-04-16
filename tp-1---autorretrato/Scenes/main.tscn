@@ -43,10 +43,13 @@ shape = SubResource("RectangleShape2D_21xkr")
 
 [node name="Npc" parent="." instance=ExtResource("6_6bp64")]
 position = Vector2(477, 333)
+npc_name = null
+is_pc = null
 
 [node name="Npc2" parent="." instance=ExtResource("6_6bp64")]
 position = Vector2(479, 386)
 icon = ExtResource("7_344ge")
+npc_name = null
 is_pc = true
 
 [node name="Sprite2D" parent="Npc2" index="2"]
