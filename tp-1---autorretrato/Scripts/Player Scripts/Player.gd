@@ -16,8 +16,8 @@ var last_direction = Vector2.RIGHT
 var habilities : Array[String] = []
 var interactuable
 var is_facing_right: bool = true
-var is_mining: bool = false  # Para evitar que se mueva mientras mina
-
+var is_mining: bool = false  
+var experience : int = 0
 
 func _ready() -> void:
 	GAME_MANAGER.player = self
@@ -168,3 +168,7 @@ func play_idle_animation():
 
 func is_running() -> bool:
 	return Input.is_action_pressed("player_run")
+	
+
+func give_exp(value : int = 0):
+	experience += value

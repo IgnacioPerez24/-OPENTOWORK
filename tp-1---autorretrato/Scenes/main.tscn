@@ -54,7 +54,7 @@ position = Vector2(1, -3)
 texture = ExtResource("7_6bp64")
 
 [node name="Godot" parent="." instance=ExtResource("6_ynf5e")]
-position = Vector2(553, 384)
+position = Vector2(553, 400)
 
 [connection signal="body_entered" from="Area2D" to="." method="_puerta_entered"]
 

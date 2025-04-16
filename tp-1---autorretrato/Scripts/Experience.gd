@@ -2,6 +2,7 @@ extends Node2D
 
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var godot: Sprite2D = $Godot
+@onready var area_2d: Area2D = $Area2D
 
 const GODOT_1 = preload("res://Sprites/World/Godot1.png")
 const GODOT_2 = preload("res://Sprites/World/Godot2.png")
@@ -10,6 +11,7 @@ const GODOT_4 = preload("res://Sprites/World/Godot4.png")
 const GODOT_5 = preload("res://Sprites/World/Godot5.png")
 
 var life : int = 100
+var target_player
 
 func _process(delta: float) -> void:
 	
@@ -32,4 +34,18 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 			animation_player.play("destroy")
 
 func make_recolectable():
-	pass
+	target_player = GAME_MANAGER.player
+	if target_player:
+		fly_to_player()
+
+func fly_to_player():
+	if not target_player:
+		return
+	
+	var tween := create_tween()
+	tween.tween_property(self, "global_position", target_player.global_position, 0.6).set_trans(tween.TRANS_SINE).set_ease(tween.EASE_OUT)
+	tween.connect("finished", Callable(self, "_on_tween_finished"))
+
+func _on_tween_finished():
+	GAME_MANAGER.player.give_exp(25)
+	queue_free()
