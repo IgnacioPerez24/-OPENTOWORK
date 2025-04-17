@@ -1,31 +1,32 @@
 extends AnimatedSprite2D
 class_name Recruiter
 
-@export var Level : int = 0
+var Level 
 
 # nivel 1
 const L1_INTRO : String = "res://Dialogues/Combat 1/Intro.txt"
 const L1_EXIT : String = "res://Dialogues/Combat 1/Exit.txt"
 # nivel 2
-const L2_INTRO : String = "res://Dialogues/Combat 2/Intro.txt"
-const L2_SKILL : String = "res://Dialogues/Combat 2/Skill.txt"
-const L2_EXIT_T : String = "res://Dialogues/Combat 2/Exit_T.txt"
-const L2_EXIT_L : String = "res://Dialogues/Combat 2/Exit_L.txt"
+const L2_INTRO : String = "res://Dialogues/Combat 2/L2_INTRO.txt"
+const L2_SKILL : String = "res://Dialogues/Combat 2/L2_SKILL.txt"
+const L2_EXIT_T : String = "res://Dialogues/Combat 2/L2_EXIT_T.txt"
+const L2_EXIT_L : String = "res://Dialogues/Combat 2/L2_EXIT_L.txt"
 # nivel 3
-const L3_INTRO : String = "res://Dialogues/Combat 3/Intro.txt"
-const L3_EXP : String = "res://Dialogues/Combat 3/Exp.txt"
-const L3_EXIT_T : String = "res://Dialogues/Combat 3/Exit_T.txt"
-const L3_EXIT_L : String = "res://Dialogues/Combat 3/Exit_L.txt"
+const L3_INTRO : String = "res://Dialogues/Combat 3/L3_INTRO.txt"
+const L3_EXP : String = "res://Dialogues/Combat 3/L3_EXP.txt"
+const L3_EXIT_T : String = "res://Dialogues/Combat 3/L3_EXIT_T.txt"
+const L3_EXIT_L : String = "res://Dialogues/Combat 3/L3_EXIT_L.txt"
 # nivel 4
-const L4_INTRO : String = "res://Dialogues/Combat 4/Intro.txt"
-const L4_SKILL : String = "res://Dialogues/Combat 4/Skill.txt"
-const L4_EXP : String = "res://Dialogues/Combat 4/Exp.txt"
-const L4_EXIT : String = "res://Dialogues/Combat 4/Exit.txt"
+const L4_INTRO : String = "res://Dialogues/Combat 4/L4_INTRO.txt"
+const L4_SKILL : String = "res://Dialogues/Combat 4/L4_SKILL.txt"
+const L4_EXP : String = "res://Dialogues/Combat 4/L4_EXP.txt"
+const L4_EXIT : String = "res://Dialogues/Combat 4/L4_EXIT.txt"
 
 
 var dialogues : Array[String]
 
 func _ready() -> void:
+	Level = GAME_MANAGER.battle_level
 	match Level:
 		1:
 			dialogues.append(L1_INTRO)
@@ -64,11 +65,22 @@ func exit(response : bool = true):
 	GAME_MANAGER.dialogue_manager.Put_Dialogue(dialogue, 0.1)
 
 func skills(response : bool = true):
-	var path = "res://Dialogues/Player/SKILL.txt" if response else "res://Dialogues/Player/SKILL_L.txt"
-	var dialogue = GAME_MANAGER.dialogue_manager.load_dialogues_from_txt(path)
+	var dialogue 
+	
+	match Level:
+		2:
+			dialogue = GAME_MANAGER.dialogue_manager.load_dialogues_from_txt(L2_SKILL)
+		4:
+			dialogue = GAME_MANAGER.dialogue_manager.load_dialogues_from_txt(L4_SKILL)
 	GAME_MANAGER.dialogue_manager.Put_Dialogue(dialogue, 0.1)
 
 func experience(response : bool = true):
-	var path = "res://Dialogues/Player/EXP.txt" if response else "res://Dialogues/Player/EXP_L.txt"
-	var dialogue = GAME_MANAGER.dialogue_manager.load_dialogues_from_txt(path)
+	var dialogue
+	
+	match  Level:
+		3:
+			dialogue = GAME_MANAGER.dialogue_manager.load_dialogues_from_txt(L3_EXP)
+		4:
+			dialogue = GAME_MANAGER.dialogue_manager.load_dialogues_from_txt(L4_EXP)
+	
 	GAME_MANAGER.dialogue_manager.Put_Dialogue(dialogue, 0.1)

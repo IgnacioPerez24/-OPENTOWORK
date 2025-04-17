@@ -2,7 +2,9 @@ extends Control
 
 enum type {P,H,E,EXIT}
  
-var level = 1
+@onready var recruiter: Recruiter = $"../../Recruiter"
+
+var level 
 var dialogue_selected : type
 var dialogue_value : int = 0
 
@@ -17,12 +19,52 @@ const EXP_L : String = "res://Dialogues/Player Dialog/EXP_L.txt"
 
 const EXIT : String = "res://Dialogues/Player Dialog/EXIT.txt"
 
+@onready var presentarse: Button = $"Background/Margin OPCIONES/HBoxContainer/Presentarse"
+@onready var habilidades: Button = $"Background/Margin OPCIONES/HBoxContainer/Habilidades"
+@onready var experiencia: Button = $"Background/Margin OPCIONES/HBoxContainer/Experiencia"
+@onready var huir: Button = $"Background/Margin OPCIONES/HBoxContainer/Huir"
+
+@onready var decir_verdad: Button = $"Background/Margin VERDAD _ MENTIRA/HBoxContainer/Decir Verdad"
+@onready var mentir: Button = $"Background/Margin VERDAD _ MENTIRA/HBoxContainer/Mentir"
+
+@onready var margin_opciones: MarginContainer = $"Background/Margin OPCIONES"
+@onready var margin_verdad___mentira: MarginContainer = $"Background/Margin VERDAD _ MENTIRA"
+
+func _ready() -> void:
+	level = GAME_MANAGER.battle_level
 
 func _process(delta: float) -> void:
 	if GAME_MANAGER.dialogue_manager.is_showing_dialogues:
 		hide()
 	else:
 		show()
+		
+		match level:
+			1:
+				match dialogue_value:
+					0:
+						habilidades.disabled = true
+						experiencia.disabled = true
+					
+			2:
+				match dialogue_value:
+					0:
+						habilidades.disabled = true
+						experiencia.disabled = true
+					1:
+						presentarse.disabled = true
+						habilidades.disabled = false
+						
+			3:
+				match dialogue_value:
+					0:
+						habilidades.disabled = true
+						experiencia.disabled = true
+					1:
+						presentarse.disabled = true
+						experiencia.disabled = false
+			4:
+				pass
 
 func _on_presentarse_pressed() -> void:
 	send_dialogue(type.P)
@@ -30,12 +72,14 @@ func _on_presentarse_pressed() -> void:
 
 
 func _on_habilidades_pressed() -> void:
-	send_dialogue(type.H)
+	margin_opciones.hide()
+	margin_verdad___mentira.show()
 	dialogue_selected = type.H
 
 
 func _on_experiencia_pressed() -> void:
-	send_dialogue(type.E)
+	margin_opciones.hide()
+	margin_verdad___mentira.show()
 	dialogue_selected = type.E
 
 
@@ -46,10 +90,14 @@ func _on_huir_pressed() -> void:
 
 func _on_decir_verdad_pressed() -> void:
 	send_dialogue(dialogue_selected, true)
+	margin_opciones.show()
+	margin_verdad___mentira.hide()
 
 
 func _on_mentir_pressed() -> void:
 	send_dialogue(dialogue_selected, false)
+	margin_opciones.show()
+	margin_verdad___mentira.hide()
 
 func send_dialogue(dialogue_selected_type : type, verdad : bool = true):
 	match level:
@@ -59,8 +107,13 @@ func send_dialogue(dialogue_selected_type : type, verdad : bool = true):
 					if dialogue_selected_type == type.P:
 						GAME_MANAGER.dialogue_manager.Put_Dialogue(
 							GAME_MANAGER.dialogue_manager.load_dialogues_from_txt(INTRO), 0.1)
+						await GAME_MANAGER.dialogue_manager.LargeDialogueFinished
+						recruiter.exit()
+							
+					else:
+						recruiter.exit()
 				1:
-					$Recruiter.exit()
+					recruiter.exit()
 			dialogue_value += 1
 
 		2:
@@ -68,16 +121,21 @@ func send_dialogue(dialogue_selected_type : type, verdad : bool = true):
 				0:
 					if dialogue_selected_type == type.P:
 						GAME_MANAGER.dialogue_manager.Put_Dialogue(
-							GAME_MANAGER.dialogue_manager.load_dialogues_from_txt(INTRO), 0.1)
+						GAME_MANAGER.dialogue_manager.load_dialogues_from_txt(INTRO), 0.1)
+						await GAME_MANAGER.dialogue_manager.LargeDialogueFinished
+						recruiter.skills()
+					else:
+						recruiter.exit()
 				1:
-					$Recruiter.intro_message()
-				2:
 					if dialogue_selected_type == type.H:
 						var path = SKILL if verdad else SKILL_L
 
 						GAME_MANAGER.dialogue_manager.Put_Dialogue(
-							GAME_MANAGER.dialogue_manager.load_dialogues_from_txt(path), 0.1)
-						$Recruiter.exit(verdad)
+						GAME_MANAGER.dialogue_manager.load_dialogues_from_txt(path), 0.1)
+						await GAME_MANAGER.dialogue_manager.LargeDialogueFinished
+						recruiter.exit(verdad)
+					else:
+						recruiter.exit()
 			dialogue_value += 1
 
 		3:
@@ -86,13 +144,11 @@ func send_dialogue(dialogue_selected_type : type, verdad : bool = true):
 					GAME_MANAGER.dialogue_manager.Put_Dialogue(
 						GAME_MANAGER.dialogue_manager.load_dialogues_from_txt(INTRO), 0.1)
 				1:
-					$Recruiter.intro_message()
-				2:
 					if dialogue_selected_type == type.E:
 						var path = EXP if verdad else EXP_L
 						GAME_MANAGER.dialogue_manager.Put_Dialogue(
 							GAME_MANAGER.dialogue_manager.load_dialogues_from_txt(path), 0.1)
-						$Recruiter.exit(verdad)
+						recruiter.exit(verdad)
 			dialogue_value += 1
 
 		4:
@@ -101,70 +157,14 @@ func send_dialogue(dialogue_selected_type : type, verdad : bool = true):
 					GAME_MANAGER.dialogue_manager.Put_Dialogue(
 						GAME_MANAGER.dialogue_manager.load_dialogues_from_txt(INTRO_L), 0.1)
 				1:
-					$Recruiter.intro_message()
-				2:
 					if dialogue_selected_type == type.E:
 						var path = EXP if verdad else EXP_L
 						GAME_MANAGER.dialogue_manager.Put_Dialogue(
 							GAME_MANAGER.dialogue_manager.load_dialogues_from_txt(path), 0.1)
-				3:
+				2:
 					if dialogue_selected_type == type.H:
 						var path = SKILL if verdad else SKILL_L
 						GAME_MANAGER.dialogue_manager.Put_Dialogue(
 							GAME_MANAGER.dialogue_manager.load_dialogues_from_txt(path), 0.1)
-						$Recruiter.exit()
+						recruiter.exit()
 			dialogue_value += 1
-
-#func send_dialogue(dialogue_selected_type : type, verdad : bool = true):
-	#dialogue_value += 1
-#
-	#var path := ""
-#
-	#match level:
-		#1:
-			#match dialogue_selected_type:
-				#type.P:
-					#path = INTRO
-				#type.EXIT:
-					#path = EXIT
-		#2:
-			#match dialogue_selected_type:
-				#type.P:
-					#path = INTRO
-				#type.H:
-					#path = SKILL
-				#type.EXIT:
-					#path = EXIT
-		#3:
-			#match dialogue_selected_type:
-				#type.P:
-					#path = INTRO
-				#type.E:
-					#path = EXP
-				#type.EXIT:
-					#path = EXIT 
-		#4:
-			#match dialogue_selected_type:
-				#type.P:
-					#path = INTRO_L
-				#type.H:
-					#path = SKILL_L
-				#type.E:
-					#path = EXP_L
-				#type.EXIT:
-					#path = EXIT
-#
-	#if path == "":
-		#match dialogue_selected_type:
-			#type.P:
-				#path = INTRO if verdad else INTRO_L
-			#type.H:
-				#path = SKILL if verdad else SKILL_L
-			#type.E:
-				#path = EXP if verdad else EXP_L
-			#type.EXIT:
-				#path = EXIT
-#
-	#if path != "":
-		#var dialogues = GAME_MANAGER.dialogue_manager.load_dialogues_from_txt(path)
-		#GAME_MANAGER.dialogue_manager.Put_Dialogue(dialogues,0.3)

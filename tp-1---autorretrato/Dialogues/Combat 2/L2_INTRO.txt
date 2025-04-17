@@ -1,0 +1,3 @@
+c:Recruiter entra en la entrevista. 
+recruiter: Hola, no tengo mucho tiempo...
+recruiter: podrías empezar presentandote
