@@ -155,11 +155,15 @@ func load_dialogues_from_txt(path: String) -> Array[Dialogue]:
 		
 		var speaker := parts[0].strip_edges().to_lower()
 		var text := parts[1].strip_edges()
-		
-		var icon = GAME_MANAGER.ICONS.get(speaker, GAME_MANAGER.DEFAULT_ICON)
+
+		var icon = null
+		if GAME_MANAGER.ICONS.has(speaker):
+			icon = GAME_MANAGER.ICONS[speaker]
+
 		dialogues.append(Dialogue.new(icon, text))
 	
 	return dialogues
+
 
 ### BBCode Help
 #BOLD [b]{text}[/b]

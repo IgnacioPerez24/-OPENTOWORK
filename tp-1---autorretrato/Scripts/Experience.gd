@@ -36,6 +36,7 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 func make_recolectable():
 	target_player = GAME_MANAGER.player
 	if target_player:
+		await get_tree().create_timer(0.5).timeout
 		fly_to_player()
 
 func fly_to_player():

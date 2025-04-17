@@ -1,4 +1,5 @@
 extends AnimatedSprite2D
+class_name Recruiter
 
 @export var Level : int = 0
 
