@@ -230,19 +230,6 @@ script = ExtResource("1_oxf17")
 
 [node name="DecisionPop-up" parent="CanvasLayer2" instance=ExtResource("19_387br")]
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
-
-[node name="Camera2D" type="Camera2D" parent="."]
-position = Vector2(198, 112)
-zoom = Vector2(2.955, 2.955)
-
-[node name="Battle player" parent="." instance=ExtResource("2_1ruyk")]
-position = Vector2(70, 138)
-
-[node name="Recruiter" parent="." instance=ExtResource("3_fonr4")]
-position = Vector2(296, 70)
-Level = 1
-
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
 [node name="TextureRect" type="TextureRect" parent="CanvasLayer"]
@@ -267,6 +254,19 @@ grow_vertical = 2
 texture = SubResource("GradientTexture2D_ljaiu")
 
 [node name="Battle menu" parent="CanvasLayer" instance=ExtResource("4_1otgo")]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(198, 112)
+zoom = Vector2(2.955, 2.955)
+
+[node name="Battle player" parent="." instance=ExtResource("2_1ruyk")]
+position = Vector2(70, 138)
+
+[node name="Recruiter" parent="." instance=ExtResource("3_fonr4")]
+position = Vector2(296, 70)
+Level = 1
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {

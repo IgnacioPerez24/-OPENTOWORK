@@ -44,7 +44,39 @@ patch_margin_top = 4
 patch_margin_right = 5
 patch_margin_bottom = 5
 
-[node name="MarginContainer" type="MarginContainer" parent="Background"]
+[node name="Margin OPCIONES" type="MarginContainer" parent="Background"]
+layout_mode = 2
+theme_override_constants/margin_left = 45
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 45
+theme_override_constants/margin_bottom = 25
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Background/Margin OPCIONES"]
+layout_mode = 2
+theme_override_constants/separation = 45
+alignment = 1
+
+[node name="Presentarse" type="Button" parent="Background/Margin OPCIONES/HBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_73636")
+text = "Presentarse"
+
+[node name="Habilidades" type="Button" parent="Background/Margin OPCIONES/HBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_73636")
+text = "Habilidades"
+
+[node name="Experiencia" type="Button" parent="Background/Margin OPCIONES/HBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_73636")
+text = "Experiencia"
+
+[node name="Huir" type="Button" parent="Background/Margin OPCIONES/HBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_73636")
+text = "Huir"
+
+[node name="Margin VERDAD _ MENTIRA" type="MarginContainer" parent="Background"]
 visible = false
 layout_mode = 2
 theme_override_constants/margin_left = 45
@@ -52,49 +84,24 @@ theme_override_constants/margin_top = 15
 theme_override_constants/margin_right = 45
 theme_override_constants/margin_bottom = 25
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Background/MarginContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="Background/Margin VERDAD _ MENTIRA"]
 layout_mode = 2
 theme_override_constants/separation = 45
 alignment = 1
 
-[node name="Presentarse" type="Button" parent="Background/MarginContainer/HBoxContainer"]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("1_73636")
-text = "Presentarse"
-
-[node name="Habilidades" type="Button" parent="Background/MarginContainer/HBoxContainer"]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("1_73636")
-text = "Habilidades"
-
-[node name="Experiencia" type="Button" parent="Background/MarginContainer/HBoxContainer"]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("1_73636")
-text = "Experiencia"
-
-[node name="Huir" type="Button" parent="Background/MarginContainer/HBoxContainer"]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("1_73636")
-text = "Huir"
-
-[node name="MarginContainer2" type="MarginContainer" parent="Background"]
-layout_mode = 2
-theme_override_constants/margin_left = 45
-theme_override_constants/margin_top = 15
-theme_override_constants/margin_right = 45
-theme_override_constants/margin_bottom = 25
-
-[node name="HBoxContainer" type="HBoxContainer" parent="Background/MarginContainer2"]
-layout_mode = 2
-theme_override_constants/separation = 45
-alignment = 1
-
-[node name="Presentarse" type="Button" parent="Background/MarginContainer2/HBoxContainer"]
+[node name="Decir Verdad" type="Button" parent="Background/Margin VERDAD _ MENTIRA/HBoxContainer"]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("1_73636")
 text = "Decir verdad"
 
-[node name="Habilidades" type="Button" parent="Background/MarginContainer2/HBoxContainer"]
+[node name="Mentir" type="Button" parent="Background/Margin VERDAD _ MENTIRA/HBoxContainer"]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("1_73636")
 text = "Mentir"
+
+[connection signal="pressed" from="Background/Margin OPCIONES/HBoxContainer/Presentarse" to="." method="_on_presentarse_pressed"]
+[connection signal="pressed" from="Background/Margin OPCIONES/HBoxContainer/Habilidades" to="." method="_on_habilidades_pressed"]
+[connection signal="pressed" from="Background/Margin OPCIONES/HBoxContainer/Experiencia" to="." method="_on_experiencia_pressed"]
+[connection signal="pressed" from="Background/Margin OPCIONES/HBoxContainer/Huir" to="." method="_on_huir_pressed"]
+[connection signal="pressed" from="Background/Margin VERDAD _ MENTIRA/HBoxContainer/Decir Verdad" to="." method="_on_decir_verdad_pressed"]
+[connection signal="pressed" from="Background/Margin VERDAD _ MENTIRA/HBoxContainer/Mentir" to="." method="_on_mentir_pressed"]
