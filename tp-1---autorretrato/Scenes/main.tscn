@@ -27,6 +27,7 @@ position = Vector2(552, 336)
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
 [node name="DialogueManager" parent="CanvasLayer" instance=ExtResource("4_kry3j")]
+metadata/_edit_use_anchors_ = true
 
 [node name="DecisionPop-up" parent="CanvasLayer" instance=ExtResource("6_21xkr")]
 
