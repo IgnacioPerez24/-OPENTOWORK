@@ -3,6 +3,7 @@ extends Node2D
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var godot: Sprite2D = $Godot
 @onready var area_2d: Area2D = $Area2D
+@onready var f_sprite: Sprite2D = $"F sprite"
 
 const GODOT_1 = preload("res://Sprites/World/Godot1.png")
 const GODOT_2 = preload("res://Sprites/World/Godot2.png")
@@ -35,6 +36,8 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 			godot.texture = GODOT_4
 		0:
 			animation_player.play("destroy")
+			f_sprite.visible = false
+			$StaticBody2D/CollisionShape2D.disabled = true
 
 func make_recolectable():
 	target_player = GAME_MANAGER.player
@@ -51,8 +54,8 @@ func fly_to_player():
 	tween.connect("finished", Callable(self, "_on_tween_finished"))
 
 func _on_tween_finished():
-	GAME_MANAGER.player.give_exp(25)
-	print("Player experience: " + str(GAME_MANAGER.player.experience))
+	GAME_MANAGER.player.give_exp()
+	print("Player experience: " + str(GAME_MANAGER.player.godots_mined))
 	queue_free()
 
 

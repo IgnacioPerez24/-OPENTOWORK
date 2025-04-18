@@ -1,7 +1,7 @@
-[gd_scene load_steps=21 format=3 uid="uid://1pocuejdvbag"]
+[gd_scene load_steps=22 format=3 uid="uid://1pocuejdvbag"]
 
 [ext_resource type="Script" uid="uid://btumnsg2uasen" path="res://Scripts/Experience.gd" id="1_vvhan"]
-[ext_resource type="Texture2D" uid="uid://dl5ukl27wccn8" path="res://Sprites/UI/Buttons/E.png" id="2_2wtty"]
+[ext_resource type="Texture2D" uid="uid://cwfjtbjrxk6sm" path="res://Sprites/UI/Buttons/F.png" id="2_2wtty"]
 [ext_resource type="Texture2D" uid="uid://cujcf7v3dau8s" path="res://Sprites/World/Godot.png" id="2_gjokc"]
 [ext_resource type="Texture2D" uid="uid://ccbgb4p4dcaya" path="res://Sprites/World/Godot5.png" id="3_bc1cb"]
 [ext_resource type="Texture2D" uid="uid://bdpt4c2g1l438" path="res://Sprites/World/Godot6.png" id="4_vtg1l"]
@@ -103,7 +103,7 @@ step = 0.25
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("../Sprite2D:position")
+tracks/0/path = NodePath("../F sprite:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -118,7 +118,7 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("../Sprite2D:position")
+tracks/0/path = NodePath("../F sprite:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -133,7 +133,7 @@ resource_name = "none"
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("../Sprite2D:position")
+tracks/0/path = NodePath("../F sprite:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -153,10 +153,13 @@ _data = {
 [sub_resource type="CircleShape2D" id="CircleShape2D_7gltk"]
 radius = 19.0
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_2wtty"]
+radius = 14.0357
+
 [node name="Godot" type="Node2D"]
 script = ExtResource("1_vvhan")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="F sprite" type="Sprite2D" parent="."]
 position = Vector2(0, -37)
 texture = ExtResource("2_2wtty")
 
@@ -189,6 +192,12 @@ libraries = {
 position = Vector2(0, -13)
 shape = SubResource("CircleShape2D_7gltk")
 debug_color = Color(0.702957, 0.428936, 0.631235, 0.42)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(0, -13)
+shape = SubResource("CircleShape2D_2wtty")
 
 [connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
