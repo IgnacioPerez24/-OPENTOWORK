@@ -64,11 +64,29 @@ func _process(delta: float) -> void:
 						presentarse.disabled = true
 						experiencia.disabled = false
 			4:
-				pass
+				match dialogue_value:
+					0:
+						presentarse.disabled = false
+						habilidades.disabled = true
+						experiencia.disabled = true
+					1:
+						presentarse.disabled = true
+						habilidades.disabled = false
+						experiencia.disabled = true
+					2:
+						presentarse.disabled = true
+						habilidades.disabled = true
+						experiencia.disabled = false
 
 func _on_presentarse_pressed() -> void:
-	send_dialogue(type.P)
 	dialogue_selected = type.P
+	
+	if not level == 4 and dialogue_value == 0:
+		send_dialogue(type.P)
+	else:
+		margin_opciones.hide()
+		margin_verdad___mentira.show()
+		decir_verdad.disabled = true
 
 
 func _on_habilidades_pressed() -> void:
@@ -141,30 +159,38 @@ func send_dialogue(dialogue_selected_type : type, verdad : bool = true):
 		3:
 			match dialogue_value:
 				0:
-					GAME_MANAGER.dialogue_manager.Put_Dialogue(
-						GAME_MANAGER.dialogue_manager.load_dialogues_from_txt(INTRO), 0.1)
+					if dialogue_selected_type == type.P:
+						GAME_MANAGER.dialogue_manager.Put_Dialogue(
+							GAME_MANAGER.dialogue_manager.load_dialogues_from_txt(INTRO), 0.1)
+						await GAME_MANAGER.dialogue_manager.LargeDialogueFinished
+						recruiter.experience(verdad)
 				1:
 					if dialogue_selected_type == type.E:
 						var path = EXP if verdad else EXP_L
 						GAME_MANAGER.dialogue_manager.Put_Dialogue(
 							GAME_MANAGER.dialogue_manager.load_dialogues_from_txt(path), 0.1)
+						await GAME_MANAGER.dialogue_manager.LargeDialogueFinished
 						recruiter.exit(verdad)
 			dialogue_value += 1
 
 		4:
 			match dialogue_value:
 				0:
-					GAME_MANAGER.dialogue_manager.Put_Dialogue(
-						GAME_MANAGER.dialogue_manager.load_dialogues_from_txt(INTRO_L), 0.1)
+					if dialogue_selected_type == type.P:
+						GAME_MANAGER.dialogue_manager.Put_Dialogue(
+							GAME_MANAGER.dialogue_manager.load_dialogues_from_txt(INTRO_L), 0.1)
+						await GAME_MANAGER.dialogue_manager.LargeDialogueFinished
+						recruiter.experience(verdad)
 				1:
-					if dialogue_selected_type == type.E:
-						var path = EXP if verdad else EXP_L
-						GAME_MANAGER.dialogue_manager.Put_Dialogue(
-							GAME_MANAGER.dialogue_manager.load_dialogues_from_txt(path), 0.1)
-				2:
 					if dialogue_selected_type == type.H:
-						var path = SKILL if verdad else SKILL_L
 						GAME_MANAGER.dialogue_manager.Put_Dialogue(
-							GAME_MANAGER.dialogue_manager.load_dialogues_from_txt(path), 0.1)
+							GAME_MANAGER.dialogue_manager.load_dialogues_from_txt(SKILL_L), 0.1)
+						await GAME_MANAGER.dialogue_manager.LargeDialogueFinished
+						recruiter.skills(verdad)
+				2:
+					if dialogue_selected_type == type.E:
+						GAME_MANAGER.dialogue_manager.Put_Dialogue(
+							GAME_MANAGER.dialogue_manager.load_dialogues_from_txt(EXP_L), 0.1)
+						await GAME_MANAGER.dialogue_manager.LargeDialogueFinished
 						recruiter.exit()
 			dialogue_value += 1

@@ -233,6 +233,7 @@ script = ExtResource("1_oxf17")
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
 [node name="TextureRect" type="TextureRect" parent="CanvasLayer"]
+z_index = 5
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -243,7 +244,6 @@ expand_mode = 5
 stretch_mode = 5
 
 [node name="TextureRect" type="TextureRect" parent="CanvasLayer/TextureRect"]
-modulate = Color(1, 1, 1, 0)
 z_index = -1
 layout_mode = 1
 anchors_preset = 15
