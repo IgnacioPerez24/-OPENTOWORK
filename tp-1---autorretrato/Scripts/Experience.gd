@@ -1,5 +1,5 @@
 extends Node2D
-
+@onready var e_animation: AnimationPlayer = $"E animation"
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var godot: Sprite2D = $Godot
 @onready var area_2d: Area2D = $Area2D
@@ -12,6 +12,9 @@ const GODOT_5 = preload("res://Sprites/World/Godot5.png")
 
 var life : int = 100
 var target_player
+
+func _ready() -> void:
+	e_animation.play("none")
 
 func _process(delta: float) -> void:
 	
@@ -51,3 +54,12 @@ func _on_tween_finished():
 	GAME_MANAGER.player.give_exp(25)
 	print("Player experience: " + str(GAME_MANAGER.player.experience))
 	queue_free()
+
+
+func _on_area_1(area: Area2D) -> void:
+	e_animation.play("E")
+
+
+func _on_area_2d_2_body_exited(body: Node2D) -> void:
+	if body is Player:
+		e_animation.play_backwards("E Anim")

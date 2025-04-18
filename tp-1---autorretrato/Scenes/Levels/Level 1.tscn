@@ -1,10 +1,11 @@
-[gd_scene load_steps=6 format=4 uid="uid://0fmkwxmkfetr"]
+[gd_scene load_steps=7 format=4 uid="uid://0fmkwxmkfetr"]
 
 [ext_resource type="PackedScene" uid="uid://djs7xqjjporsi" path="res://Tilesets/tile_map.tscn" id="1_nytic"]
 [ext_resource type="TileSet" uid="uid://cpxtbynr8vukh" path="res://Tilesets/world.tres" id="2_e57xo"]
 [ext_resource type="PackedScene" uid="uid://sbd7vtc8660i" path="res://Scenes/Player.tscn" id="3_d80xo"]
 [ext_resource type="PackedScene" uid="uid://ccfrwwaow7bu8" path="res://Scenes/DialogueManager.tscn" id="4_gk1sg"]
 [ext_resource type="PackedScene" uid="uid://crvpf6gr3frml" path="res://Scenes/Decision pop-up.tscn" id="5_st7rb"]
+[ext_resource type="PackedScene" uid="uid://1pocuejdvbag" path="res://Scenes/godot.tscn" id="6_e57xo"]
 
 [node name="Level1" type="Node2D"]
 
@@ -31,3 +32,18 @@ zoom = Vector2(3.95, 3.95)
 metadata/_edit_use_anchors_ = true
 
 [node name="DecisionPop-up" parent="CanvasLayer" instance=ExtResource("5_st7rb")]
+
+[node name="Godot" parent="." instance=ExtResource("6_e57xo")]
+position = Vector2(49, 343)
+
+[node name="Godot2" parent="." instance=ExtResource("6_e57xo")]
+position = Vector2(104, 390)
+
+[node name="Godot3" parent="." instance=ExtResource("6_e57xo")]
+position = Vector2(172, 335)
+
+[node name="Godot4" parent="." instance=ExtResource("6_e57xo")]
+position = Vector2(224, 388)
+
+[node name="Godot5" parent="." instance=ExtResource("6_e57xo")]
+position = Vector2(282, 332)
