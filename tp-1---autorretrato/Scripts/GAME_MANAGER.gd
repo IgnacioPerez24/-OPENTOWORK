@@ -21,6 +21,8 @@ var player : Player
 var player_can_moove : bool = true
 var battle_level = 0
 var level = 1
+var current_phase : String = "World"
+var scene_transition 
 
 func _ready() -> void:
 	pass
@@ -31,3 +33,6 @@ func reload_icons() -> void:
 	"recruiter": RECRUITER_ICON,
 	"npc" : NPC_ICON
 }
+
+func change_scene(scene : PackedScene):
+	get_tree().change_scene_to_packed(scene)

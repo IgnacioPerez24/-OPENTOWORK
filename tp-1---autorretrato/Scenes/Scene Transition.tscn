@@ -1,0 +1,138 @@
+[gd_scene load_steps=19 format=3 uid="uid://dxubvlep1wd1e"]
+
+[ext_resource type="Script" uid="uid://b8h03kcg5xyod" path="res://Scripts/scene_transition.gd" id="1_qedcv"]
+[ext_resource type="Texture2D" uid="uid://dmbxwrn4sqqvc" path="res://Sprites/Transition animation/Trasition1.png" id="2_r4sdb"]
+[ext_resource type="Texture2D" uid="uid://gdh666u484kq" path="res://Sprites/Transition animation/Trasition2.png" id="3_hx0l6"]
+[ext_resource type="Texture2D" uid="uid://c4avsk76vgkv" path="res://Sprites/Transition animation/Trasition3.png" id="4_5e508"]
+[ext_resource type="Texture2D" uid="uid://ci87u5xyj1mea" path="res://Sprites/Transition animation/Trasition4.png" id="5_m3wdf"]
+[ext_resource type="Texture2D" uid="uid://d0rshjrlerhyo" path="res://Sprites/Transition animation/Trasition5.png" id="6_53uqb"]
+[ext_resource type="Texture2D" uid="uid://kx46tgtqibvh" path="res://Sprites/Transition animation/Trasition6.png" id="7_7hl8m"]
+[ext_resource type="Texture2D" uid="uid://dkxlgm6powpqt" path="res://Sprites/Transition animation/Trasition7.png" id="8_6s5a2"]
+[ext_resource type="Texture2D" uid="uid://dngt4pvmo8mdx" path="res://Sprites/Transition animation/Trasition8.png" id="9_pmdsv"]
+[ext_resource type="Texture2D" uid="uid://csepk0uyk5f2l" path="res://Sprites/Transition animation/Trasition9.png" id="10_3mjvx"]
+[ext_resource type="Texture2D" uid="uid://c2gk8ntunvt54" path="res://Sprites/Transition animation/Trasition10.png" id="11_lhu3t"]
+[ext_resource type="Texture2D" uid="uid://b5ix5s5hbkri8" path="res://Sprites/Transition animation/Trasition11.png" id="12_llg84"]
+[ext_resource type="Texture2D" uid="uid://etg0iiqxqvpg" path="res://Sprites/Transition animation/Trasition12.png" id="13_gkwuk"]
+
+[sub_resource type="Animation" id="Animation_io1bm"]
+resource_name = "transition_in"
+length = 1.1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MarginContainer/TextureRect:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("2_r4sdb"), ExtResource("3_hx0l6"), ExtResource("4_5e508"), ExtResource("5_m3wdf"), ExtResource("6_53uqb"), ExtResource("7_7hl8m"), ExtResource("8_6s5a2"), ExtResource("9_pmdsv"), ExtResource("10_3mjvx"), ExtResource("11_lhu3t"), ExtResource("12_llg84"), ExtResource("13_gkwuk")]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(1.1),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"change_to_combat"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_h6ne8"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MarginContainer/TextureRect:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_r4sdb")]
+}
+
+[sub_resource type="Animation" id="Animation_qedcv"]
+resource_name = "transition_out"
+length = 1.1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MarginContainer/TextureRect:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("13_gkwuk"), ExtResource("12_llg84"), ExtResource("11_lhu3t"), ExtResource("10_3mjvx"), ExtResource("9_pmdsv"), ExtResource("8_6s5a2"), ExtResource("7_7hl8m"), ExtResource("6_53uqb"), ExtResource("5_m3wdf"), ExtResource("4_5e508"), ExtResource("3_hx0l6"), ExtResource("2_r4sdb")]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(1.1),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"cahnge_to_world"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_r4sdb"]
+resource_name = "default"
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MarginContainer/TextureRect:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [null]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_j08ar"]
+_data = {
+&"RESET": SubResource("Animation_h6ne8"),
+&"default": SubResource("Animation_r4sdb"),
+&"transition_in": SubResource("Animation_io1bm"),
+&"transition_out": SubResource("Animation_qedcv")
+}
+
+[node name="SceneTransition" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_qedcv")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer"]
+layout_mode = 2
+texture = ExtResource("2_r4sdb")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_j08ar")
+}

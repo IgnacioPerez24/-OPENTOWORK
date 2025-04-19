@@ -17,7 +17,7 @@ var habilities : Array[String] = []
 var interactuable
 var is_facing_right: bool = true
 var is_mining: bool = false  
-var godots_mined : int = 0
+var godots_mined : int = 5
 
 func _ready() -> void:
 	GAME_MANAGER.player = self

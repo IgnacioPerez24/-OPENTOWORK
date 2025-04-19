@@ -35,7 +35,7 @@ func interact():
 			if is_pc and GAME_MANAGER.player.godots_mined == 5:
 				load_dialogue(L1_PC_SI)
 				await GAME_MANAGER.dialogue_manager.LargeDialogueFinished
-				#animacion de cambio de escena a combate
+				GAME_MANAGER.scene_transition.start()
 				
 			elif is_pc and GAME_MANAGER.player.godots_mined < 5:
 				load_dialogue(L1_PC_NO)
@@ -47,7 +47,7 @@ func interact():
 			if is_pc and GAME_MANAGER.player.godots_mined == 5:
 				load_dialogue(L2_PC_SI)
 				await GAME_MANAGER.dialogue_manager.LargeDialogueFinished
-				#animacion de cambio de escena a combate
+				GAME_MANAGER.scene_transition.start()
 			
 			elif is_pc and GAME_MANAGER.player.godots_mined < 5:
 				load_dialogue(L2_PC_NO)
@@ -59,7 +59,7 @@ func interact():
 			if is_pc and GAME_MANAGER.player.godots_mined == 5:
 				load_dialogue(L3_PC_SI)
 				await GAME_MANAGER.dialogue_manager.LargeDialogueFinished
-				#animacion de cambio de escena a combate
+				GAME_MANAGER.scene_transition.start()
 			
 			elif is_pc and GAME_MANAGER.player.godots_mined < 5:
 				load_dialogue(L3_PC_NO)
@@ -71,7 +71,7 @@ func interact():
 			if is_pc :
 				load_dialogue(L4_PC_SI)
 				await GAME_MANAGER.dialogue_manager.LargeDialogueFinished
-				#animacion de cambio de escena a combate
+				GAME_MANAGER.scene_transition.start()
 
 func _on_area_2d_area_entered(area: Area2D) -> void:
 	animation_player.play("E Anim")

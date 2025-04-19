@@ -1,9 +1,10 @@
-[gd_scene load_steps=25 format=3 uid="uid://rtvdyjkf4gmh"]
+[gd_scene load_steps=26 format=3 uid="uid://rtvdyjkf4gmh"]
 
 [ext_resource type="Script" uid="uid://cxx35j1ipi2" path="res://Scripts/Battle.gd" id="1_oxf17"]
 [ext_resource type="PackedScene" uid="uid://dp1gkceyth70s" path="res://Scenes/battle_player.tscn" id="2_1ruyk"]
 [ext_resource type="PackedScene" uid="uid://dj85aogiujyrr" path="res://Scenes/recruiter.tscn" id="3_fonr4"]
 [ext_resource type="PackedScene" uid="uid://dncclvh65gv8x" path="res://Scenes/battle_menu.tscn" id="4_1otgo"]
+[ext_resource type="PackedScene" uid="uid://dxubvlep1wd1e" path="res://Scenes/Scene Transition.tscn" id="4_387br"]
 [ext_resource type="Texture2D" uid="uid://b5iqlbegs1ttk" path="res://Sprites/Combat Intro/Combat_Intro1.png" id="12_cwdtu"]
 [ext_resource type="Texture2D" uid="uid://5517q206dd5w" path="res://Sprites/Combat Intro/Combat_Intro2.png" id="13_ljaiu"]
 [ext_resource type="Texture2D" uid="uid://supn75ksh55n" path="res://Sprites/Combat Intro/Combat_Intro3.png" id="14_gpeip"]
@@ -229,6 +230,14 @@ script = ExtResource("1_oxf17")
 [node name="DialogueManager" parent="CanvasLayer2" instance=ExtResource("18_486ce")]
 
 [node name="DecisionPop-up" parent="CanvasLayer2" instance=ExtResource("19_387br")]
+
+[node name="SceneTransition" parent="CanvasLayer2" instance=ExtResource("4_387br")]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
