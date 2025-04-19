@@ -19,7 +19,8 @@ var decision_pop_up
 var decisions : Array[String] = []
 var player : Player
 var player_can_moove : bool = true
-var battle_level = 4
+var battle_level = 0
+var level = 0
 
 func _ready() -> void:
 	pass

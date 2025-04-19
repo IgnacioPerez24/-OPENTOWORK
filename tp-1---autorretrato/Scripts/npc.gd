@@ -10,12 +10,68 @@ class_name NPC
 var dialogue_file_path: String
 var recruiters : Array[Recruiter] 
 
-func interact():
-	if dialogue_file_path != "":
-		GAME_MANAGER.NPC_ICON = icon
-		GAME_MANAGER.reload_icons()
-		var dialogues = GAME_MANAGER.dialogue_manager.load_dialogues_from_txt(dialogue_file_path)
-		GAME_MANAGER.dialogue_manager.Put_Dialogue(dialogues, 0.1)
+
+var L1_NPC : String = "res://Dialogues/Levels/Level 1/L1_NPC.txt"
+var L1_PC_NO : String = "res://Dialogues/Levels/Level 1/L1_PC_NO.txt"
+var L1_PC_SI : String = "res://Dialogues/Levels/Level 1/L1_PC_SI.txt"
+var L1_PLAYER_INTRO : String = "res://Dialogues/Levels/Level 1/L1_Player_intro.txt" 
+
+var L2_NPC : String = "res://Dialogues/Levels/Level 2/L2_NPC.txt"
+var L2_PC_NO : String = "res://Dialogues/Levels/Level 2/L2_PC_NO.txt"
+var L2_PC_SI : String = "res://Dialogues/Levels/Level 2/L2_PC_SI.txt"
+
+var L3_NPC : String = "res://Dialogues/Levels/Level 3/L3_NPC.txt"
+var L3_PC_NO : String = "res://Dialogues/Levels/Level 3/L3_PC_NO.txt"
+var L3_PC_SI : String = "res://Dialogues/Levels/Level 3/L3_PC_SI.txt"
+var L3_PLAYER_MINING : String = "res://Dialogues/Levels/Level 3/L3_Player_mining.txt"
+
+var L4_PC_SI : String = "res://Dialogues/Levels/Level 4/L4_PC_SI.txt"
+var L4_PLAYER : String = "res://Dialogues/Levels/Level 4/L4_Player.txt"
+
+func interact():	
+	
+	match GAME_MANAGER.level:
+		1:
+			if is_pc and GAME_MANAGER.player.godots_mined == 5:
+				load_dialogue(L1_PC_SI)
+				await GAME_MANAGER.dialogue_manager.LargeDialogueFinished
+				#animacion de cambio de escena a combate
+				
+			elif is_pc and GAME_MANAGER.player.godots_mined < 5:
+				load_dialogue(L1_PC_NO)
+			
+			elif not is_pc:
+				load_dialogue(L1_NPC)
+		
+		2:
+			if is_pc and GAME_MANAGER.player.godots_mined == 5:
+				load_dialogue(L2_PC_SI)
+				await GAME_MANAGER.dialogue_manager.LargeDialogueFinished
+				#animacion de cambio de escena a combate
+			
+			elif is_pc and GAME_MANAGER.player.godots_mined < 5:
+				load_dialogue(L2_PC_NO)
+			
+			elif not is_pc:
+				load_dialogue(L2_NPC)
+		
+		3:
+			if is_pc and GAME_MANAGER.player.godots_mined == 5:
+				load_dialogue(L3_PC_SI)
+				await GAME_MANAGER.dialogue_manager.LargeDialogueFinished
+				#animacion de cambio de escena a combate
+			
+			elif is_pc and GAME_MANAGER.player.godots_mined < 5:
+				load_dialogue(L3_PC_NO)
+			
+			elif not is_pc:
+				load_dialogue(L3_NPC)
+		
+		4:
+			if is_pc :
+				load_dialogue(L4_PC_SI)
+				await GAME_MANAGER.dialogue_manager.LargeDialogueFinished
+				#animacion de cambio de escena a combate
 
 func _on_area_2d_area_entered(area: Area2D) -> void:
 	animation_player.play("E Anim")
@@ -24,3 +80,9 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 func _on_area_2d_area_exited(area: Area2D) -> void:
 	animation_player.play_backwards("E Anim")
 	GAME_MANAGER.player.interactuable = null
+
+func load_dialogue(dialogue : String):
+	GAME_MANAGER.NPC_ICON = icon
+	GAME_MANAGER.reload_icons()
+	var dialogues = GAME_MANAGER.dialogue_manager.load_dialogues_from_txt(dialogue)
+	GAME_MANAGER.dialogue_manager.Put_Dialogue(dialogues, 0.1)
