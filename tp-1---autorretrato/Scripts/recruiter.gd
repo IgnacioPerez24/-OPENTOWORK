@@ -64,7 +64,7 @@ func exit(response : bool = true):
 		
 	GAME_MANAGER.dialogue_manager.Put_Dialogue(dialogue, 0.1)
 	await GAME_MANAGER.dialogue_manager.LargeDialogueFinished
-	GAME_MANAGER.battle_scene_transition.start()
+	GAME_MANAGER.scene_transition.start(true)
 
 func skills(response : bool = true):
 	var dialogue 

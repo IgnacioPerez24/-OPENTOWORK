@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=4 uid="uid://0fmkwxmkfetr"]
+[gd_scene load_steps=9 format=4 uid="uid://0fmkwxmkfetr"]
 
 [ext_resource type="PackedScene" uid="uid://djs7xqjjporsi" path="res://Tilesets/tile_map.tscn" id="1_nytic"]
 [ext_resource type="TileSet" uid="uid://cpxtbynr8vukh" path="res://Tilesets/world.tres" id="2_e57xo"]
@@ -7,7 +7,6 @@
 [ext_resource type="PackedScene" uid="uid://crvpf6gr3frml" path="res://Scenes/Decision pop-up.tscn" id="5_st7rb"]
 [ext_resource type="PackedScene" uid="uid://1pocuejdvbag" path="res://Scenes/godot.tscn" id="6_e57xo"]
 [ext_resource type="PackedScene" uid="uid://ch02nb52li7me" path="res://Scenes/NPC.tscn" id="6_gk1sg"]
-[ext_resource type="PackedScene" uid="uid://dxubvlep1wd1e" path="res://Scenes/Scene Transition.tscn" id="6_st7rb"]
 [ext_resource type="PackedScene" uid="uid://bhq4dgvnkqdky" path="res://Scenes/pc_npc.tscn" id="7_d80xo"]
 
 [node name="Level1" type="Node2D"]
@@ -35,15 +34,6 @@ zoom = Vector2(3.95, 3.95)
 metadata/_edit_use_anchors_ = true
 
 [node name="DecisionPop-up" parent="CanvasLayer" instance=ExtResource("5_st7rb")]
-
-[node name="SceneTransition" parent="CanvasLayer" instance=ExtResource("6_st7rb")]
-visible = false
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-is_world = true
 
 [node name="Godot" parent="." instance=ExtResource("6_e57xo")]
 position = Vector2(49, 343)
