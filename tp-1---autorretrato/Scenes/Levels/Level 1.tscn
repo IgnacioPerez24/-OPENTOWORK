@@ -35,9 +35,6 @@ metadata/_edit_use_anchors_ = true
 
 [node name="DecisionPop-up" parent="CanvasLayer" instance=ExtResource("5_st7rb")]
 
-[node name="Npc" parent="CanvasLayer" instance=ExtResource("6_gk1sg")]
-position = Vector2(397, 347)
-
 [node name="Godot" parent="." instance=ExtResource("6_e57xo")]
 position = Vector2(49, 343)
 
@@ -55,3 +52,6 @@ position = Vector2(282, 332)
 
 [node name="Npc2" parent="." instance=ExtResource("7_d80xo")]
 position = Vector2(505, 375)
+
+[node name="Npc" parent="." instance=ExtResource("6_gk1sg")]
+position = Vector2(412, 342)

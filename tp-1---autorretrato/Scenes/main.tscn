@@ -43,11 +43,10 @@ shape = SubResource("RectangleShape2D_21xkr")
 
 [node name="Npc" parent="." instance=ExtResource("6_6bp64")]
 position = Vector2(477, 333)
-npc_name = null
-is_pc = null
 
 [node name="Npc2" parent="." instance=ExtResource("7_344ge")]
 position = Vector2(479, 386)
+npc_name = ""
 
 [node name="Godot" parent="." instance=ExtResource("6_ynf5e")]
 position = Vector2(553, 400)

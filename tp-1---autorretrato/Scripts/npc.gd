@@ -76,6 +76,7 @@ func interact():
 func _on_area_2d_area_entered(area: Area2D) -> void:
 	animation_player.play("E Anim")
 	GAME_MANAGER.player.interactuable = self
+	print(GAME_MANAGER.player.interactuable)
 
 func _on_area_2d_area_exited(area: Area2D) -> void:
 	animation_player.play_backwards("E Anim")
