@@ -22,7 +22,8 @@ var player_can_moove : bool = true
 var battle_level = 0
 var level = 1
 var current_phase : String = "World"
-var scene_transition 
+var world_scene_transition
+var battle_scene_transition 
 
 func _ready() -> void:
 	pass

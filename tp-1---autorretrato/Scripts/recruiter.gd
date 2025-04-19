@@ -63,6 +63,8 @@ func exit(response : bool = true):
 			dialogue = GAME_MANAGER.dialogue_manager.load_dialogues_from_txt(L4_EXIT)
 		
 	GAME_MANAGER.dialogue_manager.Put_Dialogue(dialogue, 0.1)
+	await GAME_MANAGER.dialogue_manager.LargeDialogueFinished
+	GAME_MANAGER.battle_scene_transition.start()
 
 func skills(response : bool = true):
 	var dialogue 
