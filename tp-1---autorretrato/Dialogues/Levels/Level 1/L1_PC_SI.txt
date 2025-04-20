@@ -1,1 +1,6 @@
-c:L1_PC_SI
+npc:Enviando CV a 334 recruiters...
+c: Procesando
+c:.
+c:..
+c:...
+npc:Entrevista con recruiter encontrada!

@@ -1,1 +1,2 @@
-npc:L2_PC_NO
+player:No creo que sea momento de buscar trabajo
+player:Prefiero ir a minar por ahora

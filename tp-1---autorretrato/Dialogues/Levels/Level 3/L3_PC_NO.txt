@@ -1,1 +1,2 @@
-c:L3_PC_NO
+player:Todavia no, 
+player:Creo que puedo minar un poco...

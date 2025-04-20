@@ -102,9 +102,10 @@ func _on_experiencia_pressed() -> void:
 
 
 func _on_huir_pressed() -> void:
-	send_dialogue(type.EXIT)
-	dialogue_selected = type.EXIT
-
+	GAME_MANAGER.dialogue_manager.Put_Dialogue(
+	GAME_MANAGER.dialogue_manager.load_dialogues_from_txt("res://Dialogues/Player Dialog/EXIT.txt"), 0.1)
+	await GAME_MANAGER.dialogue_manager.LargeDialogueFinished
+	recruiter.exit()
 
 func _on_decir_verdad_pressed() -> void:
 	send_dialogue(dialogue_selected, true)
@@ -127,11 +128,14 @@ func send_dialogue(dialogue_selected_type : type, verdad : bool = true):
 							GAME_MANAGER.dialogue_manager.load_dialogues_from_txt(INTRO), 0.1)
 						await GAME_MANAGER.dialogue_manager.LargeDialogueFinished
 						recruiter.exit()
+						hide()
 							
 					else:
 						recruiter.exit()
+						hide()
 				1:
 					recruiter.exit()
+					hide()
 			dialogue_value += 1
 
 		2:
@@ -144,6 +148,7 @@ func send_dialogue(dialogue_selected_type : type, verdad : bool = true):
 						recruiter.skills()
 					else:
 						recruiter.exit()
+						hide()
 				1:
 					if dialogue_selected_type == type.H:
 						var path = SKILL if verdad else SKILL_L
@@ -154,6 +159,7 @@ func send_dialogue(dialogue_selected_type : type, verdad : bool = true):
 						recruiter.exit(verdad)
 					else:
 						recruiter.exit()
+						hide()
 			dialogue_value += 1
 
 		3:
@@ -171,6 +177,7 @@ func send_dialogue(dialogue_selected_type : type, verdad : bool = true):
 							GAME_MANAGER.dialogue_manager.load_dialogues_from_txt(path), 0.1)
 						await GAME_MANAGER.dialogue_manager.LargeDialogueFinished
 						recruiter.exit(verdad)
+						hide()
 			dialogue_value += 1
 
 		4:
@@ -193,4 +200,5 @@ func send_dialogue(dialogue_selected_type : type, verdad : bool = true):
 							GAME_MANAGER.dialogue_manager.load_dialogues_from_txt(EXP_L), 0.1)
 						await GAME_MANAGER.dialogue_manager.LargeDialogueFinished
 						recruiter.exit()
+						hide()
 			dialogue_value += 1

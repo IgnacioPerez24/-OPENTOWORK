@@ -56,12 +56,12 @@ func interact():
 				load_dialogue(L2_NPC)
 		
 		3:
-			if is_pc and GAME_MANAGER.player.godots_mined == 5:
+			if is_pc and GAME_MANAGER.player.godots_mined >= 2:
 				load_dialogue(L3_PC_SI)
 				await GAME_MANAGER.dialogue_manager.LargeDialogueFinished
 				GAME_MANAGER.scene_transition.start()
 			
-			elif is_pc and GAME_MANAGER.player.godots_mined < 5:
+			elif is_pc and GAME_MANAGER.player.godots_mined < 2:
 				load_dialogue(L3_PC_NO)
 			
 			elif not is_pc:

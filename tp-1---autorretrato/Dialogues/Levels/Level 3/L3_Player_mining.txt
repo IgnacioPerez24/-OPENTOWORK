@@ -1,1 +1,2 @@
-player:L3_PLAYER_MINING
+player:Hasta aca es suficiente...
+player:Tengo que buscar un trabajo

@@ -18,10 +18,26 @@ var interactuable
 var is_facing_right: bool = true
 var is_mining: bool = false  
 var godots_mined : int = 5
+var lvl_3_mining_dialog : bool = false
+var mining_dialog : bool = false
 
 func _ready() -> void:
 	GAME_MANAGER.player = self
 	animated_sprite.connect("frame_changed", _on_animation_frame_changed)
+	
+	match  GAME_MANAGER.level:
+		1:
+			GAME_MANAGER.dialogue_manager.Put_Dialogue(
+			GAME_MANAGER.dialogue_manager.load_dialogues_from_txt("res://Dialogues/Levels/Level 1/L1_Player_intro.txt"), 0.1)
+		2:
+			GAME_MANAGER.dialogue_manager.Put_Dialogue(
+			GAME_MANAGER.dialogue_manager.load_dialogues_from_txt("res://Dialogues/Levels/Level 2/L2_Player_intro.txt"), 0.1)
+		3:
+			GAME_MANAGER.dialogue_manager.Put_Dialogue(
+			GAME_MANAGER.dialogue_manager.load_dialogues_from_txt("res://Dialogues/Levels/Level 3/L3_Player_intro.txt"), 0.1)
+		4:
+			GAME_MANAGER.dialogue_manager.Put_Dialogue(
+			GAME_MANAGER.dialogue_manager.load_dialogues_from_txt("res://Dialogues/Levels/Level 4/L4_Player.txt"), 0.1)
 
 
 func _process(delta):
@@ -47,7 +63,15 @@ func _process(delta):
 			move_and_slide()
 	else:
 		play_idle_animation()
-
+	
+	if GAME_MANAGER.level == 3 and godots_mined == 2 and !lvl_3_mining_dialog:
+		GAME_MANAGER.dialogue_manager.Put_Dialogue(
+		GAME_MANAGER.dialogue_manager.load_dialogues_from_txt("res://Dialogues/Levels/Level 3/L3_Player_mining.txt"), 0.1)
+		lvl_3_mining_dialog = true
+	elif godots_mined == 5 and not mining_dialog:
+		mining_dialog = true
+		GAME_MANAGER.dialogue_manager.Put_Dialogue(
+		GAME_MANAGER.dialogue_manager.load_dialogues_from_txt("res://Dialogues/Levels/Level 1/mining_dialog.txt"), 0.1)
 
 
 func start_mining():
@@ -167,7 +191,8 @@ func play_idle_animation():
 
 
 func is_running() -> bool:
-	return Input.is_action_pressed("player_run")
+	return true
+#	return Input.is_action_pressed("player_run")
 	
 
 func give_exp():

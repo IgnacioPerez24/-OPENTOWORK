@@ -1,1 +1,3 @@
-c:L4_PC_SI
+npc:Recibiste una invitacion a una entrevista
+c: Aceptando entrevista...
+npc: Enviandote a la entrevista

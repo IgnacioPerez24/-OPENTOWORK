@@ -1,1 +1,1 @@
-c:L1_PLAYER_INTRO
+player:Que buen dia para ir a minar
