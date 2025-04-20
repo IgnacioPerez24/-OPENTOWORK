@@ -5,6 +5,7 @@ const SCENE_TRANSITION = preload("res://Scenes/Scene Transition.tscn")
 
 const BATTLE = preload("res://Scenes/battle.tscn")
 const LEVEL_1 = preload("res://Scenes/Levels/Level 1.tscn")
+const FINAL = preload("res://Scenes/FINAL.tscn")
 
 const PLAYER_ICON = preload("res://Sprites/Icons/Player_icon.png")
 const RECRUITER_ICON = preload("res://Sprites/Icons/recruiter_icon.png")
@@ -23,8 +24,8 @@ var decision_pop_up
 var decisions : Array[String] = []
 var player : Player
 var player_can_moove : bool = true
-var battle_level = 2
-var level = 3
+var battle_level = 0
+var level = 1
 var current_phase : String = "World"
 var scene_transition
 

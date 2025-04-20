@@ -9,6 +9,21 @@
 [ext_resource type="Texture2D" uid="uid://ck68m2xbcj2vg" path="res://Sprites/FINAL/FINAL6.png" id="7_su4e4"]
 [ext_resource type="Texture2D" uid="uid://ckkqaog60vftr" path="res://Sprites/FINAL/FINAL7.png" id="8_noewd"]
 
+[sub_resource type="Animation" id="Animation_dw2tk"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/TextureRect:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_kn4ye")]
+}
+
 [sub_resource type="Animation" id="Animation_v0k2c"]
 resource_name = "final"
 length = 10.0
@@ -38,21 +53,6 @@ tracks/1/keys = {
 "args": [],
 "method": &"exit_game"
 }]
-}
-
-[sub_resource type="Animation" id="Animation_dw2tk"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("CanvasLayer/TextureRect:texture")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [ExtResource("2_kn4ye")]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_ttw2b"]

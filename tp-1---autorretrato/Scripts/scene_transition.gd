@@ -2,6 +2,7 @@ extends Control
 
 const BATTLE = preload("res://Scenes/battle.tscn")
 const LEVEL_1 = preload("res://Scenes/Levels/Level 1.tscn")
+const FINAL = preload("res://Scenes/FINAL.tscn")
 
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 
@@ -17,9 +18,13 @@ func change_to_combat():
 	GAME_MANAGER.change_scene(GAME_MANAGER.BATTLE)
 
 func change_to_world():
+	
 	GAME_MANAGER.current_phase = "World"
 	GAME_MANAGER.level += 1
-	GAME_MANAGER.change_scene(GAME_MANAGER.LEVEL_1)
+	if GAME_MANAGER.level == 5:
+		GAME_MANAGER.change_scene(GAME_MANAGER.FINAL)
+	else:
+		GAME_MANAGER.change_scene(GAME_MANAGER.LEVEL_1)
 
 func start(to_world : bool = false):
 	show()

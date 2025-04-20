@@ -1,2 +1,2 @@
 player:Hola, Mi nombre es Ignacio...
-player:Mi edad es de 21 y soy estudiante
+player:Tengo 21 años y soy estudiante
