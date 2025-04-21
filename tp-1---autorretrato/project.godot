@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="TP 1 - Autorretrato"
-run/main_scene="uid://dmcnfvkkakhwe"
+run/main_scene="uid://btpqj5imqac26"
 config/features=PackedStringArray("4.4", "GL Compatibility")
 config/icon="res://icon.svg"
 

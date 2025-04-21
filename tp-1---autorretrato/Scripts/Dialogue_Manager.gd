@@ -141,9 +141,13 @@ func _input(event: InputEvent) -> void:
 			DialogueEnded = false  
 
 func load_dialogues_from_txt(path: String) -> Array[Dialogue]:
-	var file := FileAccess.open(path, FileAccess.READ)
 	var dialogues: Array[Dialogue] = []
+	var file := FileAccess.open(path, FileAccess.READ)
 	
+	if file == null:
+		push_error("No se pudo abrir el archivo de diálogo: " + path)
+		return dialogues
+
 	while not file.eof_reached():
 		var line := file.get_line().strip_edges()
 		if line == "" or ":" not in line:
@@ -163,6 +167,7 @@ func load_dialogues_from_txt(path: String) -> Array[Dialogue]:
 		dialogues.append(Dialogue.new(icon, text))
 	
 	return dialogues
+
 
 
 ### BBCode Help
