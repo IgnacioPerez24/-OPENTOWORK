@@ -29,12 +29,16 @@ func _ready() -> void:
 	Level = GAME_MANAGER.battle_level
 	match Level:
 		1:
+			play("1-Idle")
 			dialogues.append(L1_INTRO)
 		2:
+			play("2-Idle")
 			dialogues.append(L2_INTRO)
 		3:
+			play("3-Idle")
 			dialogues.append(L3_INTRO)
 		4:
+			play("4-Idle")
 			dialogues.append(L4_INTRO)
 	
 	intro_message()
