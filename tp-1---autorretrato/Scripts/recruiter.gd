@@ -22,6 +22,10 @@ const L4_SKILL : String = "res://Dialogues/Combat 4/L4_SKILL.txt"
 const L4_EXP : String = "res://Dialogues/Combat 4/L4_EXP.txt"
 const L4_EXIT : String = "res://Dialogues/Combat 4/L4_EXIT.txt"
 
+const RECRUITER_1_ICON = preload("res://Sprites/Icons/recruiter1.png")
+const RECRUITER_2_ICON = preload("res://Sprites/Icons/recruiter2.png")
+const RECRUITER_3_ICON = preload("res://Sprites/Icons/recruiter3.png")
+const RECRUITER_4_ICON = preload("res://Sprites/Icons/recruiter4.png")
 
 var dialogues : Array[String]
 
@@ -30,15 +34,23 @@ func _ready() -> void:
 	match Level:
 		1:
 			play("1-Idle")
+			GAME_MANAGER.RECRUITER_ICON = RECRUITER_1_ICON
+			GAME_MANAGER.reload_icons()
 			dialogues.append(L1_INTRO)
 		2:
 			play("2-Idle")
+			GAME_MANAGER.RECRUITER_ICON = RECRUITER_2_ICON
+			GAME_MANAGER.reload_icons()
 			dialogues.append(L2_INTRO)
 		3:
 			play("3-Idle")
+			GAME_MANAGER.RECRUITER_ICON = RECRUITER_3_ICON
+			GAME_MANAGER.reload_icons()
 			dialogues.append(L3_INTRO)
 		4:
 			play("4-Idle")
+			GAME_MANAGER.RECRUITER_ICON = RECRUITER_4_ICON
+			GAME_MANAGER.reload_icons()
 			dialogues.append(L4_INTRO)
 	
 	intro_message()

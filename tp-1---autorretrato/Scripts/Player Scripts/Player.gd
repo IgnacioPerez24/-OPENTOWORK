@@ -196,4 +196,4 @@ func is_running() -> bool:
 	
 
 func give_exp():
-	godots_mined += 1
+	godots_mined += 5

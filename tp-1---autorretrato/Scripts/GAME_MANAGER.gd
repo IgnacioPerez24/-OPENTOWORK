@@ -8,9 +8,9 @@ const LEVEL_1 = preload("res://Scenes/Levels/Level 1.tscn")
 const FINAL = preload("res://Scenes/FINAL.tscn")
 
 const PLAYER_ICON = preload("res://Sprites/Icons/Player_icon.png")
-const RECRUITER_ICON = preload("res://Sprites/Icons/recruiter_icon.png")
 const DEFAULT_ICON = preload("res://Sprites/Icons/recruiter_icon.png")
 
+var RECRUITER_ICON = preload("res://Sprites/Icons/recruiter_icon.png")
 var NPC_ICON = preload("res://Sprites/NPCs/NPC 1 Icon.png")
 
 var ICONS := {
