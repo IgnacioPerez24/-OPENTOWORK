@@ -32,6 +32,7 @@ const EXIT : String = "res://Dialogues/Player Dialog/EXIT.txt"
 
 func _ready() -> void:
 	level = GAME_MANAGER.battle_level
+	$"Background/Margin OPCIONES/HBoxContainer/Presentarse".grab_focus()
 
 func _process(delta: float) -> void:
 	if GAME_MANAGER.dialogue_manager.is_showing_dialogues:
