@@ -91,15 +91,23 @@ func _on_presentarse_pressed() -> void:
 
 
 func _on_habilidades_pressed() -> void:
-	margin_opciones.hide()
-	margin_verdad___mentira.show()
 	dialogue_selected = type.H
+	margin_opciones.hide()
+
+	if level == 4:
+		margin_verdad___mentira.show()
+	else:
+		send_dialogue(dialogue_selected)
 
 
 func _on_experiencia_pressed() -> void:
-	margin_opciones.hide()
-	margin_verdad___mentira.show()
 	dialogue_selected = type.E
+	margin_opciones.hide()
+
+	if level == 4:
+		margin_verdad___mentira.show()
+	else:
+		send_dialogue(dialogue_selected)
 
 
 func _on_huir_pressed() -> void:
