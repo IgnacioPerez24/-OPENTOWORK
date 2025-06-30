@@ -28,9 +28,9 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -579.0
-offset_top = 184.0
-offset_right = 379.0
+offset_left = -640.0
+offset_top = 145.0
+offset_right = -70.0
 offset_bottom = 259.0
 grow_horizontal = 2
 grow_vertical = 0
@@ -51,30 +51,40 @@ theme_override_constants/margin_top = 15
 theme_override_constants/margin_right = 45
 theme_override_constants/margin_bottom = 25
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Background/Margin OPCIONES"]
+[node name="VBoxContainer" type="VBoxContainer" parent="Background/Margin OPCIONES"]
 layout_mode = 2
-theme_override_constants/separation = 45
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Background/Margin OPCIONES/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 185
 alignment = 1
 
-[node name="Presentarse" type="Button" parent="Background/Margin OPCIONES/HBoxContainer"]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("1_73636")
-text = "Presentarse"
-
-[node name="Habilidades" type="Button" parent="Background/Margin OPCIONES/HBoxContainer"]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("1_73636")
-text = "Habilidades"
-
-[node name="Experiencia" type="Button" parent="Background/Margin OPCIONES/HBoxContainer"]
+[node name="Experiencia" type="Button" parent="Background/Margin OPCIONES/VBoxContainer/HBoxContainer"]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("1_73636")
 text = "Experiencia"
 
-[node name="Huir" type="Button" parent="Background/Margin OPCIONES/HBoxContainer"]
+[node name="Huir" type="Button" parent="Background/Margin OPCIONES/VBoxContainer/HBoxContainer"]
 layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
 theme_override_fonts/font = ExtResource("1_73636")
 text = "Huir"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="Background/Margin OPCIONES/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 45
+alignment = 1
+
+[node name="Presentarse" type="Button" parent="Background/Margin OPCIONES/VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_73636")
+text = "Presentarse"
+
+[node name="Habilidades" type="Button" parent="Background/Margin OPCIONES/VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_73636")
+text = "Habilidades"
 
 [node name="Margin VERDAD _ MENTIRA" type="MarginContainer" parent="Background"]
 visible = false
@@ -99,9 +109,9 @@ layout_mode = 2
 theme_override_fonts/font = ExtResource("1_73636")
 text = "Mentir"
 
-[connection signal="pressed" from="Background/Margin OPCIONES/HBoxContainer/Presentarse" to="." method="_on_presentarse_pressed"]
-[connection signal="pressed" from="Background/Margin OPCIONES/HBoxContainer/Habilidades" to="." method="_on_habilidades_pressed"]
-[connection signal="pressed" from="Background/Margin OPCIONES/HBoxContainer/Experiencia" to="." method="_on_experiencia_pressed"]
-[connection signal="pressed" from="Background/Margin OPCIONES/HBoxContainer/Huir" to="." method="_on_huir_pressed"]
+[connection signal="pressed" from="Background/Margin OPCIONES/VBoxContainer/HBoxContainer/Experiencia" to="." method="_on_experiencia_pressed"]
+[connection signal="pressed" from="Background/Margin OPCIONES/VBoxContainer/HBoxContainer/Huir" to="." method="_on_huir_pressed"]
+[connection signal="pressed" from="Background/Margin OPCIONES/VBoxContainer/HBoxContainer2/Presentarse" to="." method="_on_presentarse_pressed"]
+[connection signal="pressed" from="Background/Margin OPCIONES/VBoxContainer/HBoxContainer2/Habilidades" to="." method="_on_habilidades_pressed"]
 [connection signal="pressed" from="Background/Margin VERDAD _ MENTIRA/HBoxContainer/Decir Verdad" to="." method="_on_decir_verdad_pressed"]
 [connection signal="pressed" from="Background/Margin VERDAD _ MENTIRA/HBoxContainer/Mentir" to="." method="_on_mentir_pressed"]

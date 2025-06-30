@@ -19,10 +19,10 @@ const EXP_L : String = "res://Dialogues/Player Dialog/EXP_L.txt"
 
 const EXIT : String = "res://Dialogues/Player Dialog/EXIT.txt"
 
-@onready var presentarse: Button = $"Background/Margin OPCIONES/HBoxContainer/Presentarse"
-@onready var habilidades: Button = $"Background/Margin OPCIONES/HBoxContainer/Habilidades"
-@onready var experiencia: Button = $"Background/Margin OPCIONES/HBoxContainer/Experiencia"
-@onready var huir: Button = $"Background/Margin OPCIONES/HBoxContainer/Huir"
+@onready var presentarse: Button = $"Background/Margin OPCIONES/VBoxContainer/HBoxContainer2/Presentarse"
+@onready var habilidades: Button = $"Background/Margin OPCIONES/VBoxContainer/HBoxContainer2/Habilidades"
+@onready var experiencia: Button = $"Background/Margin OPCIONES/VBoxContainer/HBoxContainer/Experiencia"
+@onready var huir: Button = $"Background/Margin OPCIONES/VBoxContainer/HBoxContainer/Huir"
 
 @onready var decir_verdad: Button = $"Background/Margin VERDAD _ MENTIRA/HBoxContainer/Decir Verdad"
 @onready var mentir: Button = $"Background/Margin VERDAD _ MENTIRA/HBoxContainer/Mentir"
@@ -30,14 +30,15 @@ const EXIT : String = "res://Dialogues/Player Dialog/EXIT.txt"
 @onready var margin_opciones: MarginContainer = $"Background/Margin OPCIONES"
 @onready var margin_verdad___mentira: MarginContainer = $"Background/Margin VERDAD _ MENTIRA"
 
+
 func _ready() -> void:
 	level = GAME_MANAGER.battle_level
-	$"Background/Margin OPCIONES/HBoxContainer/Presentarse".grab_focus()
+	presentarse.grab_focus()
 
 func _process(delta: float) -> void:
 	if GAME_MANAGER.dialogue_manager.is_showing_dialogues:
 		hide()
-	else:
+	elif not GAME_MANAGER.in_animation:
 		show()
 		
 		match level:
@@ -157,8 +158,8 @@ func send_dialogue(dialogue_selected_type : type, verdad : bool = true):
 						recruiter.skills()
 						recruiter.play_main_anim()
 					else:
-						recruiter.exit()
 						hide()
+						recruiter.exit()
 				1:
 					if dialogue_selected_type == type.H:
 						var path = SKILL if verdad else SKILL_L
@@ -166,10 +167,11 @@ func send_dialogue(dialogue_selected_type : type, verdad : bool = true):
 						GAME_MANAGER.dialogue_manager.Put_Dialogue(
 						GAME_MANAGER.dialogue_manager.load_dialogues_from_txt(path), 0.1)
 						await GAME_MANAGER.dialogue_manager.LargeDialogueFinished
+						hide()
 						recruiter.exit(verdad)
 					else:
-						recruiter.exit()
 						hide()
+						recruiter.exit()
 			dialogue_value += 1
 
 		3:

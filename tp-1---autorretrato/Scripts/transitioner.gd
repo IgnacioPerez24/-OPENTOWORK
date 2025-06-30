@@ -36,3 +36,11 @@ func Fade(out:bool):
 		animation_player.play("fade_in")
 	else:
 		animation_player.play("fade_out")
+
+
+func _on_animation_player_animation_started(anim_name: StringName) -> void:
+	GAME_MANAGER.in_animation = true
+
+
+func _on_animation_player_animation_finished(anim_name: StringName) -> void:
+	GAME_MANAGER.in_animation = false

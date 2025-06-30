@@ -37,7 +37,16 @@ func start(to_world : bool = false):
 		print("Cambiando a World")
 
 func _on_animation_finished(anim_name: String) -> void:
+	GAME_MANAGER.in_animation = false
 	if anim_name == "transition_out" and going_to_world:
 		change_to_world()
 	elif anim_name == "transition_in" and !going_to_world:
 		change_to_combat()
+
+
+func _on_animation_player_animation_started(anim_name: StringName) -> void:
+	GAME_MANAGER.in_animation = true
+
+
+func _on_animation_player_animation_finished(anim_name: StringName) -> void:
+	pass # Replace with function body.
