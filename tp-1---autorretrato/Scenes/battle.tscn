@@ -1,9 +1,8 @@
-[gd_scene load_steps=28 format=3 uid="uid://rtvdyjkf4gmh"]
+[gd_scene load_steps=26 format=3 uid="uid://rtvdyjkf4gmh"]
 
 [ext_resource type="Script" uid="uid://cxx35j1ipi2" path="res://Scripts/Battle.gd" id="1_oxf17"]
 [ext_resource type="PackedScene" uid="uid://dp1gkceyth70s" path="res://Scenes/battle_player.tscn" id="2_1ruyk"]
-[ext_resource type="Texture2D" uid="uid://52pfxyd3t8d4" path="res://Sprites/UI/Decision/Button3.png" id="2_387br"]
-[ext_resource type="Shader" uid="uid://bhtlukrwunqyy" path="res://Shaders/warp.gdshader" id="2_emx8f"]
+[ext_resource type="Texture2D" uid="uid://b4f7wowqgcj8m" path="res://Sprites/Backgrounds/Battle_1.png" id="2_387br"]
 [ext_resource type="PackedScene" uid="uid://dj85aogiujyrr" path="res://Scenes/recruiter.tscn" id="3_fonr4"]
 [ext_resource type="PackedScene" uid="uid://dncclvh65gv8x" path="res://Scenes/battle_menu.tscn" id="4_1otgo"]
 [ext_resource type="Texture2D" uid="uid://b5iqlbegs1ttk" path="res://Sprites/Combat Intro/Combat_Intro1.png" id="12_cwdtu"]
@@ -21,15 +20,6 @@
 [ext_resource type="Texture2D" uid="uid://c3wp6akdcjfng" path="res://Sprites/Combat Intro/Combat_Intro11.png" id="22_rwop7"]
 [ext_resource type="Texture2D" uid="uid://c2o7j3m01oppt" path="res://Sprites/Combat Intro/Combat_Intro12.png" id="23_u4qsn"]
 [ext_resource type="Texture2D" uid="uid://cfiok67ggcgyo" path="res://Sprites/Combat Intro/Combat_Intro13.png" id="24_b73yr"]
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_hgaye"]
-shader = ExtResource("2_emx8f")
-shader_parameter/big_color = Color(0, 0, 0, 1)
-shader_parameter/small_color = Color(0.999986, 0.820559, 0.800316, 1)
-shader_parameter/big_speed = 0.145
-shader_parameter/small_speed = 0.272
-shader_parameter/big_size = 0.844
-shader_parameter/small_size = 1.221
 
 [sub_resource type="Gradient" id="Gradient_cwdtu"]
 offsets = PackedFloat32Array(1)
@@ -236,7 +226,6 @@ _data = {
 script = ExtResource("1_oxf17")
 
 [node name="Fondo" type="TextureRect" parent="."]
-material = SubResource("ShaderMaterial_hgaye")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -288,6 +277,8 @@ position = Vector2(70, 138)
 
 [node name="Recruiter" parent="." instance=ExtResource("3_fonr4")]
 position = Vector2(296, 70)
+animation = &"1-Idle"
+frame_progress = 0.0
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {

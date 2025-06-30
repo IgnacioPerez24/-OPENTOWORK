@@ -7,9 +7,10 @@ const BATTLE = preload("res://Scenes/battle.tscn")
 const LEVEL_1 = preload("res://Scenes/Levels/Level 1.tscn")
 const FINAL = preload("res://Scenes/FINAL.tscn")
 
-const PLAYER_ICON = preload("res://Sprites/Icons/Player_icon.png")
+const PLAYER_ICON_WORK = preload("res://Sprites/Icons/Player_icon_work.png")
 const DEFAULT_ICON = preload("res://Sprites/Icons/recruiter_icon.png")
 
+var PLAYER_ICON = preload("res://Sprites/Icons/Player_icon.png")
 var RECRUITER_ICON = preload("res://Sprites/Icons/recruiter_icon.png")
 var NPC_ICON = preload("res://Sprites/NPCs/NPC 1 Icon.png")
 
@@ -29,6 +30,7 @@ var level = 1
 var current_phase : String = "World"
 var scene_transition
 var in_animation: bool = false
+var Tiktok : bool = true
 
 func _ready() -> void:
 	call_deferred("_init_scene_transition")

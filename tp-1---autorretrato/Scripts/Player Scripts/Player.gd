@@ -1,9 +1,9 @@
 extends CharacterBody2D
 class_name Player
 
-@export var speed = 250
+@export var speed = 50
 @export var acceleration = 0.5
-@export var run_speed = 400
+@export var run_speed = 50
 @export var run_acceleration = 1
 @export var friction = 1
 
@@ -23,6 +23,15 @@ var mining_dialog : bool = false
 
 func _ready() -> void:
 	GAME_MANAGER.player = self
+	
+	if GAME_MANAGER.Tiktok:
+		speed = 100
+		acceleration = 0.25
+		run_speed = 100
+		run_acceleration = 1
+		friction = 1
+	
+	
 	animated_sprite.connect("frame_changed", _on_animation_frame_changed)
 	
 	match  GAME_MANAGER.level:
@@ -64,7 +73,7 @@ func _process(delta):
 	else:
 		play_idle_animation()
 	
-	if GAME_MANAGER.level == 3 and godots_mined == 2 and !lvl_3_mining_dialog:
+	if GAME_MANAGER.level == 3 and godots_mined == 1 and !lvl_3_mining_dialog:
 		GAME_MANAGER.dialogue_manager.Put_Dialogue(
 		GAME_MANAGER.dialogue_manager.load_dialogues_from_txt("res://Dialogues/Levels/Level 3/L3_Player_mining.txt"), 0.1)
 		lvl_3_mining_dialog = true
@@ -72,6 +81,8 @@ func _process(delta):
 		mining_dialog = true
 		GAME_MANAGER.dialogue_manager.Put_Dialogue(
 		GAME_MANAGER.dialogue_manager.load_dialogues_from_txt("res://Dialogues/Levels/Level 1/mining_dialog.txt"), 0.1)
+		GAME_MANAGER.PLAYER_ICON = GAME_MANAGER.PLAYER_ICON_WORK
+		GAME_MANAGER.reload_icons()
 
 
 func start_mining():
@@ -196,4 +207,7 @@ func is_running() -> bool:
 	
 
 func give_exp():
-	godots_mined += 5
+	if GAME_MANAGER.Tiktok:
+		godots_mined += 5
+	else:
+		godots_mined += 1

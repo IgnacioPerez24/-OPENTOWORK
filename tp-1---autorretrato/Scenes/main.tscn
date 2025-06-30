@@ -22,6 +22,8 @@ tile_map_data = PackedByteArray("AAAkABYAAAABAA4AAAAkABUAAAABAA0AAAAkABQAAAABAA0
 [node name="Player" parent="." instance=ExtResource("4_jjvhh")]
 z_index = 1
 position = Vector2(552, 336)
+run_acceleration = null
+friction = null
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
