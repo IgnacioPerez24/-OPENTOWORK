@@ -29,6 +29,7 @@ const RECRUITER_4_ICON = preload("res://Sprites/Icons/recruiter4.png")
 
 var dialogues : Array[String]
 var is_playing_main_anim : bool = false
+var play_and_stay_anim : bool = false
 
 func _ready() -> void:
 	Level = GAME_MANAGER.battle_level
@@ -65,6 +66,9 @@ func exit(response : bool = true):
 	
 	match Level:
 		1:
+			play_main_anim()
+			await animation_finished
+			get_tree().create_timer(1).timeout
 			dialogue = GAME_MANAGER.dialogue_manager.load_dialogues_from_txt(L1_EXIT)
 		2:
 			if response:
@@ -77,10 +81,14 @@ func exit(response : bool = true):
 			else:
 				dialogue = GAME_MANAGER.dialogue_manager.load_dialogues_from_txt(L3_EXIT_L)
 		4:
+			play_main_anim()
+			await animation_finished
+			get_tree().create_timer(1).timeout
 			dialogue = GAME_MANAGER.dialogue_manager.load_dialogues_from_txt(L4_EXIT)
 		
 	GAME_MANAGER.dialogue_manager.Put_Dialogue(dialogue, 0.1)
 	await GAME_MANAGER.dialogue_manager.LargeDialogueFinished
+	
 	GAME_MANAGER.scene_transition.start(true)
 
 func skills(response : bool = true):
@@ -106,15 +114,22 @@ func experience(response : bool = true):
 
 func play_main_anim():
 	
-	var player_animation = str(GAME_MANAGER.battle_level) + "-Anim"
+	var player_animation = str(Level) + "-Anim"
 	play(player_animation)
-	is_playing_main_anim = true
+	
+	if Level == 4:
+		play_and_stay_anim
+	else:
+		is_playing_main_anim = true
+	
 
 func play_idle_anim():
-	var player_animation = str(GAME_MANAGER.battle_level) + "-Idle"
+	var player_animation = str(Level) + "-Idle"
 	play(player_animation)
 
 func _on_animation_finished() -> void:
-	if is_playing_main_anim: 
-		play_idle_anim()
+	if play_and_stay_anim:
+		pause()
+	elif is_playing_main_anim: 
 		is_playing_main_anim = false
+		play_idle_anim()

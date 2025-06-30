@@ -17,7 +17,7 @@ var habilities : Array[String] = []
 var interactuable
 var is_facing_right: bool = true
 var is_mining: bool = false  
-var godots_mined : int = 0
+var godots_mined : int = 5
 var lvl_3_mining_dialog : bool = false
 var mining_dialog : bool = false
 

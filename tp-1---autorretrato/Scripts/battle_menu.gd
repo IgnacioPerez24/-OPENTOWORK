@@ -155,6 +155,7 @@ func send_dialogue(dialogue_selected_type : type, verdad : bool = true):
 						GAME_MANAGER.dialogue_manager.load_dialogues_from_txt(INTRO), 0.1)
 						await GAME_MANAGER.dialogue_manager.LargeDialogueFinished
 						recruiter.skills()
+						recruiter.play_main_anim()
 					else:
 						recruiter.exit()
 						hide()
@@ -179,6 +180,7 @@ func send_dialogue(dialogue_selected_type : type, verdad : bool = true):
 							GAME_MANAGER.dialogue_manager.load_dialogues_from_txt(INTRO), 0.1)
 						await GAME_MANAGER.dialogue_manager.LargeDialogueFinished
 						recruiter.experience(verdad)
+						recruiter.play_main_anim()
 				1:
 					if dialogue_selected_type == type.E:
 						var path = EXP if verdad else EXP_L
@@ -209,5 +211,6 @@ func send_dialogue(dialogue_selected_type : type, verdad : bool = true):
 							GAME_MANAGER.dialogue_manager.load_dialogues_from_txt(EXP_L), 0.1)
 						await GAME_MANAGER.dialogue_manager.LargeDialogueFinished
 						recruiter.exit()
+						await recruiter.animation_finished
 						hide()
 			dialogue_value += 1

@@ -58,7 +58,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("9_n6ris")
 }],
-"loop": true,
+"loop": false,
 "name": &"1-Anim",
 "speed": 5.0
 }, {
@@ -102,7 +102,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("17_n33wa")
 }],
-"loop": true,
+"loop": false,
 "name": &"3-Anim",
 "speed": 5.0
 }, {
@@ -124,7 +124,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("21_rs41p")
 }],
-"loop": true,
+"loop": false,
 "name": &"4-Anim",
 "speed": 5.0
 }, {
@@ -152,7 +152,7 @@ animations = [{
 [node name="Recruiter" type="AnimatedSprite2D"]
 scale = Vector2(1.5, 1.5)
 sprite_frames = SubResource("SpriteFrames_1otgo")
-animation = &"1-Anim"
+animation = &"4-Idle"
 script = ExtResource("9_ob7k0")
 
 [connection signal="animation_finished" from="." to="." method="_on_animation_finished"]

@@ -24,7 +24,7 @@ var decision_pop_up
 var decisions : Array[String] = []
 var player : Player
 var player_can_moove : bool = true
-var battle_level = 0
+var battle_level = 3
 var level = 1
 var current_phase : String = "World"
 var scene_transition
