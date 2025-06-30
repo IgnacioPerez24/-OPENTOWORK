@@ -210,6 +210,7 @@ func send_dialogue(dialogue_selected_type : type, verdad : bool = true):
 						GAME_MANAGER.dialogue_manager.Put_Dialogue(
 							GAME_MANAGER.dialogue_manager.load_dialogues_from_txt(EXP_L), 0.1)
 						await GAME_MANAGER.dialogue_manager.LargeDialogueFinished
+						get_tree().create_timer(1).timeout
 						recruiter.exit()
 						await recruiter.animation_finished
 						hide()

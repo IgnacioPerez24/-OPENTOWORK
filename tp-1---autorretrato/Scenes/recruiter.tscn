@@ -1,4 +1,4 @@
-[gd_scene load_steps=29 format=3 uid="uid://dj85aogiujyrr"]
+[gd_scene load_steps=40 format=3 uid="uid://dj85aogiujyrr"]
 
 [ext_resource type="Texture2D" uid="uid://p3h6gai8xyh4" path="res://Sprites/Recruiters/recruiter-7.png" id="1_55ftp"]
 [ext_resource type="Texture2D" uid="uid://bx0o5j5dtl85g" path="res://Sprites/Recruiters/recruiter-8.png" id="2_6rqbm"]
@@ -19,14 +19,25 @@
 [ext_resource type="Texture2D" uid="uid://biwpxsp5fpwkq" path="res://Sprites/Recruiters/recruiter-22.png" id="16_fp4yg"]
 [ext_resource type="Texture2D" uid="uid://77wmbbmmvbqx" path="res://Sprites/Recruiters/recruiter-23.png" id="17_n33wa"]
 [ext_resource type="Texture2D" uid="uid://b7l2fnhqrnskw" path="res://Sprites/Recruiters/recruiter-19.png" id="18_g5ucq"]
-[ext_resource type="Texture2D" uid="uid://b0o4pvd42msr1" path="res://Sprites/Recruiters/recruiter-29.png" id="19_wcdh0"]
-[ext_resource type="Texture2D" uid="uid://dw70hnkub4hr2" path="res://Sprites/Recruiters/recruiter-30.png" id="20_vdrbw"]
-[ext_resource type="Texture2D" uid="uid://d1yy2ahtthsig" path="res://Sprites/Recruiters/recruiter-31.png" id="21_rs41p"]
+[ext_resource type="Texture2D" uid="uid://cm5ibbjshj0u0" path="res://Sprites/NPCs/Recruiter/recuiter 4/recruiter-1.png" id="19_giicg"]
+[ext_resource type="Texture2D" uid="uid://cc5ho0odlde64" path="res://Sprites/NPCs/Recruiter/recuiter 4/recruiter-2.png" id="20_1uuio"]
+[ext_resource type="Texture2D" uid="uid://dr8fmkdtbu6jp" path="res://Sprites/NPCs/Recruiter/recuiter 4/recruiter-3.png" id="21_awi0q"]
 [ext_resource type="Texture2D" uid="uid://cgho21drqny5g" path="res://Sprites/Recruiters/recruiter-24.png" id="22_8iv66"]
+[ext_resource type="Texture2D" uid="uid://bbuganm6ta7tr" path="res://Sprites/NPCs/Recruiter/recuiter 4/recruiter-4.png" id="22_dcnn3"]
 [ext_resource type="Texture2D" uid="uid://dvs2wdsr1le50" path="res://Sprites/Recruiters/recruiter-25.png" id="23_fgc5f"]
+[ext_resource type="Texture2D" uid="uid://h1rgaeivq008" path="res://Sprites/NPCs/Recruiter/recuiter 4/recruiter-5.png" id="23_m0x16"]
+[ext_resource type="Texture2D" uid="uid://bmfsn7r0hiwsp" path="res://Sprites/NPCs/Recruiter/recuiter 4/recruiter-6.png" id="24_n6ris"]
 [ext_resource type="Texture2D" uid="uid://c15he6v261agg" path="res://Sprites/Recruiters/recruiter-26.png" id="24_tnr6q"]
+[ext_resource type="Texture2D" uid="uid://jnkeljmudjld" path="res://Sprites/NPCs/Recruiter/recuiter 4/recruiter-7.png" id="25_a8cn2"]
 [ext_resource type="Texture2D" uid="uid://dsr5gysuelryp" path="res://Sprites/Recruiters/recruiter-27.png" id="25_llvy5"]
 [ext_resource type="Texture2D" uid="uid://buol1qtf5cjyw" path="res://Sprites/Recruiters/recruiter-28.png" id="26_guw35"]
+[ext_resource type="Texture2D" uid="uid://bk34ajj14ukl0" path="res://Sprites/NPCs/Recruiter/recuiter 4/recruiter-8.png" id="26_q2wt6"]
+[ext_resource type="Texture2D" uid="uid://bwljn3v6ru8do" path="res://Sprites/NPCs/Recruiter/recuiter 4/recruiter-9.png" id="27_fdefe"]
+[ext_resource type="Texture2D" uid="uid://dcnu6q502m8ps" path="res://Sprites/NPCs/Recruiter/recuiter 4/recruiter-10.png" id="28_cmhci"]
+[ext_resource type="Texture2D" uid="uid://m1l0lrlf4opa" path="res://Sprites/NPCs/Recruiter/recuiter 4/recruiter-11.png" id="29_nmj4b"]
+[ext_resource type="Texture2D" uid="uid://n2uhtynnbqca" path="res://Sprites/NPCs/Recruiter/recuiter 4/recruiter-12.png" id="30_8ugxc"]
+[ext_resource type="Texture2D" uid="uid://ddf4spgtd2mrd" path="res://Sprites/NPCs/Recruiter/recuiter 4/recruiter-13.png" id="31_fp4yg"]
+[ext_resource type="Texture2D" uid="uid://otioiio7qucl" path="res://Sprites/NPCs/Recruiter/recuiter 4/recruiter-14.png" id="32_n33wa"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_1otgo"]
 animations = [{
@@ -116,13 +127,46 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("19_wcdh0")
+"texture": ExtResource("19_giicg")
 }, {
 "duration": 1.0,
-"texture": ExtResource("20_vdrbw")
+"texture": ExtResource("20_1uuio")
 }, {
 "duration": 1.0,
-"texture": ExtResource("21_rs41p")
+"texture": ExtResource("21_awi0q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_dcnn3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_m0x16")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_n6ris")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_a8cn2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_q2wt6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_fdefe")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_cmhci")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_nmj4b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_8ugxc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_fp4yg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_n33wa")
 }],
 "loop": false,
 "name": &"4-Anim",
@@ -152,7 +196,9 @@ animations = [{
 [node name="Recruiter" type="AnimatedSprite2D"]
 scale = Vector2(1.5, 1.5)
 sprite_frames = SubResource("SpriteFrames_1otgo")
-animation = &"4-Idle"
+animation = &"4-Anim"
+frame = 13
+frame_progress = 1.0
 script = ExtResource("9_ob7k0")
 
 [connection signal="animation_finished" from="." to="." method="_on_animation_finished"]

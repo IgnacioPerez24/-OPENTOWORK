@@ -1,3 +1,2 @@
-recruiter:Sin dudas sos el mejor candidato posible!
-recruiter:...
-c:El recruiter se fue inesperadamente
+c:El recruiter murio inesperadamente
+c:No pudiste conseguir el empleo
