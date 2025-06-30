@@ -28,6 +28,7 @@ const RECRUITER_3_ICON = preload("res://Sprites/Icons/recruiter3.png")
 const RECRUITER_4_ICON = preload("res://Sprites/Icons/recruiter4.png")
 
 var dialogues : Array[String]
+var is_playing_main_anim : bool = false
 
 func _ready() -> void:
 	Level = GAME_MANAGER.battle_level
@@ -102,3 +103,18 @@ func experience(response : bool = true):
 			dialogue = GAME_MANAGER.dialogue_manager.load_dialogues_from_txt(L4_EXP)
 	
 	GAME_MANAGER.dialogue_manager.Put_Dialogue(dialogue, 0.1)
+
+func play_main_anim():
+	
+	var player_animation = str(GAME_MANAGER.battle_level) + "-Anim"
+	play(player_animation)
+	is_playing_main_anim = true
+
+func play_idle_anim():
+	var player_animation = str(GAME_MANAGER.battle_level) + "-Idle"
+	play(player_animation)
+
+func _on_animation_finished() -> void:
+	if is_playing_main_anim: 
+		play_idle_anim()
+		is_playing_main_anim = false
