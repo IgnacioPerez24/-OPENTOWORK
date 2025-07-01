@@ -1,4 +1,4 @@
-[gd_scene load_steps=51 format=3 uid="uid://rtvdyjkf4gmh"]
+[gd_scene load_steps=103 format=3 uid="uid://rtvdyjkf4gmh"]
 
 [ext_resource type="Script" uid="uid://cxx35j1ipi2" path="res://Scripts/Battle.gd" id="1_oxf17"]
 [ext_resource type="PackedScene" uid="uid://dp1gkceyth70s" path="res://Scenes/battle_player.tscn" id="2_1ruyk"]
@@ -38,6 +38,54 @@
 [ext_resource type="Texture2D" uid="uid://gnioinc8hyy1" path="res://Sprites/Backgrounds/Battle_3/Battle-17.png" id="24_h48w6"]
 [ext_resource type="Texture2D" uid="uid://bg0qamhh4i1gd" path="res://Sprites/Backgrounds/Battle_3/Battle-4.png" id="25_fg6fv"]
 [ext_resource type="Texture2D" uid="uid://cmns5q3kgsrr" path="res://Sprites/Backgrounds/Battle_3/Battle-5.png" id="26_f1sv4"]
+[ext_resource type="Texture2D" uid="uid://d3ha3c8u6j01f" path="res://Sprites/Combat Intro/Intros/Intro-1-1.png" id="39_ptgq6"]
+[ext_resource type="Texture2D" uid="uid://cjig36wxgqoej" path="res://Sprites/Combat Intro/Intros/Intro-1-2.png" id="40_rvo04"]
+[ext_resource type="Texture2D" uid="uid://clm03snwv60d1" path="res://Sprites/Combat Intro/Intros/Intro-1-3.png" id="41_h2o6l"]
+[ext_resource type="Texture2D" uid="uid://py3fw8pa5ure" path="res://Sprites/Combat Intro/Intros/Intro-1-4.png" id="42_ytq1r"]
+[ext_resource type="Texture2D" uid="uid://w60lr1ttv048" path="res://Sprites/Combat Intro/Intros/Intro-1-5.png" id="43_kir6d"]
+[ext_resource type="Texture2D" uid="uid://6oettmsroifs" path="res://Sprites/Combat Intro/Intros/Intro-1-6.png" id="44_xcmvb"]
+[ext_resource type="Texture2D" uid="uid://bckf1slal7pax" path="res://Sprites/Combat Intro/Intros/Intro-1-7.png" id="45_vcy1x"]
+[ext_resource type="Texture2D" uid="uid://cpsv30qwbbffy" path="res://Sprites/Combat Intro/Intros/Intro-1-8.png" id="46_usdrq"]
+[ext_resource type="Texture2D" uid="uid://b8sx1vfrkafw5" path="res://Sprites/Combat Intro/Intros/Intro-1-9.png" id="47_hpycx"]
+[ext_resource type="Texture2D" uid="uid://bhssqxxv440qk" path="res://Sprites/Combat Intro/Intros/Intro-1-10.png" id="48_kohgt"]
+[ext_resource type="Texture2D" uid="uid://bgocdehwblyr5" path="res://Sprites/Combat Intro/Intros/Intro-1-11.png" id="49_64d33"]
+[ext_resource type="Texture2D" uid="uid://dpv41ck35l2u" path="res://Sprites/Combat Intro/Intros/Intro-1-12.png" id="50_1nwq2"]
+[ext_resource type="Texture2D" uid="uid://bjv7770xvyc4a" path="res://Sprites/Combat Intro/Intros/Intro-2-1.png" id="51_vx6ye"]
+[ext_resource type="Texture2D" uid="uid://b5qe22ljtffdy" path="res://Sprites/Combat Intro/Intros/Intro-2-2.png" id="52_vor3a"]
+[ext_resource type="Texture2D" uid="uid://dd5pl1dd3rv51" path="res://Sprites/Combat Intro/Intros/Intro-2-3.png" id="53_iic0o"]
+[ext_resource type="Texture2D" uid="uid://bycvmwobqj2bk" path="res://Sprites/Combat Intro/Intros/Intro-2-4.png" id="54_41b1p"]
+[ext_resource type="Texture2D" uid="uid://cedq7nr6sp8li" path="res://Sprites/Combat Intro/Intros/Intro-2-5.png" id="55_nadxh"]
+[ext_resource type="Texture2D" uid="uid://cjd4v72rqd85p" path="res://Sprites/Combat Intro/Intros/Intro-2-6.png" id="56_hn1mh"]
+[ext_resource type="Texture2D" uid="uid://hyhndi55td4b" path="res://Sprites/Combat Intro/Intros/Intro-2-7.png" id="57_k512f"]
+[ext_resource type="Texture2D" uid="uid://citsf0a13gduj" path="res://Sprites/Combat Intro/Intros/Intro-2-8.png" id="58_8piqj"]
+[ext_resource type="Texture2D" uid="uid://dcnibbht6giu5" path="res://Sprites/Combat Intro/Intros/Intro-2-9.png" id="59_q6il4"]
+[ext_resource type="Texture2D" uid="uid://dwvntjn3qwo4h" path="res://Sprites/Combat Intro/Intros/Intro-2-10.png" id="60_ipmqe"]
+[ext_resource type="Texture2D" uid="uid://cdorj1m5bhktq" path="res://Sprites/Combat Intro/Intros/Intro-2-11.png" id="61_08wrf"]
+[ext_resource type="Texture2D" uid="uid://exgc3cjwwfbo" path="res://Sprites/Combat Intro/Intros/Intro-2-12.png" id="62_amf3c"]
+[ext_resource type="Texture2D" uid="uid://cxhlh2w4imqy8" path="res://Sprites/Combat Intro/Intros/Intro-3-1.png" id="63_jbbyd"]
+[ext_resource type="Texture2D" uid="uid://rmtyev3lktms" path="res://Sprites/Combat Intro/Intros/Intro-3-2.png" id="64_18ii7"]
+[ext_resource type="Texture2D" uid="uid://jvscsyb1362r" path="res://Sprites/Combat Intro/Intros/Intro-3-3.png" id="65_l7yrc"]
+[ext_resource type="Texture2D" uid="uid://bh1fpgtrm4eyr" path="res://Sprites/Combat Intro/Intros/Intro-3-4.png" id="66_3dvqw"]
+[ext_resource type="Texture2D" uid="uid://ci0dcptqn0jr5" path="res://Sprites/Combat Intro/Intros/Intro-3-5.png" id="67_5bsr2"]
+[ext_resource type="Texture2D" uid="uid://cgtfg0ioqqfl" path="res://Sprites/Combat Intro/Intros/Intro-3-6.png" id="68_fsnyo"]
+[ext_resource type="Texture2D" uid="uid://c2u2263w12hnb" path="res://Sprites/Combat Intro/Intros/Intro-3-7.png" id="69_ptuy2"]
+[ext_resource type="Texture2D" uid="uid://coascbtp1m3kw" path="res://Sprites/Combat Intro/Intros/Intro-3-8.png" id="70_nierd"]
+[ext_resource type="Texture2D" uid="uid://t15t23ttk3n" path="res://Sprites/Combat Intro/Intros/Intro-3-9.png" id="71_1qpfv"]
+[ext_resource type="Texture2D" uid="uid://d28rkm1ge8364" path="res://Sprites/Combat Intro/Intros/Intro-3-10.png" id="72_va2ub"]
+[ext_resource type="Texture2D" uid="uid://cgsfu1tiqcppw" path="res://Sprites/Combat Intro/Intros/Intro-3-11.png" id="73_vnebp"]
+[ext_resource type="Texture2D" uid="uid://2a5xf3e5dwe0" path="res://Sprites/Combat Intro/Intros/Intro-3-12.png" id="74_fvf58"]
+[ext_resource type="Texture2D" uid="uid://lt7ff0bwj5sn" path="res://Sprites/Combat Intro/Intros/Intro-4-1.png" id="75_jbbyd"]
+[ext_resource type="Texture2D" uid="uid://c4sg6noq2ke5o" path="res://Sprites/Combat Intro/Intros/Intro-4-2.png" id="76_18ii7"]
+[ext_resource type="Texture2D" uid="uid://b588kuj84r1a" path="res://Sprites/Combat Intro/Intros/Intro-4-3.png" id="77_l7yrc"]
+[ext_resource type="Texture2D" uid="uid://bhfls16t8q2l0" path="res://Sprites/Combat Intro/Intros/Intro-4-4.png" id="78_3dvqw"]
+[ext_resource type="Texture2D" uid="uid://bemyexwwi0hma" path="res://Sprites/Combat Intro/Intros/Intro-4-5.png" id="79_5bsr2"]
+[ext_resource type="Texture2D" uid="uid://chwq5h440pxpe" path="res://Sprites/Combat Intro/Intros/Intro-4-6.png" id="80_fsnyo"]
+[ext_resource type="Texture2D" uid="uid://nhm1rh8j2d1r" path="res://Sprites/Combat Intro/Intros/Intro-4-7.png" id="81_ptuy2"]
+[ext_resource type="Texture2D" uid="uid://3q1hhctl2gs0" path="res://Sprites/Combat Intro/Intros/Intro-4-8.png" id="82_nierd"]
+[ext_resource type="Texture2D" uid="uid://dewbnjfkbput7" path="res://Sprites/Combat Intro/Intros/Intro-4-9.png" id="83_1qpfv"]
+[ext_resource type="Texture2D" uid="uid://xmofgn450pyc" path="res://Sprites/Combat Intro/Intros/Intro-4-10.png" id="84_va2ub"]
+[ext_resource type="Texture2D" uid="uid://g2cikus1e6no" path="res://Sprites/Combat Intro/Intros/Intro-4-11.png" id="85_vnebp"]
+[ext_resource type="Texture2D" uid="uid://bvuxdtlj05e3d" path="res://Sprites/Combat Intro/Intros/Intro-4-12.png" id="86_fvf58"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_kcxpu"]
 shader = ExtResource("3_emx8f")
@@ -305,8 +353,416 @@ tracks/6/keys = {
 "values": [true]
 }
 
+[sub_resource type="Animation" id="Animation_4d7pg"]
+resource_name = "1-Intro"
+length = 2.5
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/TextureRect:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("39_ptgq6"), ExtResource("40_rvo04"), ExtResource("41_h2o6l"), ExtResource("42_ytq1r"), ExtResource("43_kir6d"), ExtResource("44_xcmvb"), ExtResource("45_vcy1x"), ExtResource("46_usdrq"), ExtResource("47_hpycx"), ExtResource("48_kohgt"), ExtResource("49_64d33"), ExtResource("50_1nwq2"), ExtResource("50_1nwq2"), null]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CanvasLayer/Battle menu:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Battle player:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(2, 2.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-121, 326), Vector2(70, 138)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Recruiter:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(2, 2.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(487, -134), Vector2(296, 70)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("CanvasLayer/TextureRect:self_modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(1.4, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Battle player:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Recruiter:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("CanvasLayer/TextureRect/TextureRect:modulate")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(1.4, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_ywoqd"]
+resource_name = "2-Intro"
+length = 2.5
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/TextureRect:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("51_vx6ye"), ExtResource("52_vor3a"), ExtResource("53_iic0o"), ExtResource("54_41b1p"), ExtResource("55_nadxh"), ExtResource("56_hn1mh"), ExtResource("57_k512f"), ExtResource("58_8piqj"), ExtResource("59_q6il4"), ExtResource("60_ipmqe"), ExtResource("61_08wrf"), ExtResource("62_amf3c"), ExtResource("62_amf3c"), null]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CanvasLayer/Battle menu:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Battle player:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(2, 2.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-121, 326), Vector2(70, 138)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Recruiter:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(2, 2.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(487, -134), Vector2(296, 70)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("CanvasLayer/TextureRect:self_modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(1.4, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Battle player:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Recruiter:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("CanvasLayer/TextureRect/TextureRect:modulate")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(1.4, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_2ee04"]
+resource_name = "3-Intro"
+length = 2.5
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/TextureRect:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("63_jbbyd"), ExtResource("64_18ii7"), ExtResource("65_l7yrc"), ExtResource("66_3dvqw"), ExtResource("67_5bsr2"), ExtResource("68_fsnyo"), ExtResource("69_ptuy2"), ExtResource("70_nierd"), ExtResource("71_1qpfv"), ExtResource("72_va2ub"), ExtResource("73_vnebp"), ExtResource("74_fvf58"), ExtResource("74_fvf58"), null]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CanvasLayer/Battle menu:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Battle player:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(2, 2.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-121, 326), Vector2(70, 138)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Recruiter:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(2, 2.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(487, -134), Vector2(296, 70)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("CanvasLayer/TextureRect:self_modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(1.4, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Battle player:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Recruiter:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("CanvasLayer/TextureRect/TextureRect:modulate")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(1.4, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_j6rpu"]
+resource_name = "4-Intro"
+length = 2.5
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/TextureRect:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("75_jbbyd"), ExtResource("76_18ii7"), ExtResource("77_l7yrc"), ExtResource("78_3dvqw"), ExtResource("79_5bsr2"), ExtResource("80_fsnyo"), ExtResource("81_ptuy2"), ExtResource("82_nierd"), ExtResource("83_1qpfv"), ExtResource("84_va2ub"), ExtResource("85_vnebp"), ExtResource("86_fvf58"), ExtResource("86_fvf58"), null]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CanvasLayer/Battle menu:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Battle player:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(2, 2.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-121, 326), Vector2(70, 138)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Recruiter:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(2, 2.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(487, -134), Vector2(296, 70)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("CanvasLayer/TextureRect:self_modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(1.4, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Battle player:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Recruiter:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("CanvasLayer/TextureRect/TextureRect:modulate")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(1.4, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_hatvd"]
 _data = {
+&"1-Intro": SubResource("Animation_4d7pg"),
+&"2-Intro": SubResource("Animation_ywoqd"),
+&"3-Intro": SubResource("Animation_2ee04"),
+&"4-Intro": SubResource("Animation_j6rpu"),
 &"Intro": SubResource("Animation_s1dsa"),
 &"RESET": SubResource("Animation_5gfn5")
 }
@@ -367,7 +823,6 @@ expand_mode = 5
 stretch_mode = 5
 
 [node name="TextureRect" type="TextureRect" parent="CanvasLayer/TextureRect"]
-modulate = Color(1, 1, 1, 0)
 z_index = -1
 layout_mode = 1
 anchors_preset = 15
