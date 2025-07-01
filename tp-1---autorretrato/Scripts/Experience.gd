@@ -24,7 +24,11 @@ func _process(delta: float) -> void:
 func _on_area_2d_area_entered(area: Area2D) -> void:
 	GAME_MANAGER.player.interactuable = self
 	animation_player.play("recibe_hit")
-	life -= 25
+	
+	if GAME_MANAGER.Tiktok:
+		life -= 100
+	else:
+		life -= 25
 	match life:
 		100:
 			godot.texture = GODOT_1

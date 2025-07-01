@@ -6,6 +6,7 @@ extends Node2D
 @onready var fondo: TextureRect = $Fondo
 @onready var fondo_2: TextureRect = $"Fondo 2"
 @onready var fondo_3: Node2D = $"Fondo 3"
+@onready var fondo_4: TextureRect = $"Fondo 4"
 
 const BATTLE_1 = preload("res://Sprites/Backgrounds/Battle_1.png")
 
@@ -24,4 +25,5 @@ func _ready() -> void:
 			animation_player.play("3-Intro")
 			$"Fondo 3/AnimationPlayer".play("Level 3")
 		4:
+			fondo_4.show()
 			animation_player.play("4-Intro")

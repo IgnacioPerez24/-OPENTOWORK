@@ -1,4 +1,4 @@
-[gd_scene load_steps=103 format=3 uid="uid://rtvdyjkf4gmh"]
+[gd_scene load_steps=104 format=3 uid="uid://rtvdyjkf4gmh"]
 
 [ext_resource type="Script" uid="uid://cxx35j1ipi2" path="res://Scripts/Battle.gd" id="1_oxf17"]
 [ext_resource type="PackedScene" uid="uid://dp1gkceyth70s" path="res://Scenes/battle_player.tscn" id="2_1ruyk"]
@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://dj85aogiujyrr" path="res://Scenes/recruiter.tscn" id="3_fonr4"]
 [ext_resource type="Texture2D" uid="uid://dy08uac4nf2d7" path="res://Sprites/Backgrounds/Battle_2.png" id="3_kcxpu"]
 [ext_resource type="PackedScene" uid="uid://dncclvh65gv8x" path="res://Scenes/battle_menu.tscn" id="4_1otgo"]
+[ext_resource type="Texture2D" uid="uid://cgjs25uvwbyxx" path="res://Sprites/Backgrounds/Battle_4.png" id="5_18ii7"]
 [ext_resource type="Shader" uid="uid://b2cduautletx5" path="res://Shaders/VHS.gdshader" id="5_hgaye"]
 [ext_resource type="Texture2D" uid="uid://b5iqlbegs1ttk" path="res://Sprites/Combat Intro/Combat_Intro1.png" id="12_cwdtu"]
 [ext_resource type="Texture2D" uid="uid://cspnyipy5avmf" path="res://Sprites/Backgrounds/Battle_3/Battle-6.png" id="13_5gfn5"]
@@ -803,6 +804,12 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("3_kcxpu")
 
+[node name="Fondo 4" type="TextureRect" parent="."]
+visible = false
+offset_right = 394.0
+offset_bottom = 221.0
+texture = ExtResource("5_18ii7")
+
 [node name="CanvasLayer2" type="CanvasLayer" parent="."]
 
 [node name="DialogueManager" parent="CanvasLayer2" instance=ExtResource("18_486ce")]
@@ -823,6 +830,7 @@ expand_mode = 5
 stretch_mode = 5
 
 [node name="TextureRect" type="TextureRect" parent="CanvasLayer/TextureRect"]
+modulate = Color(1, 1, 1, 0)
 z_index = -1
 layout_mode = 1
 anchors_preset = 15
@@ -840,6 +848,16 @@ texture = SubResource("GradientTexture2D_ljaiu")
 position = Vector2(198, 112)
 zoom = Vector2(2.955, 2.955)
 
+[node name="Battle player" parent="." instance=ExtResource("2_1ruyk")]
+z_index = 1
+position = Vector2(70, 138)
+
+[node name="Recruiter" parent="." instance=ExtResource("3_fonr4")]
+z_index = 1
+position = Vector2(296, 70)
+animation = &"1-Idle"
+frame_progress = 0.0
+
 [node name="Fondo 3" type="Node2D" parent="."]
 visible = false
 
@@ -849,6 +867,7 @@ offset_bottom = 220.0
 texture = ExtResource("23_gpeip")
 
 [node name="Fondo 3" type="TextureRect" parent="Fondo 3"]
+z_index = 1
 material = SubResource("ShaderMaterial_cwdtu")
 anchors_preset = 15
 anchor_right = 1.0
@@ -863,14 +882,6 @@ texture = ExtResource("3_kcxpu")
 libraries = {
 &"": SubResource("AnimationLibrary_gvg88")
 }
-
-[node name="Battle player" parent="." instance=ExtResource("2_1ruyk")]
-position = Vector2(70, 138)
-
-[node name="Recruiter" parent="." instance=ExtResource("3_fonr4")]
-position = Vector2(296, 70)
-animation = &"1-Idle"
-frame_progress = 0.0
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
