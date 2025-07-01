@@ -82,6 +82,7 @@ func exit(response : bool = true):
 			else:
 				dialogue = GAME_MANAGER.dialogue_manager.load_dialogues_from_txt(L3_EXIT_L)
 		4:
+			GAME_MANAGER.in_animation = true
 			play_main_anim()
 			await animation_finished
 			get_tree().create_timer(1).timeout
