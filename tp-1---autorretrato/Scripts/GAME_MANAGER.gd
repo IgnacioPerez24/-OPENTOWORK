@@ -31,6 +31,7 @@ var current_phase : String = "World"
 var scene_transition
 var in_animation: bool = false
 var Tiktok : bool = false
+var player_has_interacted : bool = false ## Si interactuo con el npc
 
 func _ready() -> void:
 	call_deferred("_init_scene_transition")

@@ -9,6 +9,7 @@ class_name NPC
 @export_file("*.txt")
 var dialogue_file_path: String
 var recruiters : Array[Recruiter] 
+var has_interacted  : bool = false
 
 
 var L1_NPC : String = "res://Dialogues/Levels/Level 1/L1_NPC.txt"
@@ -28,8 +29,15 @@ var L3_PLAYER_MINING : String = "res://Dialogues/Levels/Level 3/L3_Player_mining
 var L4_PC_SI : String = "res://Dialogues/Levels/Level 4/L4_PC_SI.txt"
 var L4_PLAYER : String = "res://Dialogues/Levels/Level 4/L4_Player.txt"
 
+func _ready() -> void:
+	has_interacted = false
+	GAME_MANAGER.player_has_interacted = false
+	if not has_interacted:
+		animation_player.play("Interact")
+
 func interact():	
-	
+	has_interacted = true
+	GAME_MANAGER.player_has_interacted = has_interacted
 	match GAME_MANAGER.level:
 		1:
 			if is_pc and GAME_MANAGER.player.godots_mined == 5:
@@ -81,6 +89,10 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 func _on_area_2d_area_exited(area: Area2D) -> void:
 	animation_player.play_backwards("E Anim")
 	GAME_MANAGER.player.interactuable = null
+	if not has_interacted:
+		await animation_player.animation_finished
+		animation_player.play("Interact")
+		$Interact.show()
 
 func load_dialogue(dialogue : String):
 	GAME_MANAGER.NPC_ICON = icon
