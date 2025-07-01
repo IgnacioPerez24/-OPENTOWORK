@@ -11,13 +11,17 @@ const BATTLE_1 = preload("res://Sprites/Backgrounds/Battle_1.png")
 
 func _ready() -> void:
 	enemy.play("idle")
-	animation_player.play("Intro")
 	
 	match GAME_MANAGER.battle_level:
 		1:
 			fondo.show()
+			animation_player.play("1-Intro")
 		2:
 			fondo_2.show()
+			animation_player.play("2-Intro")
 		3:
 			fondo_3.show()
+			animation_player.play("3-Intro")
 			$"Fondo 3/AnimationPlayer".play("Level 3")
+		4:
+			animation_player.play("4-Intro")
