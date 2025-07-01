@@ -137,8 +137,8 @@ func send_dialogue(dialogue_selected_type : type, verdad : bool = true):
 						GAME_MANAGER.dialogue_manager.Put_Dialogue(
 							GAME_MANAGER.dialogue_manager.load_dialogues_from_txt(INTRO), 0.1)
 						await GAME_MANAGER.dialogue_manager.LargeDialogueFinished
-						recruiter.exit()
 						hide()
+						recruiter.exit()
 							
 					else:
 						recruiter.exit()

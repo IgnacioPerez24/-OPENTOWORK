@@ -1,25 +1,53 @@
-[gd_scene load_steps=26 format=3 uid="uid://rtvdyjkf4gmh"]
+[gd_scene load_steps=51 format=3 uid="uid://rtvdyjkf4gmh"]
 
 [ext_resource type="Script" uid="uid://cxx35j1ipi2" path="res://Scripts/Battle.gd" id="1_oxf17"]
 [ext_resource type="PackedScene" uid="uid://dp1gkceyth70s" path="res://Scenes/battle_player.tscn" id="2_1ruyk"]
 [ext_resource type="Texture2D" uid="uid://b4f7wowqgcj8m" path="res://Sprites/Backgrounds/Battle_1.png" id="2_387br"]
+[ext_resource type="Shader" uid="uid://cbkei146xyav7" path="res://Shaders/Space.gdshader" id="3_emx8f"]
 [ext_resource type="PackedScene" uid="uid://dj85aogiujyrr" path="res://Scenes/recruiter.tscn" id="3_fonr4"]
+[ext_resource type="Texture2D" uid="uid://dy08uac4nf2d7" path="res://Sprites/Backgrounds/Battle_2.png" id="3_kcxpu"]
 [ext_resource type="PackedScene" uid="uid://dncclvh65gv8x" path="res://Scenes/battle_menu.tscn" id="4_1otgo"]
+[ext_resource type="Shader" uid="uid://b2cduautletx5" path="res://Shaders/VHS.gdshader" id="5_hgaye"]
 [ext_resource type="Texture2D" uid="uid://b5iqlbegs1ttk" path="res://Sprites/Combat Intro/Combat_Intro1.png" id="12_cwdtu"]
+[ext_resource type="Texture2D" uid="uid://cspnyipy5avmf" path="res://Sprites/Backgrounds/Battle_3/Battle-6.png" id="13_5gfn5"]
 [ext_resource type="Texture2D" uid="uid://5517q206dd5w" path="res://Sprites/Combat Intro/Combat_Intro2.png" id="13_ljaiu"]
 [ext_resource type="Texture2D" uid="uid://supn75ksh55n" path="res://Sprites/Combat Intro/Combat_Intro3.png" id="14_gpeip"]
+[ext_resource type="Texture2D" uid="uid://dvyoat6136ue1" path="res://Sprites/Backgrounds/Battle_3/Battle-7.png" id="14_hatvd"]
+[ext_resource type="Texture2D" uid="uid://db576u8xkosv7" path="res://Sprites/Backgrounds/Battle_3/Battle-8.png" id="15_dndgb"]
 [ext_resource type="Texture2D" uid="uid://cixc4qe1one4m" path="res://Sprites/Combat Intro/Combat_Intro4.png" id="15_fg6fv"]
 [ext_resource type="Texture2D" uid="uid://b8xkr6p45aky0" path="res://Sprites/Combat Intro/Combat_Intro5.png" id="16_f1sv4"]
+[ext_resource type="Texture2D" uid="uid://s7xljsips5ax" path="res://Sprites/Backgrounds/Battle_3/Battle-9.png" id="16_sk0lo"]
 [ext_resource type="Texture2D" uid="uid://f6ecusfv45vx" path="res://Sprites/Combat Intro/Combat_Intro6.png" id="17_cxwla"]
+[ext_resource type="Texture2D" uid="uid://cdht1wh4kgmp7" path="res://Sprites/Backgrounds/Battle_3/Battle-10.png" id="17_xldyr"]
 [ext_resource type="PackedScene" uid="uid://ccfrwwaow7bu8" path="res://Scenes/DialogueManager.tscn" id="18_486ce"]
+[ext_resource type="Texture2D" uid="uid://chhjcn52i27kt" path="res://Sprites/Backgrounds/Battle_3/Battle-11.png" id="18_kmsla"]
 [ext_resource type="Texture2D" uid="uid://ntmyihf5lxfp" path="res://Sprites/Combat Intro/Combat_Intro7.png" id="18_knlfb"]
+[ext_resource type="Texture2D" uid="uid://dc46b6dhixn1p" path="res://Sprites/Backgrounds/Battle_3/Battle-12.png" id="19_3mu0q"]
 [ext_resource type="PackedScene" uid="uid://crvpf6gr3frml" path="res://Scenes/Decision pop-up.tscn" id="19_387br"]
 [ext_resource type="Texture2D" uid="uid://cionnlviotryv" path="res://Sprites/Combat Intro/Combat_Intro8.png" id="19_gvg88"]
+[ext_resource type="Texture2D" uid="uid://bts7qqjhwsek0" path="res://Sprites/Backgrounds/Battle_3/Battle-13.png" id="20_2knb8"]
 [ext_resource type="Texture2D" uid="uid://bkt70ns8ga8x6" path="res://Sprites/Combat Intro/Combat_Intro9.png" id="20_8j2wq"]
 [ext_resource type="Texture2D" uid="uid://okm7ghh3kw25" path="res://Sprites/Combat Intro/Combat_Intro10.png" id="21_6d6lb"]
+[ext_resource type="Texture2D" uid="uid://pnyxeuiwm04v" path="res://Sprites/Backgrounds/Battle_3/Battle-14.png" id="21_heee7"]
+[ext_resource type="Texture2D" uid="uid://d1bc3gisr3b7b" path="res://Sprites/Backgrounds/Battle_3/Battle-15.png" id="22_pgdia"]
 [ext_resource type="Texture2D" uid="uid://c3wp6akdcjfng" path="res://Sprites/Combat Intro/Combat_Intro11.png" id="22_rwop7"]
+[ext_resource type="Texture2D" uid="uid://c4d7d20xvf5rf" path="res://Sprites/Backgrounds/Battle_3/Battle-16.png" id="23_5v2fc"]
+[ext_resource type="Texture2D" uid="uid://cd51wxj7w57s1" path="res://Sprites/Backgrounds/Battle_3/Battle-3.png" id="23_gpeip"]
 [ext_resource type="Texture2D" uid="uid://c2o7j3m01oppt" path="res://Sprites/Combat Intro/Combat_Intro12.png" id="23_u4qsn"]
 [ext_resource type="Texture2D" uid="uid://cfiok67ggcgyo" path="res://Sprites/Combat Intro/Combat_Intro13.png" id="24_b73yr"]
+[ext_resource type="Texture2D" uid="uid://gnioinc8hyy1" path="res://Sprites/Backgrounds/Battle_3/Battle-17.png" id="24_h48w6"]
+[ext_resource type="Texture2D" uid="uid://bg0qamhh4i1gd" path="res://Sprites/Backgrounds/Battle_3/Battle-4.png" id="25_fg6fv"]
+[ext_resource type="Texture2D" uid="uid://cmns5q3kgsrr" path="res://Sprites/Backgrounds/Battle_3/Battle-5.png" id="26_f1sv4"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_kcxpu"]
+shader = ExtResource("3_emx8f")
+shader_parameter/alpha = 0.2
+shader_parameter/rotation_speed = 0.02
+shader_parameter/modulo_repetitions = 12.0
+shader_parameter/intensity = 0.6
+shader_parameter/detail = 80
+shader_parameter/fade_distance = 0.03
+shader_parameter/color_base = Color(0.398571, 0.00182993, 0.682193, 1)
 
 [sub_resource type="Gradient" id="Gradient_cwdtu"]
 offsets = PackedFloat32Array(1)
@@ -27,6 +55,67 @@ colors = PackedColorArray(0.0784314, 0.0784314, 0.0784314, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_ljaiu"]
 gradient = SubResource("Gradient_cwdtu")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_hgaye"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_cwdtu"]
+noise = SubResource("FastNoiseLite_hgaye")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cwdtu"]
+shader = ExtResource("5_hgaye")
+shader_parameter/vhs_resolution = Vector2(320, 240)
+shader_parameter/samples = 3
+shader_parameter/crease_noise = 2.0
+shader_parameter/crease_opacity = 1.0
+shader_parameter/filter_intensity = 0.0
+shader_parameter/tape_crease_smear = 0.7
+shader_parameter/tape_crease_intensity = 0.6
+shader_parameter/tape_crease_jitter = 0.19
+shader_parameter/tape_crease_speed = 0.5
+shader_parameter/tape_crease_discoloration = 1.3
+shader_parameter/bottom_border_thickness = 6.0
+shader_parameter/bottom_border_jitter = 6.0
+shader_parameter/noise_intensity = 0.1
+shader_parameter/noise_texture = SubResource("NoiseTexture2D_cwdtu")
+
+[sub_resource type="Animation" id="Animation_cxwla"]
+resource_name = "Level 3"
+length = 8.5
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TextureRect:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1.1, 1.6, 2.2, 2.8, 3.4, 3.9, 4.4, 5, 5.5, 6.1, 6.7, 7.2, 7.8, 8.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("23_gpeip"), ExtResource("25_fg6fv"), ExtResource("26_f1sv4"), ExtResource("13_5gfn5"), ExtResource("14_hatvd"), ExtResource("15_dndgb"), ExtResource("16_sk0lo"), ExtResource("17_xldyr"), ExtResource("18_kmsla"), ExtResource("19_3mu0q"), ExtResource("20_2knb8"), ExtResource("21_heee7"), ExtResource("22_pgdia"), ExtResource("23_5v2fc"), ExtResource("24_h48w6"), ExtResource("13_5gfn5")]
+}
+
+[sub_resource type="Animation" id="Animation_knlfb"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TextureRect:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("23_gpeip")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_gvg88"]
+_data = {
+&"Level 3": SubResource("Animation_cxwla"),
+&"RESET": SubResource("Animation_knlfb")
+}
 
 [sub_resource type="Animation" id="Animation_s1dsa"]
 resource_name = "Intro"
@@ -226,6 +315,7 @@ _data = {
 script = ExtResource("1_oxf17")
 
 [node name="Fondo" type="TextureRect" parent="."]
+visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -234,6 +324,28 @@ offset_bottom = 221.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("2_387br")
+
+[node name="Fondo 2" type="TextureRect" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 393.0
+offset_bottom = 221.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_kcxpu")
+
+[node name="Fondo2" type="TextureRect" parent="Fondo 2"]
+material = SubResource("ShaderMaterial_kcxpu")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_kcxpu")
 
 [node name="CanvasLayer2" type="CanvasLayer" parent="."]
 
@@ -255,6 +367,7 @@ expand_mode = 5
 stretch_mode = 5
 
 [node name="TextureRect" type="TextureRect" parent="CanvasLayer/TextureRect"]
+modulate = Color(1, 1, 1, 0)
 z_index = -1
 layout_mode = 1
 anchors_preset = 15
@@ -271,6 +384,30 @@ texture = SubResource("GradientTexture2D_ljaiu")
 [node name="Camera2D" type="Camera2D" parent="."]
 position = Vector2(198, 112)
 zoom = Vector2(2.955, 2.955)
+
+[node name="Fondo 3" type="Node2D" parent="."]
+visible = false
+
+[node name="TextureRect" type="TextureRect" parent="Fondo 3"]
+offset_right = 392.0
+offset_bottom = 220.0
+texture = ExtResource("23_gpeip")
+
+[node name="Fondo 3" type="TextureRect" parent="Fondo 3"]
+material = SubResource("ShaderMaterial_cwdtu")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 393.0
+offset_bottom = 221.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_kcxpu")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Fondo 3"]
+libraries = {
+&"": SubResource("AnimationLibrary_gvg88")
+}
 
 [node name="Battle player" parent="." instance=ExtResource("2_1ruyk")]
 position = Vector2(70, 138)

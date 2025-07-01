@@ -66,6 +66,7 @@ func exit(response : bool = true):
 	
 	match Level:
 		1:
+			GAME_MANAGER.in_animation = true
 			play_main_anim()
 			await animation_finished
 			get_tree().create_timer(1).timeout
