@@ -113,8 +113,11 @@ libraries = {
 [node name="Player" parent="." instance=ExtResource("3_d80xo")]
 z_index = 1
 position = Vector2(552, 336)
-run_acceleration = null
-friction = null
+speed = 50
+acceleration = 0.5
+run_speed = 50
+run_acceleration = 1
+friction = 1
 
 [node name="Camera2D" type="Camera2D" parent="Player"]
 position = Vector2(0.987854, 1.95367)

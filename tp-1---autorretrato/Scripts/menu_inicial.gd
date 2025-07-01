@@ -9,3 +9,9 @@ func _on_jugar_pressed() -> void:
 
 func _on_salir_pressed() -> void:
 	get_tree().free()
+
+
+func _on_tik_tok_pressed() -> void:
+	
+	GAME_MANAGER.Tiktok = not GAME_MANAGER.Tiktok
+	print(GAME_MANAGER.Tiktok)

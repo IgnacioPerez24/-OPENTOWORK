@@ -1,6 +1,6 @@
 npc:Enviando CV a 334 recruiters...
-c: Procesando
+c:Procesando
 c:.
 c:..
 c:...
-npc:Entrevista con recruiter encontrada!
+npc:¡Entrevista con recruiter encontrada!

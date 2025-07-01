@@ -117,11 +117,6 @@ _data = {
 [node name="Player" type="CharacterBody2D"]
 scale = Vector2(1.01232, 1.02371)
 script = ExtResource("2_gntrk")
-speed = null
-acceleration = null
-run_speed = null
-run_acceleration = null
-friction = null
 
 [node name="Area2D" type="Area2D" parent="."]
 

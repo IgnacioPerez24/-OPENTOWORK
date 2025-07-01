@@ -1,1 +1,2 @@
-recruiter: Hola, quien sos y que haces?
+recruiter:Hola...
+recruiter:¿quién sos y qué haces?

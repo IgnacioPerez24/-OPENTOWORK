@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://b3256ujoo2n2a" path="res://Sprites/Icons/texture.png" id="3_xh647"]
 [ext_resource type="Texture2D" uid="uid://hy7v372d8sjb" path="res://icon.svg" id="3_xqcfr"]
 [ext_resource type="Texture2D" uid="uid://3xu34sll4cux" path="res://Sprites/Icons/confirmation texture.png" id="4_6vqd0"]
-[ext_resource type="FontFile" uid="uid://tyfuklk3re00" path="res://8-bit-hud-5px.ttf" id="5_iwaar"]
+[ext_resource type="FontFile" uid="uid://b4frj08kn7c5y" path="res://Peaberry-Base.otf" id="5_iwaar"]
 [ext_resource type="Texture2D" uid="uid://is8cmd1jki8h" path="res://Sprites/Icons/Confirmation texture/confirmation texture2.png" id="5_xh647"]
 [ext_resource type="Texture2D" uid="uid://dmst3f16irjir" path="res://Sprites/Icons/right_tex.png" id="6_1c28u"]
 [ext_resource type="Texture2D" uid="uid://bmnjf0cf4ox4p" path="res://Sprites/Icons/Confirmation texture/confirmation texture3.png" id="6_supwe"]
@@ -113,7 +113,7 @@ layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_fonts/normal_font = ExtResource("5_iwaar")
-theme_override_font_sizes/normal_font_size = 18
+theme_override_font_sizes/normal_font_size = 28
 bbcode_enabled = true
 text = "fff"
 fit_content = true

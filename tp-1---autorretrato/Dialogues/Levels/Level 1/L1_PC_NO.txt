@@ -1,2 +1,1 @@
-player:Todavia no tengo ganas de buscar trabajo...
-player:Prefiero seguir con la mineria por ahora
+player:Debería ir a minar primero

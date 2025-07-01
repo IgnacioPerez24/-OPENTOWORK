@@ -30,7 +30,7 @@ var level = 1
 var current_phase : String = "World"
 var scene_transition
 var in_animation: bool = false
-var Tiktok : bool = true
+var Tiktok : bool = false
 
 func _ready() -> void:
 	call_deferred("_init_scene_transition")

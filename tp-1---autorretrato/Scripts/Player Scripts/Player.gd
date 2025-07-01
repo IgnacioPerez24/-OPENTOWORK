@@ -26,8 +26,14 @@ func _ready() -> void:
 	
 	if GAME_MANAGER.Tiktok:
 		speed = 100
-		acceleration = 0.25
+		acceleration = 0.5
 		run_speed = 100
+		run_acceleration = 1
+		friction = 1
+	else:
+		speed = 50
+		acceleration = 0.25
+		run_speed = 50
 		run_acceleration = 1
 		friction = 1
 	

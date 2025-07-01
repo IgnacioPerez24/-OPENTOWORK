@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://btpqj5imqac26"]
+[gd_scene load_steps=14 format=3 uid="uid://btpqj5imqac26"]
 
 [ext_resource type="Shader" uid="uid://ckamkwwofnalk" path="res://Shaders/MainMenuShader.gdshader" id="1_e4d8p"]
 [ext_resource type="Script" uid="uid://bj5cx3fx1lprh" path="res://Scripts/menu_inicial.gd" id="1_e8awb"]
@@ -8,11 +8,13 @@
 [ext_resource type="Texture2D" uid="uid://ciuogtdwaqj3g" path="res://Sprites/UI/Buttons/Main menu/SALIR1.png" id="6_3xty2"]
 [ext_resource type="Texture2D" uid="uid://dy0cs2vummfgg" path="res://Sprites/UI/Buttons/Main menu/SALIR3.png" id="7_3xty2"]
 [ext_resource type="Texture2D" uid="uid://ca2qpesu41uc5" path="res://Sprites/UI/Buttons/Main menu/SALIR2.png" id="7_7o34l"]
+[ext_resource type="Texture2D" uid="uid://dfw6olnh7fp11" path="res://Sprites/UI/Buttons/TIKTOK/TikTok1.png" id="9_nomoh"]
+[ext_resource type="Texture2D" uid="uid://csl1n4geg2iy2" path="res://Sprites/UI/Buttons/TIKTOK/TikTok2.png" id="10_dlygv"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_7o34l"]
 shader = ExtResource("1_e4d8p")
-shader_parameter/bottom_color = Color(0.730346, 0.990821, 0.805736, 1)
-shader_parameter/top_color = Color(0.999999, 0.976675, 0.973033, 1)
+shader_parameter/bottom_color = Color(0.117647, 0.0431373, 0.137255, 1)
+shader_parameter/top_color = Color(0.180392, 0.8, 0.443137, 1)
 shader_parameter/beam_distance = 0.067
 shader_parameter/beam_height = 0.025
 shader_parameter/beam_width = 0.26
@@ -45,15 +47,17 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -138.0
-offset_top = -106.0
-offset_right = 138.0
-offset_bottom = 106.0
+offset_left = -272.0
+offset_top = -288.5
+offset_right = 272.0
+offset_bottom = 288.5
 grow_horizontal = 2
 grow_vertical = 2
+size_flags_vertical = 4
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/PanelContainer"]
 layout_mode = 2
+theme_override_constants/separation = 15
 alignment = 1
 
 [node name="JUGAR" type="TextureButton" parent="CanvasLayer/PanelContainer/VBoxContainer"]
@@ -65,7 +69,7 @@ texture_normal = ExtResource("2_e8awb")
 texture_pressed = ExtResource("3_u2tln")
 texture_hover = ExtResource("3_u2tln")
 texture_focused = ExtResource("4_3xty2")
-stretch_mode = 0
+stretch_mode = 5
 
 [node name="SALIR" type="TextureButton" parent="CanvasLayer/PanelContainer/VBoxContainer"]
 layout_mode = 2
@@ -76,7 +80,19 @@ texture_normal = ExtResource("6_3xty2")
 texture_pressed = ExtResource("7_3xty2")
 texture_hover = ExtResource("7_3xty2")
 texture_focused = ExtResource("7_7o34l")
-stretch_mode = 0
+stretch_mode = 5
+
+[node name="TikTok" type="TextureButton" parent="CanvasLayer/PanelContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+focus_neighbor_top = NodePath("../SALIR")
+focus_neighbor_bottom = NodePath("../SALIR")
+toggle_mode = true
+action_mode = 0
+texture_normal = ExtResource("9_nomoh")
+texture_pressed = ExtResource("10_dlygv")
+stretch_mode = 5
 
 [connection signal="pressed" from="CanvasLayer/PanelContainer/VBoxContainer/JUGAR" to="." method="_on_jugar_pressed"]
 [connection signal="pressed" from="CanvasLayer/PanelContainer/VBoxContainer/SALIR" to="." method="_on_salir_pressed"]
+[connection signal="pressed" from="CanvasLayer/PanelContainer/VBoxContainer/TikTok" to="." method="_on_tik_tok_pressed"]
