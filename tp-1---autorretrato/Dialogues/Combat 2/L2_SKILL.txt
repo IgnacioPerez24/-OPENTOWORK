@@ -1,1 +1,1 @@
-recruiter:¿Y cuáles son tus habilidades o skills?
+recruiter:[tornado radius=10.0 freq=1.0 connected=1]¿Y cuáles son tus habilidades o skills?

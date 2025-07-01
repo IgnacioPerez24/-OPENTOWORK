@@ -1,2 +1,1 @@
-recruiter:¿Qué podés contarme acerca de...
-recruiter:Tu experiencia laboral
+recruiter: [shake rate=20.0 level=5 connected=0]¿Podrías hablarme acerca de tu experiencia laboral?[/shake]
