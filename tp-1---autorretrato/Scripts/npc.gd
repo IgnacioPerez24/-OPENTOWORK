@@ -29,11 +29,14 @@ var L3_PLAYER_MINING : String = "res://Dialogues/Levels/Level 3/L3_Player_mining
 var L4_PC_SI : String = "res://Dialogues/Levels/Level 4/L4_PC_SI.txt"
 var L4_PLAYER : String = "res://Dialogues/Levels/Level 4/L4_Player.txt"
 
+const L_1_2_3_PC_N_INT : String = "res://Dialogues/Levels/L1_2_3_PC_N_INT.txt"
+
 func _ready() -> void:
-	has_interacted = false
-	GAME_MANAGER.player_has_interacted = false
-	if not has_interacted:
-		animation_player.play("Interact")
+	if not is_pc:
+		has_interacted = false
+		GAME_MANAGER.player_has_interacted = false
+		if not has_interacted :
+			animation_player.play("Interact")
 
 func interact():	
 	if not is_pc:
@@ -41,22 +44,27 @@ func interact():
 		GAME_MANAGER.player_has_interacted = has_interacted
 	match GAME_MANAGER.level:
 		1:
-			if is_pc and GAME_MANAGER.player.godots_mined == 5:
+			if is_pc and GAME_MANAGER.player.godots_mined == 5 and GAME_MANAGER.player_has_interacted:
 				load_dialogue(L1_PC_SI)
 				await GAME_MANAGER.dialogue_manager.LargeDialogueFinished
 				GAME_MANAGER.scene_transition.start()
 				
-			elif is_pc and GAME_MANAGER.player.godots_mined < 5:
+			elif is_pc and GAME_MANAGER.player.godots_mined == 5 and not GAME_MANAGER.player_has_interacted:
+				load_dialogue(L_1_2_3_PC_N_INT)
+			elif is_pc and GAME_MANAGER.player.godots_mined < 5 :
 				load_dialogue(L1_PC_NO)
 			
 			elif not is_pc:
 				load_dialogue(L1_NPC)
 		
 		2:
-			if is_pc and GAME_MANAGER.player.godots_mined == 5:
+			if is_pc and GAME_MANAGER.player.godots_mined == 5 and GAME_MANAGER.player_has_interacted:
 				load_dialogue(L2_PC_SI)
 				await GAME_MANAGER.dialogue_manager.LargeDialogueFinished
 				GAME_MANAGER.scene_transition.start()
+			
+			elif is_pc and GAME_MANAGER.player.godots_mined == 5 and not GAME_MANAGER.player_has_interacted:
+				load_dialogue(L_1_2_3_PC_N_INT)
 			
 			elif is_pc and GAME_MANAGER.player.godots_mined < 5:
 				load_dialogue(L2_PC_NO)
@@ -65,10 +73,13 @@ func interact():
 				load_dialogue(L2_NPC)
 		
 		3:
-			if is_pc and GAME_MANAGER.player.godots_mined >= 2:
+			if is_pc and GAME_MANAGER.player.godots_mined >= 2 and GAME_MANAGER.player_has_interacted:
 				load_dialogue(L3_PC_SI)
 				await GAME_MANAGER.dialogue_manager.LargeDialogueFinished
 				GAME_MANAGER.scene_transition.start()
+			
+			elif is_pc and GAME_MANAGER.player.godots_mined == 5 and not GAME_MANAGER.player_has_interacted:
+				load_dialogue(L_1_2_3_PC_N_INT)
 			
 			elif is_pc and GAME_MANAGER.player.godots_mined < 2:
 				load_dialogue(L3_PC_NO)
