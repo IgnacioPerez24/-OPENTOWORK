@@ -36,8 +36,9 @@ func _ready() -> void:
 		animation_player.play("Interact")
 
 func interact():	
-	has_interacted = true
-	GAME_MANAGER.player_has_interacted = has_interacted
+	if not is_pc:
+		has_interacted = true
+		GAME_MANAGER.player_has_interacted = has_interacted
 	match GAME_MANAGER.level:
 		1:
 			if is_pc and GAME_MANAGER.player.godots_mined == 5:
@@ -89,7 +90,7 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 func _on_area_2d_area_exited(area: Area2D) -> void:
 	animation_player.play_backwards("E Anim")
 	GAME_MANAGER.player.interactuable = null
-	if not has_interacted:
+	if not has_interacted and not is_pc:
 		await animation_player.animation_finished
 		animation_player.play("Interact")
 		$Interact.show()
