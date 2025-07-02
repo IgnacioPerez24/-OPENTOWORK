@@ -3,6 +3,8 @@ class_name Recruiter
 
 var Level 
 
+@onready var audio: AudioStreamPlayer2D = $AudioStreamPlayer2D
+
 # nivel 1
 const L1_INTRO : String = "res://Dialogues/Combat 1/Intro.txt"
 const L1_EXIT : String = "res://Dialogues/Combat 1/Exit.txt"
@@ -135,3 +137,9 @@ func _on_animation_finished() -> void:
 	elif is_playing_main_anim: 
 		is_playing_main_anim = false
 		play_idle_anim()
+
+
+func _on_frame_changed() -> void:
+	if GAME_MANAGER.battle_level == 4:
+		if frame == 10:
+			audio.play()

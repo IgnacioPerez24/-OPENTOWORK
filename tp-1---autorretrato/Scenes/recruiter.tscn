@@ -1,4 +1,4 @@
-[gd_scene load_steps=45 format=3 uid="uid://dj85aogiujyrr"]
+[gd_scene load_steps=46 format=3 uid="uid://dj85aogiujyrr"]
 
 [ext_resource type="Texture2D" uid="uid://p3h6gai8xyh4" path="res://Sprites/Recruiters/recruiter-7.png" id="1_55ftp"]
 [ext_resource type="Texture2D" uid="uid://bx0o5j5dtl85g" path="res://Sprites/Recruiters/recruiter-8.png" id="2_6rqbm"]
@@ -43,6 +43,7 @@
 [ext_resource type="Texture2D" uid="uid://n2uhtynnbqca" path="res://Sprites/NPCs/Recruiter/recuiter 4/recruiter-12.png" id="30_8ugxc"]
 [ext_resource type="Texture2D" uid="uid://ddf4spgtd2mrd" path="res://Sprites/NPCs/Recruiter/recuiter 4/recruiter-13.png" id="31_fp4yg"]
 [ext_resource type="Texture2D" uid="uid://otioiio7qucl" path="res://Sprites/NPCs/Recruiter/recuiter 4/recruiter-14.png" id="32_n33wa"]
+[ext_resource type="AudioStream" uid="uid://dtkqq08m85uvc" path="res://Sounds/2025-07-02-02-17-27.mp3" id="44_a8cn2"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_1otgo"]
 animations = [{
@@ -246,8 +247,12 @@ animations = [{
 [node name="Recruiter" type="AnimatedSprite2D"]
 scale = Vector2(1.5, 1.5)
 sprite_frames = SubResource("SpriteFrames_1otgo")
-animation = &"3-Anim"
-frame_progress = 0.0306088
+animation = &"4-Anim"
 script = ExtResource("9_ob7k0")
 
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("44_a8cn2")
+pitch_scale = 1.63
+
 [connection signal="animation_finished" from="." to="." method="_on_animation_finished"]
+[connection signal="frame_changed" from="." to="." method="_on_frame_changed"]
