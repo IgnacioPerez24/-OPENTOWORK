@@ -7,6 +7,7 @@ enum type {P,H,E,EXIT}
 var level 
 var dialogue_selected : type
 var dialogue_value : int = 0
+var has_focus : bool = false
 
 const INTRO : String = "res://Dialogues/Player Dialog/INTRO.txt"
 const INTRO_L : String = "res://Dialogues/Player Dialog/INTRO_L.txt"
@@ -34,6 +35,13 @@ const EXIT : String = "res://Dialogues/Player Dialog/EXIT.txt"
 func _ready() -> void:
 	level = GAME_MANAGER.battle_level
 	presentarse.grab_focus()
+	decir_verdad.release_focus()
+	mentir.release_focus()
+
+func _input(event: InputEvent) -> void:
+	if not has_focus:
+		has_focus = true
+		presentarse.grab_focus()
 
 func _process(delta: float) -> void:
 	if GAME_MANAGER.dialogue_manager.is_showing_dialogues:
@@ -217,3 +225,15 @@ func send_dialogue(dialogue_selected_type : type, verdad : bool = true):
 						await recruiter.animation_finished
 						hide()
 			dialogue_value += 1
+
+func button_grab_focus():
+	if presentarse != null:
+		presentarse.grab_focus()
+
+
+func _on_visibility_changed() -> void:
+	button_grab_focus()
+
+
+func _on_margin_verdad___mentira_visibility_changed() -> void:
+	decir_verdad.grab_focus()

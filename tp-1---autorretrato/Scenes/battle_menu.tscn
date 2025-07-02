@@ -46,6 +46,7 @@ patch_margin_bottom = 5
 
 [node name="Margin OPCIONES" type="MarginContainer" parent="Background"]
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/margin_left = 45
 theme_override_constants/margin_top = 15
 theme_override_constants/margin_right = 45
@@ -56,11 +57,16 @@ layout_mode = 2
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Background/Margin OPCIONES/VBoxContainer"]
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/separation = 185
 alignment = 1
 
 [node name="Experiencia" type="Button" parent="Background/Margin OPCIONES/VBoxContainer/HBoxContainer"]
 layout_mode = 2
+focus_neighbor_left = NodePath("../Huir")
+focus_neighbor_top = NodePath("../../HBoxContainer2/Presentarse")
+focus_neighbor_right = NodePath("../Huir")
+focus_neighbor_bottom = NodePath("../../HBoxContainer2/Presentarse")
 theme_override_fonts/font = ExtResource("1_73636")
 text = "Experiencia"
 
@@ -68,16 +74,25 @@ text = "Experiencia"
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+focus_neighbor_left = NodePath("../Experiencia")
+focus_neighbor_top = NodePath("../../HBoxContainer2/Habilidades")
+focus_neighbor_right = NodePath("../Experiencia")
+focus_neighbor_bottom = NodePath("../../HBoxContainer2/Habilidades")
 theme_override_fonts/font = ExtResource("1_73636")
 text = "Huir"
 
 [node name="HBoxContainer2" type="HBoxContainer" parent="Background/Margin OPCIONES/VBoxContainer"]
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/separation = 45
 alignment = 1
 
 [node name="Presentarse" type="Button" parent="Background/Margin OPCIONES/VBoxContainer/HBoxContainer2"]
 layout_mode = 2
+focus_neighbor_left = NodePath("../Habilidades")
+focus_neighbor_top = NodePath("../../HBoxContainer/Experiencia")
+focus_neighbor_right = NodePath("../Habilidades")
+focus_neighbor_bottom = NodePath("../../HBoxContainer/Experiencia")
 theme_override_fonts/font = ExtResource("1_73636")
 text = "Presentarse"
 
@@ -109,9 +124,11 @@ layout_mode = 2
 theme_override_fonts/font = ExtResource("1_73636")
 text = "Mentir"
 
+[connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]
 [connection signal="pressed" from="Background/Margin OPCIONES/VBoxContainer/HBoxContainer/Experiencia" to="." method="_on_experiencia_pressed"]
 [connection signal="pressed" from="Background/Margin OPCIONES/VBoxContainer/HBoxContainer/Huir" to="." method="_on_huir_pressed"]
 [connection signal="pressed" from="Background/Margin OPCIONES/VBoxContainer/HBoxContainer2/Presentarse" to="." method="_on_presentarse_pressed"]
 [connection signal="pressed" from="Background/Margin OPCIONES/VBoxContainer/HBoxContainer2/Habilidades" to="." method="_on_habilidades_pressed"]
+[connection signal="visibility_changed" from="Background/Margin VERDAD _ MENTIRA" to="." method="_on_margin_verdad___mentira_visibility_changed"]
 [connection signal="pressed" from="Background/Margin VERDAD _ MENTIRA/HBoxContainer/Decir Verdad" to="." method="_on_decir_verdad_pressed"]
 [connection signal="pressed" from="Background/Margin VERDAD _ MENTIRA/HBoxContainer/Mentir" to="." method="_on_mentir_pressed"]

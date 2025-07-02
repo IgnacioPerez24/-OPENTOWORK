@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://dgjo1p75e80wg"]
+[gd_scene load_steps=13 format=3 uid="uid://dgjo1p75e80wg"]
 
 [ext_resource type="Script" uid="uid://c27y7yiytqn5x" path="res://Scripts/final.gd" id="1_3lunm"]
 [ext_resource type="Texture2D" uid="uid://c0ya7xvqhi7y5" path="res://Sprites/FINAL/FINAL1.png" id="2_kn4ye"]
@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://dvf0vd7nusnrd" path="res://Sprites/FINAL/FINAL5.png" id="6_pvvbi"]
 [ext_resource type="Texture2D" uid="uid://ck68m2xbcj2vg" path="res://Sprites/FINAL/FINAL6.png" id="7_su4e4"]
 [ext_resource type="Texture2D" uid="uid://ckkqaog60vftr" path="res://Sprites/FINAL/FINAL7.png" id="8_noewd"]
+[ext_resource type="AudioStream" uid="uid://bbscmst5ibvd1" path="res://Music/KICK BACK - Jazzy Video Game Music Loop.mp3" id="9_kn4ye"]
 
 [sub_resource type="Animation" id="Animation_dw2tk"]
 length = 0.001
@@ -78,3 +79,8 @@ texture = ExtResource("2_kn4ye")
 libraries = {
 &"": SubResource("AnimationLibrary_ttw2b")
 }
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("9_kn4ye")
+volume_db = -10.041
+autoplay = true

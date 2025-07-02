@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dwhu6gdnbauiu"
+path="res://.godot/imported/ONE TWO EXTERMINATE - Fast-Paced Video Game Music Loop.mp3-c1c13caf720e574122b66c8da5025e24.mp3str"
+
+[deps]
+
+source_file="res://Music/ONE TWO EXTERMINATE - Fast-Paced Video Game Music Loop.mp3"
+dest_files=["res://.godot/imported/ONE TWO EXTERMINATE - Fast-Paced Video Game Music Loop.mp3-c1c13caf720e574122b66c8da5025e24.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
