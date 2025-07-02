@@ -9,6 +9,7 @@ var rnd : RandomNumberGenerator = RandomNumberGenerator.new()
 @onready var texture_rect: TextureRect = $HBoxContainer/TextureRect
 @onready var confirm_texture: TextureRect = $"HBoxContainer/PanelContainer/MarginContainer/HBoxContainer/Confirm Texture"
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
+@onready var audio: AudioStreamPlayer2D = $AudioStreamPlayer2D
 
 var OnDialogue : bool = false
 var DialogueEnded : bool = false
@@ -55,6 +56,7 @@ func Put_Dialogue(dialogues: Array[Dialogue], time_in: float):
 
 			if dialogue.Typing_Active:
 				is_typing = true
+				audio.play()
 				var tween := create_tween().set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_LINEAR)
 				tween.tween_property(rich_text_label, "visible_ratio", 1, dialogue.Time_To_Out / dialogue.Typing_Speed)
 
@@ -65,6 +67,7 @@ func Put_Dialogue(dialogues: Array[Dialogue], time_in: float):
 						break
 					await get_tree().process_frame
 				is_typing = false
+				audio.stop()
 			else:
 				rich_text_label.visible_ratio = 1
 

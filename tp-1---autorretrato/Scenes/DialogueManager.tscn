@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3 uid="uid://ccfrwwaow7bu8"]
+[gd_scene load_steps=20 format=3 uid="uid://ccfrwwaow7bu8"]
 
 [ext_resource type="Script" uid="uid://dkx8dj6lxwig4" path="res://Scripts/Dialogue_Manager.gd" id="1_v0m8h"]
 [ext_resource type="Texture2D" uid="uid://dxirvd6cvgxmb" path="res://Sprites/Icons/left_tex.png" id="3_aaewa"]
@@ -14,6 +14,7 @@
 [ext_resource type="Texture2D" uid="uid://dicxgyxt0ks1k" path="res://Sprites/Icons/Confirmation texture/confirmation texture5.png" id="8_1c28u"]
 [ext_resource type="Texture2D" uid="uid://w085ds1d4ena" path="res://Sprites/Icons/Confirmation texture/confirmation texture6.png" id="9_iwaar"]
 [ext_resource type="Texture2D" uid="uid://c8wbcd4gxca3x" path="res://Sprites/Icons/Confirmation texture/confirmation texture7.png" id="10_2f3t3"]
+[ext_resource type="AudioStream" uid="uid://ctoiosdxjk3sb" path="res://Sounds/tech-ui-typing-30790 (mp3cut.net).mp3" id="15_2f3t3"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6vqd0"]
 texture = ExtResource("3_xh647")
@@ -138,3 +139,8 @@ stretch_mode = 6
 libraries = {
 &"": SubResource("AnimationLibrary_7ye8c")
 }
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("15_2f3t3")
+volume_db = 4.374
+pitch_scale = 0.79
