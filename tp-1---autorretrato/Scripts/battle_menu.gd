@@ -37,6 +37,11 @@ func _ready() -> void:
 	presentarse.grab_focus()
 	decir_verdad.release_focus()
 	mentir.release_focus()
+	
+	if GAME_MANAGER.Tiktok:
+		huir.disabled = false
+	else:
+		huir.disabled = true
 
 func _input(event: InputEvent) -> void:
 	if not has_focus:

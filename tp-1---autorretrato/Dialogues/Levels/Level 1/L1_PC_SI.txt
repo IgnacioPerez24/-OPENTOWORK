@@ -1,5 +1,10 @@
 npc:Enviando CV a 334 recruiters...
 c:Procesando
+c:[color=#F8AE0C]PUBLICIDAD - Todo se mueve muy lento no?
+c:[color=#F8AE0C]Te hace falta dopamina!!!
+c:[color=#F8AE0C]Activa YA nuestro modo TikTok para no perder mas tiempo!
+c:[color=#F8AE0C]Disponible desde el menu del juego
+c: - FIN DE LA PUBLICIDAD
 c:.
 c:..
 c:...
