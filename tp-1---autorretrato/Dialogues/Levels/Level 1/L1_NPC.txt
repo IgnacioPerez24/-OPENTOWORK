@@ -1,4 +1,4 @@
-npc:Hola!
+npc:Hola [name]!
 npc:¿Cómo estás?
 player:Bien, por ahora...
 npc:Me alegro, ¿cómo venís con la búsqueda de trabajo?
