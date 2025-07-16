@@ -24,18 +24,12 @@ var mining_dialog : bool = false
 func _ready() -> void:
 	GAME_MANAGER.player = self
 	
-	if GAME_MANAGER.Tiktok:
-		speed = 100
-		acceleration = 0.5
-		run_speed = 100
-		run_acceleration = 1
-		friction = 1
-	else:
-		speed = 50
-		acceleration = 0.25
-		run_speed = 50
-		run_acceleration = 1
-		friction = 1
+	
+	speed = 75
+	acceleration = 0.25
+	run_speed = 75
+	run_acceleration = 1
+	friction = 1
 	
 	
 	animated_sprite.connect("frame_changed", _on_animation_frame_changed)

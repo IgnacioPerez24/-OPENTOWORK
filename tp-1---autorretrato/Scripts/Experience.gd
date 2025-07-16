@@ -28,7 +28,7 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 	if GAME_MANAGER.Tiktok:
 		life -= 100
 	else:
-		life -= 25
+		life -= 50
 	match life:
 		100:
 			godot.texture = GODOT_1
