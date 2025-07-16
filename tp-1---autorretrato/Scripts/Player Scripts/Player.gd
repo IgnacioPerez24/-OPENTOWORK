@@ -75,6 +75,9 @@ func _process(delta):
 		play_idle_animation()
 	
 	if godots_mined == 1 and not has_tiktok:
+		GAME_MANAGER.dialogue_manager.Put_Dialogue(
+		GAME_MANAGER.dialogue_manager.load_dialogues_from_txt("res://Dialogues/Levels/Level 3/L3_Player_mining.txt"), 0.1)
+		await GAME_MANAGER.dialogue_manager.LargeDialogueFinished
 		has_tiktok = true
 		GAME_MANAGER.Tiktok_Canvas.start()
 

@@ -65,10 +65,7 @@ func change_vid(number: int):
 	actual_video += number
 
 	if actual_video > 3:
-		viendo_video = false
-		actual_video = 4
-		clear_videos()
-		return
+		actual_video = 1
 
 	if actual_video < 1:
 		actual_video = 1
@@ -99,3 +96,8 @@ func _input(event: InputEvent) -> void:
 			change_vid(1)
 		elif Input.is_action_pressed("previous_vid"):
 			change_vid(-1)
+		elif Input.is_action_pressed("exit_vid"):
+			viendo_video = false
+			actual_video = 4
+			clear_videos()
+			return
