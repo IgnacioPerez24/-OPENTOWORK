@@ -76,13 +76,13 @@ func _process(delta):
 	
 	if godots_mined == 1 and not has_tiktok:
 		GAME_MANAGER.dialogue_manager.Put_Dialogue(
-		GAME_MANAGER.dialogue_manager.load_dialogues_from_txt("res://Dialogues/Levels/Level 3/L3_Player_mining.txt"), 0.1)
+		GAME_MANAGER.dialogue_manager.load_dialogues_from_txt("res://Dialogues/Player Dialog/Tiktok.txt"), 0.1)
 		await GAME_MANAGER.dialogue_manager.LargeDialogueFinished
 		has_tiktok = true
 		GAME_MANAGER.Tiktok_Canvas.start()
 
 	
-	if GAME_MANAGER.level == 3 and godots_mined == 1 and !lvl_3_mining_dialog:
+	if GAME_MANAGER.level == 3 and godots_mined == 2 and !lvl_3_mining_dialog:
 		GAME_MANAGER.dialogue_manager.Put_Dialogue(
 		GAME_MANAGER.dialogue_manager.load_dialogues_from_txt("res://Dialogues/Levels/Level 3/L3_Player_mining.txt"), 0.1)
 		lvl_3_mining_dialog = true
