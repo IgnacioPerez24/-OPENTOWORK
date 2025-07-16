@@ -16,32 +16,63 @@ var vid_1
 var vid_2
 var vid_3
 
-var actual_video : int = 1 # empezamos en 1
+var actual_video : int = 1
+var viendo_video : bool = false
 
 func _ready() -> void:
+	GAME_MANAGER.Tiktok_Canvas = self
+
+func start():
+	tiktok_container.hide()
+	
 	match GAME_MANAGER.level:
 		1:
 			vid_1 = JABON
 			vid_2 = BOTTLE
 			vid_3 = LATA
+			viendo_video = true
 		2:
 			vid_1 = PRENSA
 			vid_2 = NPC_
 			vid_3 = WILD
+			viendo_video = true
 		3:
 			vid_1 = CURSO
 			vid_2 = PALO
 			vid_3 = DUBAI
+			viendo_video = true
+		
+	if GAME_MANAGER.level > 3:
+		queue_free()
 	
 	load_and_show_video(vid_1)
-
-func change_vid(number:int):
-	actual_video += number
-	if actual_video < 1:
-		actual_video = 3
-	elif actual_video > 3:
-		actual_video = 1
+	GAME_MANAGER.player_can_moove = false
+	tiktok_container.show()
 	
+
+func _process(delta: float) -> void:
+	
+	if not viendo_video:
+		GAME_MANAGER.player_can_moove = true 
+	
+	if viendo_video:
+		print("viendo video")
+
+func change_vid(number: int):
+	if not viendo_video:
+		return
+
+	actual_video += number
+
+	if actual_video > 3:
+		viendo_video = false
+		actual_video = 4
+		clear_videos()
+		return
+
+	if actual_video < 1:
+		actual_video = 1
+
 	match actual_video:
 		1:
 			load_and_show_video(vid_1)
@@ -51,17 +82,20 @@ func change_vid(number:int):
 			load_and_show_video(vid_3)
 
 func load_and_show_video(scene_path: String):
-	
-	for child in tiktok_container.get_children():
-		child.queue_free()
-	
+	clear_videos()
+
 	var scene = load(scene_path)
 	if scene:
 		var instance = scene.instantiate()
 		tiktok_container.add_child(instance)
 
+func clear_videos():
+	for child in tiktok_container.get_children():
+		child.queue_free()
+
 func _input(event: InputEvent) -> void:
-	if Input.is_action_pressed("next_vid"):
-		change_vid(1)
-	elif Input.is_action_pressed("previous_vid"):
-		change_vid(-1)
+	if viendo_video:
+		if Input.is_action_pressed("next_vid"):
+			change_vid(1)
+		elif Input.is_action_pressed("previous_vid"):
+			change_vid(-1)

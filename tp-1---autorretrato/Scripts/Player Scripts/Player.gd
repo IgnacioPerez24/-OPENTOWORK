@@ -20,6 +20,7 @@ var is_mining: bool = false
 var godots_mined : int = 0
 var lvl_3_mining_dialog : bool = false
 var mining_dialog : bool = false
+var has_tiktok : bool = false
 
 func _ready() -> void:
 	GAME_MANAGER.player = self
@@ -73,6 +74,11 @@ func _process(delta):
 	else:
 		play_idle_animation()
 	
+	if godots_mined == 1 and not has_tiktok:
+		has_tiktok = true
+		GAME_MANAGER.Tiktok_Canvas.start()
+
+	
 	if GAME_MANAGER.level == 3 and godots_mined == 1 and !lvl_3_mining_dialog:
 		GAME_MANAGER.dialogue_manager.Put_Dialogue(
 		GAME_MANAGER.dialogue_manager.load_dialogues_from_txt("res://Dialogues/Levels/Level 3/L3_Player_mining.txt"), 0.1)
@@ -83,7 +89,6 @@ func _process(delta):
 		GAME_MANAGER.dialogue_manager.load_dialogues_from_txt("res://Dialogues/Levels/Level 1/mining_dialog.txt"), 0.1)
 		GAME_MANAGER.PLAYER_ICON = GAME_MANAGER.PLAYER_ICON_WORK
 		GAME_MANAGER.reload_icons()
-
 
 func start_mining():
 	is_mining = true

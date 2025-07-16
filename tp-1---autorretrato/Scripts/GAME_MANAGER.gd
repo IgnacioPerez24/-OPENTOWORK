@@ -33,6 +33,7 @@ var in_animation: bool = false
 var Tiktok : bool = false
 var player_has_interacted : bool = false ## Si interactuo con el npc
 var player_name : String 
+var Tiktok_Canvas
 
 func _ready() -> void:
 	call_deferred("_init_scene_transition")
