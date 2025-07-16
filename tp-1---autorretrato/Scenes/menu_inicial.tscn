@@ -84,6 +84,7 @@ texture_focused = ExtResource("7_7o34l")
 stretch_mode = 5
 
 [node name="TikTok" type="TextureButton" parent="CanvasLayer/PanelContainer/VBoxContainer"]
+visible = false
 layout_mode = 2
 size_flags_vertical = 3
 focus_neighbor_top = NodePath("../SALIR")
