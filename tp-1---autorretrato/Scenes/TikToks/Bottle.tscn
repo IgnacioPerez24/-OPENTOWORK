@@ -1,0 +1,65 @@
+[gd_scene load_steps=23 format=3 uid="uid://dxw8uy2bsng1f"]
+
+[ext_resource type="Texture2D" uid="uid://p1humjkf8lpj" path="res://Sprites/TikToks/Botella/Botella1.png" id="1_ksr3i"]
+[ext_resource type="Script" uid="uid://0bs3jss7t6x4" path="res://Scripts/vid.gd" id="1_ui6mn"]
+[ext_resource type="Texture2D" uid="uid://rae4ph4xl1b2" path="res://Sprites/TikToks/Botella/Botella2.png" id="2_ui6mn"]
+[ext_resource type="Texture2D" uid="uid://potqss0hiv71" path="res://Sprites/TikToks/Botella/Botella3.png" id="3_sfuxr"]
+[ext_resource type="Texture2D" uid="uid://byfktm85swh3y" path="res://Sprites/TikToks/Botella/Botella4.png" id="4_auwvp"]
+[ext_resource type="Texture2D" uid="uid://ny7gv2kcgmi5" path="res://Sprites/TikToks/Botella/Botella5.png" id="5_401m6"]
+[ext_resource type="Texture2D" uid="uid://bvyblir4nhr7n" path="res://Sprites/TikToks/Botella/Botella6.png" id="6_37hwd"]
+[ext_resource type="Texture2D" uid="uid://sbids86nho08" path="res://Sprites/TikToks/Botella/Botella7.png" id="7_eeus1"]
+[ext_resource type="Texture2D" uid="uid://c131egke1qn2y" path="res://Sprites/TikToks/Botella/Botella8.png" id="8_6817x"]
+[ext_resource type="Texture2D" uid="uid://bmu46pl5h7eoi" path="res://Sprites/TikToks/Botella/Botella9.png" id="9_xwjh8"]
+[ext_resource type="Texture2D" uid="uid://d0yiooi3ydj6h" path="res://Sprites/TikToks/Botella/Botella10.png" id="10_fkp1i"]
+[ext_resource type="Texture2D" uid="uid://cxgt15t1ojm4b" path="res://Sprites/TikToks/Botella/Botella11.png" id="11_sf0w0"]
+[ext_resource type="Texture2D" uid="uid://dddrkhxt8o40j" path="res://Sprites/TikToks/Botella/Botella12.png" id="12_slf6n"]
+[ext_resource type="Texture2D" uid="uid://cc026poojit8p" path="res://Sprites/TikToks/Botella/Botella13.png" id="13_5di46"]
+[ext_resource type="Texture2D" uid="uid://bh6kticiw45gp" path="res://Sprites/TikToks/Botella/Botella14.png" id="14_kfq0p"]
+[ext_resource type="Texture2D" uid="uid://btrddirykaig8" path="res://Sprites/TikToks/Botella/Botella15.png" id="15_l3fms"]
+[ext_resource type="Texture2D" uid="uid://bal8bo5312ss8" path="res://Sprites/TikToks/Botella/Botella16.png" id="16_5404m"]
+[ext_resource type="Texture2D" uid="uid://t5ikydycr3h8" path="res://Sprites/TikToks/Botella/Botella17.png" id="17_ltaxi"]
+[ext_resource type="Texture2D" uid="uid://cfpjwjwaw78th" path="res://Sprites/TikToks/Botella/Botella18.png" id="18_stwql"]
+[ext_resource type="Texture2D" uid="uid://dhcojwomn18cp" path="res://Sprites/TikToks/Botella/Botella19.png" id="19_xf8rx"]
+
+[sub_resource type="Animation" id="Animation_ju37t"]
+resource_name = "def"
+length = 2.0
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TextureRect:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("1_ksr3i"), ExtResource("2_ui6mn"), ExtResource("3_sfuxr"), ExtResource("4_auwvp"), ExtResource("5_401m6"), ExtResource("6_37hwd"), ExtResource("7_eeus1"), ExtResource("8_6817x"), ExtResource("9_xwjh8"), ExtResource("10_fkp1i"), ExtResource("11_sf0w0"), ExtResource("12_slf6n"), ExtResource("13_5di46"), ExtResource("14_kfq0p"), ExtResource("15_l3fms"), ExtResource("16_5404m"), ExtResource("17_ltaxi"), ExtResource("18_stwql"), ExtResource("19_xf8rx")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_65vrg"]
+_data = {
+&"def": SubResource("Animation_ju37t")
+}
+
+[node name="Bottle" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_ui6mn")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_ksr3i")
+expand_mode = 3
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_65vrg")
+}

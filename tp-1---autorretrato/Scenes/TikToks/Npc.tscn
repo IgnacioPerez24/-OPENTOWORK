@@ -1,0 +1,50 @@
+[gd_scene load_steps=8 format=3 uid="uid://d0h22yly1wdfe"]
+
+[ext_resource type="Script" uid="uid://0bs3jss7t6x4" path="res://Scripts/vid.gd" id="1_ov7t6"]
+[ext_resource type="Texture2D" uid="uid://dvk4mppsfr8on" path="res://Sprites/TikToks/NPC hablando/NPC1.png" id="1_tvvqt"]
+[ext_resource type="Texture2D" uid="uid://f6gs3crlcrkq" path="res://Sprites/TikToks/NPC hablando/NPC2.png" id="2_ov7t6"]
+[ext_resource type="Texture2D" uid="uid://gvlsbmwf0xsm" path="res://Sprites/TikToks/NPC hablando/NPC3.png" id="3_wnx67"]
+[ext_resource type="Texture2D" uid="uid://c5uxm0w12u0ug" path="res://Sprites/TikToks/NPC hablando/NPC4.png" id="4_tirlw"]
+
+[sub_resource type="Animation" id="Animation_wqn5t"]
+resource_name = "def"
+length = 2.2
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TextureRect:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(2.98023e-08, 0.5, 1, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("1_tvvqt"), ExtResource("2_ov7t6"), ExtResource("3_wnx67"), ExtResource("4_tirlw")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ddwpm"]
+_data = {
+&"def": SubResource("Animation_wqn5t")
+}
+
+[node name="Npc" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_ov7t6")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_ddwpm")
+}
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_tvvqt")
+expand_mode = 3

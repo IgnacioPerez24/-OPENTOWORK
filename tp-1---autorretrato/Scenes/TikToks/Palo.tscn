@@ -1,0 +1,50 @@
+[gd_scene load_steps=8 format=3 uid="uid://cy01a2fn8rn1i"]
+
+[ext_resource type="Script" uid="uid://0bs3jss7t6x4" path="res://Scripts/vid.gd" id="1_d320j"]
+[ext_resource type="Texture2D" uid="uid://bcd6nh4xy8w5e" path="res://Sprites/TikToks/Palo/Palo1.png" id="1_h41lu"]
+[ext_resource type="Texture2D" uid="uid://byrpvkfykxg2a" path="res://Sprites/TikToks/Palo/Palo2.png" id="2_d320j"]
+[ext_resource type="Texture2D" uid="uid://cu4gmq38t06sc" path="res://Sprites/TikToks/Palo/Palo3.png" id="3_exy6g"]
+[ext_resource type="Texture2D" uid="uid://dtuf4qlwvdeme" path="res://Sprites/TikToks/Palo/Palo4.png" id="4_tvvei"]
+
+[sub_resource type="Animation" id="Animation_cctfs"]
+resource_name = "def"
+length = 2.8
+loop_mode = 1
+step = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TextureRect:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.8, 1.2, 1.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("1_h41lu"), ExtResource("2_d320j"), ExtResource("3_exy6g"), ExtResource("4_tvvei")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_upvyw"]
+_data = {
+&"def": SubResource("Animation_cctfs")
+}
+
+[node name="Palo" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_d320j")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_upvyw")
+}
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_h41lu")
+expand_mode = 3

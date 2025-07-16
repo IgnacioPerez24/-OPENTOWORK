@@ -1,0 +1,59 @@
+[gd_scene load_steps=17 format=3 uid="uid://c4pec5mrftivv"]
+
+[ext_resource type="Script" uid="uid://0bs3jss7t6x4" path="res://Scripts/vid.gd" id="1_njnp7"]
+[ext_resource type="Texture2D" uid="uid://dxpapl6gc8o4c" path="res://Sprites/TikToks/Curso/Sprite-0009.png" id="1_y4yyj"]
+[ext_resource type="Texture2D" uid="uid://bfkcksoxii05w" path="res://Sprites/TikToks/Curso/Sprite-0010.png" id="2_njnp7"]
+[ext_resource type="Texture2D" uid="uid://crieeud0p56x1" path="res://Sprites/TikToks/Curso/Sprite-0011.png" id="3_lw73n"]
+[ext_resource type="Texture2D" uid="uid://dxjm51l6vm4gv" path="res://Sprites/TikToks/Curso/Sprite-0012.png" id="4_63no7"]
+[ext_resource type="Texture2D" uid="uid://c7cbynkpndm70" path="res://Sprites/TikToks/Curso/Sprite-0013.png" id="5_0poin"]
+[ext_resource type="Texture2D" uid="uid://dyfatsxfe5sg3" path="res://Sprites/TikToks/Curso/Sprite-0014.png" id="6_0yscf"]
+[ext_resource type="Texture2D" uid="uid://dpitbkn03g06" path="res://Sprites/TikToks/Curso/Sprite-0015.png" id="7_tvpi8"]
+[ext_resource type="Texture2D" uid="uid://bo0xmra14t6mp" path="res://Sprites/TikToks/Curso/Sprite-0016.png" id="8_4uxg5"]
+[ext_resource type="Texture2D" uid="uid://02esbxaet3w7" path="res://Sprites/TikToks/Curso/Sprite-0017.png" id="9_meya1"]
+[ext_resource type="Texture2D" uid="uid://bdx86ksrnioea" path="res://Sprites/TikToks/Curso/Sprite-0018.png" id="10_fqx45"]
+[ext_resource type="Texture2D" uid="uid://cpnkc2shnfuf3" path="res://Sprites/TikToks/Curso/Sprite-0019.png" id="11_bosw8"]
+[ext_resource type="Texture2D" uid="uid://bs3u5iy5rjiy3" path="res://Sprites/TikToks/Curso/Sprite-0020.png" id="12_y0ubs"]
+[ext_resource type="Texture2D" uid="uid://i4d7vwna6kgq" path="res://Sprites/TikToks/Curso/Sprite-0021.png" id="13_jk2bq"]
+
+[sub_resource type="Animation" id="Animation_ffgxf"]
+resource_name = "def"
+length = 7.8
+loop_mode = 1
+step = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TextureRect:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.333333, 0.666667, 1, 1.66667, 2.66667, 3, 3.33333, 4, 5.33333, 5.66667, 6, 7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("1_y4yyj"), ExtResource("2_njnp7"), ExtResource("3_lw73n"), ExtResource("4_63no7"), ExtResource("5_0poin"), ExtResource("6_0yscf"), ExtResource("7_tvpi8"), ExtResource("8_4uxg5"), ExtResource("9_meya1"), ExtResource("10_fqx45"), ExtResource("11_bosw8"), ExtResource("12_y0ubs"), ExtResource("13_jk2bq")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_j7kqs"]
+_data = {
+&"def": SubResource("Animation_ffgxf")
+}
+
+[node name="Curso" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_njnp7")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_j7kqs")
+}
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_y4yyj")
+expand_mode = 3

@@ -1,0 +1,60 @@
+[gd_scene load_steps=18 format=3 uid="uid://bws8qe66p0am5"]
+
+[ext_resource type="Script" uid="uid://0bs3jss7t6x4" path="res://Scripts/vid.gd" id="1_2jqtm"]
+[ext_resource type="Texture2D" uid="uid://b3srx1r36shvv" path="res://Sprites/TikToks/Prensa/prensa1.png" id="1_dduay"]
+[ext_resource type="Texture2D" uid="uid://b35f3qrjfq801" path="res://Sprites/TikToks/Prensa/prensa2.png" id="2_2jqtm"]
+[ext_resource type="Texture2D" uid="uid://bxsnew2am0mde" path="res://Sprites/TikToks/Prensa/prensa3.png" id="3_yknt7"]
+[ext_resource type="Texture2D" uid="uid://u4pb2pbax1hb" path="res://Sprites/TikToks/Prensa/prensa4.png" id="4_ld5ql"]
+[ext_resource type="Texture2D" uid="uid://c5c8xrokyk8db" path="res://Sprites/TikToks/Prensa/prensa5.png" id="5_aggsj"]
+[ext_resource type="Texture2D" uid="uid://b66yysybkw6cg" path="res://Sprites/TikToks/Prensa/prensa6.png" id="6_61ksk"]
+[ext_resource type="Texture2D" uid="uid://demg7pal60thw" path="res://Sprites/TikToks/Prensa/prensa7.png" id="7_nskpd"]
+[ext_resource type="Texture2D" uid="uid://biotmk8xb71sk" path="res://Sprites/TikToks/Prensa/prensa8.png" id="8_htkt4"]
+[ext_resource type="Texture2D" uid="uid://bx58hgv0e0kri" path="res://Sprites/TikToks/Prensa/prensa9.png" id="9_0gj6n"]
+[ext_resource type="Texture2D" uid="uid://cs7qhcfo8gjt0" path="res://Sprites/TikToks/Prensa/prensa10.png" id="10_maaj3"]
+[ext_resource type="Texture2D" uid="uid://b8ayy8gm8umpm" path="res://Sprites/TikToks/Prensa/prensa11.png" id="11_yd8vx"]
+[ext_resource type="Texture2D" uid="uid://dmxxwhn57pkj1" path="res://Sprites/TikToks/Prensa/prensa12.png" id="12_6qce2"]
+[ext_resource type="Texture2D" uid="uid://btndi7fk7xjn4" path="res://Sprites/TikToks/Prensa/prensa13.png" id="13_8sufi"]
+[ext_resource type="Texture2D" uid="uid://58yya0q5tx3p" path="res://Sprites/TikToks/Prensa/prensa14.png" id="14_wotjj"]
+
+[sub_resource type="Animation" id="Animation_2tgra"]
+resource_name = "def"
+length = 3.0
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TextureRect:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8, 1, 1.2, 1.4, 1.6, 1.8, 2, 2.2, 2.4, 2.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("1_dduay"), ExtResource("2_2jqtm"), ExtResource("3_yknt7"), ExtResource("4_ld5ql"), ExtResource("5_aggsj"), ExtResource("6_61ksk"), ExtResource("7_nskpd"), ExtResource("8_htkt4"), ExtResource("9_0gj6n"), ExtResource("10_maaj3"), ExtResource("11_yd8vx"), ExtResource("12_6qce2"), ExtResource("13_8sufi"), ExtResource("14_wotjj")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ty0b5"]
+_data = {
+&"def": SubResource("Animation_2tgra")
+}
+
+[node name="Prensa" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_2jqtm")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_dduay")
+expand_mode = 3
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_ty0b5")
+}

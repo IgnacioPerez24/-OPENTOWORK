@@ -1,0 +1,58 @@
+[gd_scene load_steps=16 format=3 uid="uid://bouo7ben8n4hl"]
+
+[ext_resource type="Texture2D" uid="uid://che1wxvtve6w4" path="res://Sprites/TikToks/Jabon/Jabon1.png" id="1_0gfc1"]
+[ext_resource type="Script" uid="uid://0bs3jss7t6x4" path="res://Scripts/vid.gd" id="1_wldrl"]
+[ext_resource type="Texture2D" uid="uid://cu4x30bxu17kw" path="res://Sprites/TikToks/Jabon/Jabon2.png" id="2_wldrl"]
+[ext_resource type="Texture2D" uid="uid://b1blqcdi8alp2" path="res://Sprites/TikToks/Jabon/Jabon3.png" id="3_w08fq"]
+[ext_resource type="Texture2D" uid="uid://212bcp4163bn" path="res://Sprites/TikToks/Jabon/Jabon4.png" id="4_6gn2f"]
+[ext_resource type="Texture2D" uid="uid://dop533c1ecx33" path="res://Sprites/TikToks/Jabon/Jabon5.png" id="5_xigpr"]
+[ext_resource type="Texture2D" uid="uid://duxrctr6ugbux" path="res://Sprites/TikToks/Jabon/Jabon6.png" id="6_vmts1"]
+[ext_resource type="Texture2D" uid="uid://cyr4jf8uyd6nl" path="res://Sprites/TikToks/Jabon/Jabon7.png" id="7_gh5s1"]
+[ext_resource type="Texture2D" uid="uid://e4u5d8fa07ar" path="res://Sprites/TikToks/Jabon/Jabon8.png" id="8_876in"]
+[ext_resource type="Texture2D" uid="uid://cp655niqdge3t" path="res://Sprites/TikToks/Jabon/Jabon9.png" id="9_dupej"]
+[ext_resource type="Texture2D" uid="uid://dmg27o0s3gc1n" path="res://Sprites/TikToks/Jabon/Jabon11.png" id="10_hmy2n"]
+[ext_resource type="Texture2D" uid="uid://b78ri57ddmga0" path="res://Sprites/TikToks/Jabon/Jabon12.png" id="11_18d7m"]
+[ext_resource type="Texture2D" uid="uid://cu5bt8obc5syw" path="res://Sprites/TikToks/Jabon/Jabon14.png" id="12_h7stj"]
+
+[sub_resource type="Animation" id="Animation_lynpo"]
+resource_name = "def"
+length = 3.0
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TextureRect:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.4, 0.7, 0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 2.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("1_0gfc1"), ExtResource("2_wldrl"), ExtResource("3_w08fq"), ExtResource("4_6gn2f"), ExtResource("5_xigpr"), ExtResource("6_vmts1"), ExtResource("7_gh5s1"), ExtResource("8_876in"), ExtResource("9_dupej"), ExtResource("10_hmy2n"), ExtResource("11_18d7m"), ExtResource("12_h7stj")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_hriwu"]
+_data = {
+&"def": SubResource("Animation_lynpo")
+}
+
+[node name="Jabon" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_wldrl")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_0gfc1")
+expand_mode = 3
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_hriwu")
+}

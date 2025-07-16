@@ -1,0 +1,66 @@
+[gd_scene load_steps=24 format=3 uid="uid://c42vt8asr3hx1"]
+
+[ext_resource type="Texture2D" uid="uid://n1vgxf350y8l" path="res://Sprites/TikToks/Dubai/Dubai1.png" id="1_3dbap"]
+[ext_resource type="Script" uid="uid://0bs3jss7t6x4" path="res://Scripts/vid.gd" id="1_rgwsm"]
+[ext_resource type="Texture2D" uid="uid://dhr1iehqeg8l7" path="res://Sprites/TikToks/Dubai/Dubai2.png" id="2_rgwsm"]
+[ext_resource type="Texture2D" uid="uid://v2cr2obqfmik" path="res://Sprites/TikToks/Dubai/Dubai3.png" id="3_q020h"]
+[ext_resource type="Texture2D" uid="uid://bwkpmkjlix4lh" path="res://Sprites/TikToks/Dubai/Dubai4.png" id="4_xken6"]
+[ext_resource type="Texture2D" uid="uid://cu7hd6eod5kik" path="res://Sprites/TikToks/Dubai/Dubai5.png" id="5_e0fww"]
+[ext_resource type="Texture2D" uid="uid://bhgs3d2y8snbx" path="res://Sprites/TikToks/Dubai/Dubai6.png" id="6_xwgy6"]
+[ext_resource type="Texture2D" uid="uid://b73k08d51pdn6" path="res://Sprites/TikToks/Dubai/Dubai7.png" id="7_6smnq"]
+[ext_resource type="Texture2D" uid="uid://drojafagjiip4" path="res://Sprites/TikToks/Dubai/Dubai8.png" id="8_s3qa2"]
+[ext_resource type="Texture2D" uid="uid://dtdcdkewpoig0" path="res://Sprites/TikToks/Dubai/Dubai9.png" id="9_mti77"]
+[ext_resource type="Texture2D" uid="uid://cs3037hk1p55" path="res://Sprites/TikToks/Dubai/Dubai10.png" id="10_1xusu"]
+[ext_resource type="Texture2D" uid="uid://b2jue71u2xlch" path="res://Sprites/TikToks/Dubai/Dubai11.png" id="11_4knty"]
+[ext_resource type="Texture2D" uid="uid://b3r4ckiwm05p4" path="res://Sprites/TikToks/Dubai/Dubai12.png" id="12_wfyam"]
+[ext_resource type="Texture2D" uid="uid://drxp3gym3snu1" path="res://Sprites/TikToks/Dubai/Dubai13.png" id="13_70h8q"]
+[ext_resource type="Texture2D" uid="uid://dbn8y7s8vefeu" path="res://Sprites/TikToks/Dubai/Dubai14.png" id="14_s8w11"]
+[ext_resource type="Texture2D" uid="uid://bi4nqa5ddd3h4" path="res://Sprites/TikToks/Dubai/Dubai15.png" id="15_6ku6f"]
+[ext_resource type="Texture2D" uid="uid://82iu6wklouxc" path="res://Sprites/TikToks/Dubai/Dubai16.png" id="16_jjsli"]
+[ext_resource type="Texture2D" uid="uid://bmfq8nmn6c7ph" path="res://Sprites/TikToks/Dubai/Dubai17.png" id="17_hlbaa"]
+[ext_resource type="Texture2D" uid="uid://ctkvt22c2v4h" path="res://Sprites/TikToks/Dubai/Dubai18.png" id="18_cpny1"]
+[ext_resource type="Texture2D" uid="uid://bp0coldlax152" path="res://Sprites/TikToks/Dubai/Dubai19.png" id="19_62nmg"]
+[ext_resource type="Texture2D" uid="uid://du5xyais72nm4" path="res://Sprites/TikToks/Dubai/Dubai20.png" id="20_ag5af"]
+
+[sub_resource type="Animation" id="Animation_jva7s"]
+resource_name = "def"
+length = 4.0
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TextureRect:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8, 1, 1.2, 1.4, 1.6, 1.8, 2, 2.2, 2.4, 2.6, 2.8, 3, 3.2, 3.4, 3.6, 3.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("1_3dbap"), ExtResource("2_rgwsm"), ExtResource("3_q020h"), ExtResource("4_xken6"), ExtResource("5_e0fww"), ExtResource("6_xwgy6"), ExtResource("7_6smnq"), ExtResource("8_s3qa2"), ExtResource("9_mti77"), ExtResource("10_1xusu"), ExtResource("11_4knty"), ExtResource("12_wfyam"), ExtResource("13_70h8q"), ExtResource("14_s8w11"), ExtResource("15_6ku6f"), ExtResource("16_jjsli"), ExtResource("17_hlbaa"), ExtResource("18_cpny1"), ExtResource("19_62nmg"), ExtResource("20_ag5af")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_y8oag"]
+_data = {
+&"def": SubResource("Animation_jva7s")
+}
+
+[node name="Dubai" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_rgwsm")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_y8oag")
+}
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_3dbap")
+expand_mode = 3
