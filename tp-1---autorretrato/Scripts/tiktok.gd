@@ -1,14 +1,14 @@
 extends Node2D
 
-const BOTTLE = "res://Scenes/TikToks/Bottle.tscn"
-const CURSO = "res://Scenes/TikToks/Curso.tscn"
-const DUBAI = "res://Scenes/TikToks/Dubai.tscn"
-const JABON = "res://Scenes/TikToks/Jabon.tscn"
-const LATA = "res://Scenes/TikToks/Lata.tscn"
-const NPC_ = "res://Scenes/TikToks/Npc.tscn"
-const PALO = "res://Scenes/TikToks/Palo.tscn"
-const PRENSA = "res://Scenes/TikToks/Prensa.tscn"
-const WILD = "res://Scenes/TikToks/Wild.tscn"
+const BOTTLE = preload("res://Scenes/TikToks/Bottle.tscn")
+const CURSO = preload("res://Scenes/TikToks/Curso.tscn")
+const DUBAI = preload("res://Scenes/TikToks/Dubai.tscn")
+const JABON = preload("res://Scenes/TikToks/Jabon.tscn")
+const LATA = preload("res://Scenes/TikToks/Lata.tscn")
+const NPC_ = preload("res://Scenes/TikToks/Npc.tscn")
+const PALO = preload("res://Scenes/TikToks/Palo.tscn")
+const PRENSA = preload("res://Scenes/TikToks/Prensa.tscn")
+const WILD = preload("res://Scenes/TikToks/Wild.tscn")
 
 @onready var tiktok_container: PanelContainer = $"CanvasLayer/Tiktok Actal"
 
@@ -55,8 +55,6 @@ func _process(delta: float) -> void:
 	if not viendo_video:
 		GAME_MANAGER.player_can_moove = true 
 	
-	if viendo_video:
-		print("viendo video")
 
 func change_vid(number: int):
 	if not viendo_video:
@@ -78,13 +76,18 @@ func change_vid(number: int):
 		3:
 			load_and_show_video(vid_3)
 
-func load_and_show_video(scene_path: String):
+
+func load_and_show_video(scene: PackedScene):
 	clear_videos()
 
-	var scene = load(scene_path)
 	if scene:
-		var instance = scene.instantiate()
-		tiktok_container.add_child(instance)
+		call_deferred("_deferred_instance_video", scene)
+
+func _deferred_instance_video(scene: PackedScene):
+	var instance = scene.instantiate()
+	tiktok_container.add_child(instance)
+
+
 
 func clear_videos():
 	for child in tiktok_container.get_children():

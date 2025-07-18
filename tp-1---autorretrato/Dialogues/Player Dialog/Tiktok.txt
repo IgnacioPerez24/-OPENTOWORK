@@ -1,4 +1,4 @@
 player:No me vendria mal un descanso
 player:Voy a ver un poco de Tiktok
 c: CONTROLES DE TIKTOK - S para siguiente video
-c: S para volver al anterior, ESC para salir
+c: W para volver al anterior, ESC para salir
