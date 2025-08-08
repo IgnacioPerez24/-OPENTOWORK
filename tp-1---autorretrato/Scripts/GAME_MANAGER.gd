@@ -14,6 +14,8 @@ var PLAYER_ICON = preload("res://Sprites/Icons/Player_icon.png")
 var RECRUITER_ICON = preload("res://Sprites/Icons/recruiter_icon.png")
 var NPC_ICON = preload("res://Sprites/NPCs/NPC 1 Icon.png")
 
+const REGISTRO = preload("res://Scenes/Registro.tscn")
+
 var ICONS := {
 	"player": PLAYER_ICON,
 	"recruiter": RECRUITER_ICON,
@@ -26,7 +28,7 @@ var decisions : Array[String] = []
 var player : Player
 var player_can_moove : bool = true
 var battle_level = 0
-var level = 2
+var level = 1
 var current_phase : String = "World"
 var scene_transition
 var in_animation: bool = false
@@ -39,6 +41,7 @@ var regNoti : Notification
 
 func _ready() -> void:
 	call_deferred("_init_scene_transition")
+	call_deferred("_init_registro")
 
 func reload_icons() -> void:
 	ICONS = {
@@ -56,3 +59,9 @@ func _init_scene_transition():
 	scene_transition.set_z_index(1000)
 	scene_transition._ready()
 	scene_transition.hide()
+
+func _init_registro():
+	if not Reg:
+		Reg = REGISTRO.instantiate()
+		get_tree().root.add_child(Reg)
+		Reg.hide()

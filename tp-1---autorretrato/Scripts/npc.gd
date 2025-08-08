@@ -55,6 +55,7 @@ func interact():
 		1:
 			if is_pc and GAME_MANAGER.player.godots_mined == 5 and GAME_MANAGER.player_has_interacted:
 				load_dialogue(L1_PC_SI)
+				GAME_MANAGER.Reg.PC_reg = true
 				await GAME_MANAGER.dialogue_manager.LargeDialogueFinished
 				GAME_MANAGER.scene_transition.start()
 				
@@ -65,11 +66,12 @@ func interact():
 			
 			elif not is_pc:
 				load_dialogue(L1_NPC)
-				GAME_MANAGER.Reg.
+				GAME_MANAGER.Reg.NPC_reg = true
 		
 		2:
 			if is_dead:
 				load_dialogue(Dead_Dialogue)
+				GAME_MANAGER.Reg.Dead_reg = true
 				GAME_MANAGER.regNoti.Show_Notification(3)
 			
 			if is_pc and GAME_MANAGER.player.godots_mined == 5 and GAME_MANAGER.player_has_interacted:

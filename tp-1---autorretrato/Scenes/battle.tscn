@@ -889,5 +889,5 @@ libraries = {
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("88_l7yrc")
-volume_db = -10.225
+volume_db = -21.142
 autoplay = true
