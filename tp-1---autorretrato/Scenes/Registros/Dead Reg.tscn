@@ -1,0 +1,30 @@
+[gd_scene load_steps=3 format=3 uid="uid://xf137071xs1b"]
+
+[ext_resource type="Texture2D" uid="uid://3xkmtcmhexr1" path="res://Sprites/Registo Bestiario/Registo8.png" id="1_2a6kg"]
+[ext_resource type="FontFile" uid="uid://b4frj08kn7c5y" path="res://Peaberry-Base.otf" id="2_bkuac"]
+
+[node name="Registro" type="TextureRect"]
+offset_right = 446.0
+offset_bottom = 649.0
+texture = ExtResource("1_2a6kg")
+stretch_mode = 5
+
+[node name="PanelContainer" type="PanelContainer" parent="."]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0307018
+anchor_top = 0.424699
+anchor_right = 0.969298
+anchor_bottom = 0.996988
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="PanelContainer"]
+layout_mode = 2
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("2_bkuac")
+theme_override_font_sizes/normal_font_size = 40
+text = "Tenía un traje impecable y una credencial de Crunch Corps colgando del cuello. Ojalá algún día pueda ser como él"
+scroll_active = false
+horizontal_alignment = 1

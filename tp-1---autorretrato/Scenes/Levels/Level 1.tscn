@@ -1,4 +1,4 @@
-[gd_scene load_steps=27 format=4 uid="uid://0fmkwxmkfetr"]
+[gd_scene load_steps=28 format=4 uid="uid://0fmkwxmkfetr"]
 
 [ext_resource type="PackedScene" uid="uid://djs7xqjjporsi" path="res://Tilesets/tile_map.tscn" id="1_nytic"]
 [ext_resource type="Script" uid="uid://5nnumfkj0ilt" path="res://Scriptslevel_1.gd" id="1_st7rb"]
@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://dywur0w47y76x" path="res://Sprites/HabilidadDesbloqueada.png" id="7_6xml1"]
 [ext_resource type="PackedScene" uid="uid://bhq4dgvnkqdky" path="res://Scenes/pc_npc.tscn" id="7_d80xo"]
 [ext_resource type="AudioStream" uid="uid://bu2hpwwb1mkl" path="res://Music/moody-_sonatina-midi-madness_.mp3" id="11_uvw2q"]
+[ext_resource type="Texture2D" uid="uid://ct2drrgm1d0q0" path="res://Sprites/NPCs/Dead/Manchas.png" id="14_rlswe"]
 [ext_resource type="Texture2D" uid="uid://csjlus3g524y1" path="res://Sprites/World/Maletin.png" id="15_3fva0"]
 [ext_resource type="Script" uid="uid://b1b7sriqqkg7g" path="res://Scripts/maletin.gd" id="15_5lx4c"]
 [ext_resource type="Texture2D" uid="uid://cqx5oc36rv8yb" path="res://Sprites/NPCs/Dead/Pisadas.png" id="16_5lx4c"]
@@ -268,7 +269,13 @@ libraries = {
 &"": SubResource("AnimationLibrary_buryd")
 }
 
+[node name="Mancha" type="Sprite2D" parent="."]
+position = Vector2(681, 349)
+texture = ExtResource("14_rlswe")
+script = ExtResource("15_5lx4c")
+
 [node name="Maletin" type="Sprite2D" parent="."]
+z_index = 1
 position = Vector2(681, 345)
 texture = ExtResource("15_3fva0")
 script = ExtResource("15_5lx4c")
@@ -276,30 +283,37 @@ script = ExtResource("15_5lx4c")
 [node name="Sprite2D" type="Sprite2D" parent="Maletin"]
 position = Vector2(11, 14)
 texture = ExtResource("16_5lx4c")
+script = ExtResource("15_5lx4c")
 
 [node name="Sprite2D2" type="Sprite2D" parent="Maletin"]
 position = Vector2(27, 21)
 texture = ExtResource("16_5lx4c")
+script = ExtResource("15_5lx4c")
 
 [node name="Sprite2D3" type="Sprite2D" parent="Maletin"]
 position = Vector2(44, 25)
 texture = ExtResource("16_5lx4c")
+script = ExtResource("15_5lx4c")
 
 [node name="Sprite2D4" type="Sprite2D" parent="Maletin"]
 position = Vector2(60, 26)
 texture = ExtResource("16_5lx4c")
+script = ExtResource("15_5lx4c")
 
 [node name="Sprite2D5" type="Sprite2D" parent="Maletin"]
 position = Vector2(77, 26)
 texture = ExtResource("16_5lx4c")
+script = ExtResource("15_5lx4c")
 
 [node name="Sprite2D6" type="Sprite2D" parent="Maletin"]
 position = Vector2(95, 25)
 texture = ExtResource("16_5lx4c")
+script = ExtResource("15_5lx4c")
 
 [node name="Sprite2D7" type="Sprite2D" parent="Maletin"]
 position = Vector2(112, 25)
 texture = ExtResource("16_5lx4c")
+script = ExtResource("15_5lx4c")
 
 [node name="Npc3" parent="." instance=ExtResource("16_rlswe")]
 position = Vector2(811, 371)

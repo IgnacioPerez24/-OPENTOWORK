@@ -1,0 +1,30 @@
+[gd_scene load_steps=3 format=3 uid="uid://cq11sjw2xrmxb"]
+
+[ext_resource type="Texture2D" uid="uid://1ge4x4cuha5p" path="res://Sprites/Registo Bestiario/Registo3.png" id="1_g7u66"]
+[ext_resource type="FontFile" uid="uid://b4frj08kn7c5y" path="res://Peaberry-Base.otf" id="2_75cxn"]
+
+[node name="Registro" type="TextureRect"]
+offset_right = 446.0
+offset_bottom = 649.0
+texture = ExtResource("1_g7u66")
+stretch_mode = 5
+
+[node name="PanelContainer" type="PanelContainer" parent="."]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0307018
+anchor_top = 0.424699
+anchor_right = 0.969298
+anchor_bottom = 0.996988
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="PanelContainer"]
+layout_mode = 2
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("2_75cxn")
+theme_override_font_sizes/normal_font_size = 46
+text = "Mi computadora, me consigue entrevistas de trabajo y me lanza publicidades."
+scroll_active = false
+horizontal_alignment = 1

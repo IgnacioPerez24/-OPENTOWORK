@@ -1,0 +1,122 @@
+[gd_scene load_steps=12 format=3 uid="uid://wjvd8q0dytua"]
+
+[ext_resource type="Script" uid="uid://2rxcmdqqgq36" path="res://Scripts/registro.gd" id="1_64vyi"]
+[ext_resource type="Texture2D" uid="uid://cso2xmko7o03t" path="res://Sprites/Registo Bestiario/Registo1.png" id="1_e45u8"]
+[ext_resource type="PackedScene" uid="uid://b6omwqro6oj1s" path="res://Scenes/Registros/NPC Reg.tscn" id="2_50uji"]
+[ext_resource type="Texture2D" uid="uid://b7mogi5t0sjb2" path="res://Sprites/Registo Bestiario/Flechas1.png" id="2_64vyi"]
+[ext_resource type="Texture2D" uid="uid://cly466nx0x1v2" path="res://Sprites/Registo Bestiario/Flechas2.png" id="3_50uji"]
+[ext_resource type="PackedScene" uid="uid://cq11sjw2xrmxb" path="res://Scenes/Registros/PC Reg.tscn" id="4_yav7n"]
+[ext_resource type="PackedScene" uid="uid://7e7q3nkvqax6" path="res://Scenes/Registros/Recruiter 1 Reg.tscn" id="5_r7yms"]
+[ext_resource type="PackedScene" uid="uid://rcwuhm47rkg8" path="res://Scenes/Registros/Recruiter 2 Reg.tscn" id="6_kyaxi"]
+[ext_resource type="PackedScene" uid="uid://ccn1ycy400bkv" path="res://Scenes/Registros/Recruiter 3 Reg.tscn" id="7_qxl16"]
+[ext_resource type="PackedScene" uid="uid://xf137071xs1b" path="res://Scenes/Registros/Dead Reg.tscn" id="8_ymcwf"]
+[ext_resource type="PackedScene" uid="uid://dqdyfxi7wy02j" path="res://Scenes/Registros/Mom Reg.tscn" id="9_poeh1"]
+
+[node name="Registro" type="CanvasLayer"]
+script = ExtResource("1_64vyi")
+
+[node name="Panel" type="Panel" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="Panel"]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -222.0
+offset_top = -326.0
+offset_right = 223.0
+offset_bottom = 325.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Tapa" type="TextureRect" parent="Panel/PanelContainer"]
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("1_e45u8")
+stretch_mode = 5
+
+[node name="NPC Reg" parent="Panel/PanelContainer" instance=ExtResource("2_50uji")]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+
+[node name="PC Reg" parent="Panel/PanelContainer" instance=ExtResource("4_yav7n")]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Rectruiter 1 Reg" parent="Panel/PanelContainer" instance=ExtResource("5_r7yms")]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Recruiter 2 Reg" parent="Panel/PanelContainer" instance=ExtResource("6_kyaxi")]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Recruiter 3 Reg" parent="Panel/PanelContainer" instance=ExtResource("7_qxl16")]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Dead Reg" parent="Panel/PanelContainer" instance=ExtResource("8_ymcwf")]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Mom Reg" parent="Panel/PanelContainer" instance=ExtResource("9_poeh1")]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Previous" type="TextureButton" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -175.0
+offset_top = 247.0
+offset_right = -135.0
+offset_bottom = 287.0
+grow_horizontal = 2
+grow_vertical = 2
+rotation = -3.14159
+scale = Vector2(2, 2)
+pivot_offset = Vector2(20, 20)
+texture_normal = ExtResource("2_64vyi")
+texture_pressed = ExtResource("3_50uji")
+texture_hover = ExtResource("3_50uji")
+stretch_mode = 4
+
+[node name="Next" type="TextureButton" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 133.0
+offset_top = 257.0
+offset_right = 173.0
+offset_bottom = 297.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2, 2)
+pivot_offset = Vector2(20, 20)
+texture_normal = ExtResource("2_64vyi")
+texture_pressed = ExtResource("3_50uji")
+texture_hover = ExtResource("3_50uji")
+stretch_mode = 4
+
+[connection signal="pressed" from="Previous" to="." method="_on_previous_pressed"]
+[connection signal="pressed" from="Next" to="." method="_on_next_pressed"]
