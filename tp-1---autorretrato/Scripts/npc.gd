@@ -6,6 +6,7 @@ class_name NPC
 @export var npc_name : String = ""
 @export var icon : Texture = preload("res://Sprites/Icons/recruiter_icon.png")
 @export var is_pc : bool = false
+@export var is_dead : bool = false
 @export_file("*.txt")
 var dialogue_file_path: String
 var recruiters : Array[Recruiter] 
@@ -29,17 +30,25 @@ var L3_PLAYER_MINING : String = "res://Dialogues/Levels/Level 3/L3_Player_mining
 var L4_PC_SI : String = "res://Dialogues/Levels/Level 4/L4_PC_SI.txt"
 var L4_PLAYER : String = "res://Dialogues/Levels/Level 4/L4_Player.txt"
 
+var Dead_Dialogue : String = "res://Dialogues/Levels/Level 2/Dead_Dialogue.txt"
+
 const L_1_2_3_PC_N_INT : String = "res://Dialogues/Levels/L1_2_3_PC_N_INT.txt"
 
 func _ready() -> void:
-	if not is_pc:
+	if not is_pc and not is_dead:
 		has_interacted = false
 		GAME_MANAGER.player_has_interacted = false
-		if not has_interacted :
+		if not has_interacted and not is_dead:
 			animation_player.play("Interact")
+	if is_dead:
+		if GAME_MANAGER.level == 2:
+			$Interact.queue_free()
+			show()
+		else:
+			hide()
 
 func interact():	
-	if not is_pc:
+	if not is_pc and not is_dead:
 		has_interacted = true
 		GAME_MANAGER.player_has_interacted = has_interacted
 	match GAME_MANAGER.level:
@@ -58,6 +67,9 @@ func interact():
 				load_dialogue(L1_NPC)
 		
 		2:
+			if is_dead:
+				load_dialogue(Dead_Dialogue)
+			
 			if is_pc and GAME_MANAGER.player.godots_mined == 5 and GAME_MANAGER.player_has_interacted:
 				load_dialogue(L2_PC_SI)
 				await GAME_MANAGER.dialogue_manager.LargeDialogueFinished
@@ -69,7 +81,7 @@ func interact():
 			elif is_pc and GAME_MANAGER.player.godots_mined < 5:
 				load_dialogue(L2_PC_NO)
 			
-			elif not is_pc:
+			elif not is_pc and not is_dead:
 				load_dialogue(L2_NPC)
 		
 		3:
@@ -101,7 +113,7 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 func _on_area_2d_area_exited(area: Area2D) -> void:
 	animation_player.play_backwards("E Anim")
 	GAME_MANAGER.player.interactuable = null
-	if not has_interacted and not is_pc:
+	if not has_interacted and not is_pc and not is_dead:
 		await animation_player.animation_finished
 		animation_player.play("Interact")
 		$Interact.show()

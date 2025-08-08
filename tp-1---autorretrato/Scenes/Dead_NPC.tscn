@@ -1,0 +1,168 @@
+[gd_scene load_steps=11 format=3 uid="uid://gfibkutyarnl"]
+
+[ext_resource type="Script" uid="uid://bxuo36xk55ohs" path="res://Scripts/npc.gd" id="1_f5ylg"]
+[ext_resource type="Texture2D" uid="uid://bccl5hsvap2fp" path="res://Sprites/Icons/Dead_NPC.png" id="2_f5ylg"]
+[ext_resource type="Texture2D" uid="uid://dl5ukl27wccn8" path="res://Sprites/UI/Buttons/E.png" id="3_y45ex"]
+[ext_resource type="Texture2D" uid="uid://diw534fxg6c2y" path="res://Sprites/NPCs/Dead/Dead.png" id="4_f5ylg"]
+[ext_resource type="Texture2D" uid="uid://br18dhk4y8y0s" path="res://Sprites/UI/Buttons/Interaction.png" id="5_mrhli"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xs5w8"]
+size = Vector2(12, 18)
+
+[sub_resource type="Animation" id="Animation_17t5b"]
+resource_name = "E Anim"
+length = 0.2
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("E:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, -5), Vector2(0, -17)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Interact:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_fcq3e"]
+resource_name = "Interact"
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Interact:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0.75, 0.75), Vector2(0.65, 0.65)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Interact:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.6, 0.9),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.113446, 0.0, -0.113446]
+}
+
+[sub_resource type="Animation" id="Animation_faxwx"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("E:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -5)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Interact:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.75, 0.75)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Interact:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Interact:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_fcq3e"]
+_data = {
+&"E Anim": SubResource("Animation_17t5b"),
+&"Interact": SubResource("Animation_fcq3e"),
+&"RESET": SubResource("Animation_faxwx")
+}
+
+[node name="Npc" type="Node2D"]
+script = ExtResource("1_f5ylg")
+icon = ExtResource("2_f5ylg")
+is_dead = true
+dialogue_file_path = "res://Dialogues/NPC1.txt"
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_xs5w8")
+
+[node name="E" type="Sprite2D" parent="."]
+position = Vector2(0, -5)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_y45ex")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(3, -3)
+rotation = 1.5708
+texture = ExtResource("4_f5ylg")
+
+[node name="RigidBody2D" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_xs5w8")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_fcq3e")
+}
+
+[node name="Interact" type="Sprite2D" parent="."]
+position = Vector2(0, -13)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("5_mrhli")
+offset = Vector2(0, -6.66667)
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="area_exited" from="Area2D" to="." method="_on_area_2d_area_exited"]
