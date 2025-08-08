@@ -40,13 +40,20 @@ func _ready() -> void:
 		1:
 			GAME_MANAGER.dialogue_manager.Put_Dialogue(
 			GAME_MANAGER.dialogue_manager.load_dialogues_from_txt("res://Dialogues/Levels/Level 1/L1_Player_intro.txt"), 0.1)
+			await GAME_MANAGER.dialogue_manager.LargeDialogueFinished
+			GAME_MANAGER.regNoti.Show_Notification(1)
 		2:
+			#Mostrar notificacion de registro
 			GAME_MANAGER.dialogue_manager.Put_Dialogue(
 			GAME_MANAGER.dialogue_manager.load_dialogues_from_txt("res://Dialogues/Levels/Level 2/L2_Player_intro.txt"), 0.1)
+			GAME_MANAGER.regNoti.Show_Notification(2)
 		3:
+			#Mostrar notificacion de registro 
 			GAME_MANAGER.dialogue_manager.Put_Dialogue(
 			GAME_MANAGER.dialogue_manager.load_dialogues_from_txt("res://Dialogues/Levels/Level 3/L3_Player_intro.txt"), 0.1)
+			GAME_MANAGER.regNoti.Show_Notification(2)
 		4:
+			#Mostrar notificacion de registro
 			GAME_MANAGER.dialogue_manager.Put_Dialogue(
 			GAME_MANAGER.dialogue_manager.load_dialogues_from_txt("res://Dialogues/Levels/Level 4/L4_Player.txt"), 0.1)
 

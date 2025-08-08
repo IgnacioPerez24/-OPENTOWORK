@@ -35,6 +35,7 @@ var player_has_interacted : bool = false ## Si interactuo con el npc
 var player_name : String 
 var Tiktok_Canvas
 var Reg
+var regNoti : Notification
 
 func _ready() -> void:
 	call_deferred("_init_scene_transition")

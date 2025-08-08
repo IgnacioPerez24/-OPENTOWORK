@@ -1,4 +1,4 @@
-[gd_scene load_steps=29 format=4 uid="uid://0fmkwxmkfetr"]
+[gd_scene load_steps=36 format=4 uid="uid://0fmkwxmkfetr"]
 
 [ext_resource type="PackedScene" uid="uid://djs7xqjjporsi" path="res://Tilesets/tile_map.tscn" id="1_nytic"]
 [ext_resource type="Script" uid="uid://5nnumfkj0ilt" path="res://Scriptslevel_1.gd" id="1_st7rb"]
@@ -12,6 +12,9 @@
 [ext_resource type="PackedScene" uid="uid://ch02nb52li7me" path="res://Scenes/NPC.tscn" id="6_gk1sg"]
 [ext_resource type="Texture2D" uid="uid://dywur0w47y76x" path="res://Sprites/HabilidadDesbloqueada.png" id="7_6xml1"]
 [ext_resource type="PackedScene" uid="uid://bhq4dgvnkqdky" path="res://Scenes/pc_npc.tscn" id="7_d80xo"]
+[ext_resource type="Script" uid="uid://cpnjy73xy6uw5" path="res://Scripts/RegAnim.gd" id="9_57758"]
+[ext_resource type="Texture2D" uid="uid://crruw865tovg0" path="res://Sprites/Icons/Text_Background.png" id="9_njtax"]
+[ext_resource type="FontFile" uid="uid://b4frj08kn7c5y" path="res://Peaberry-Base.otf" id="10_7lx8e"]
 [ext_resource type="AudioStream" uid="uid://bu2hpwwb1mkl" path="res://Music/moody-_sonatina-midi-madness_.mp3" id="11_uvw2q"]
 [ext_resource type="Texture2D" uid="uid://ct2drrgm1d0q0" path="res://Sprites/NPCs/Dead/Manchas.png" id="14_rlswe"]
 [ext_resource type="Texture2D" uid="uid://csjlus3g524y1" path="res://Sprites/World/Maletin.png" id="15_3fva0"]
@@ -35,6 +38,70 @@ shader_parameter/speed = 36.628
 shader_parameter/blur = 0.0045
 shader_parameter/colour = Color(0.741176, 1, 1, 1)
 shader_parameter/size = Vector2(0.01, 0.11)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bjdm0"]
+texture = ExtResource("9_njtax")
+
+[sub_resource type="Animation" id="Animation_ibjuy"]
+resource_name = "reg_actualizado"
+length = 7.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PanelContainer:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0333333, 1, 5.96667, 6.96667),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(473.5, -135), Vector2(473.5, 87), Vector2(473.5, 87), Vector2(473.5, -224)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PanelContainer:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 7.06667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="Animation" id="Animation_57758"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PanelContainer:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(473.5, 712)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PanelContainer:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_8a3pp"]
+_data = {
+&"RESET": SubResource("Animation_57758"),
+&"reg_actualizado": SubResource("Animation_ibjuy")
+}
 
 [sub_resource type="Animation" id="Animation_uvw2q"]
 length = 0.001
@@ -223,6 +290,36 @@ offset_bottom = -343.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("7_6xml1")
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -102.5
+offset_top = 712.0
+offset_right = 102.5
+offset_bottom = 758.0
+grow_horizontal = 2
+scale = Vector2(2, 2)
+pivot_offset = Vector2(103, 23)
+theme_override_styles/panel = SubResource("StyleBoxTexture_bjdm0")
+
+[node name="Label" type="RichTextLabel" parent="CanvasLayer/PanelContainer"]
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("10_7lx8e")
+bbcode_enabled = true
+text = "Registro actualizado 
+Pulse Tab para abrirlo"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CanvasAnimPlayer" type="AnimationPlayer" parent="CanvasLayer"]
+libraries = {
+&"": SubResource("AnimationLibrary_8a3pp")
+}
+script = ExtResource("9_57758")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 root_node = NodePath("../CanvasLayer/TextureRect")
