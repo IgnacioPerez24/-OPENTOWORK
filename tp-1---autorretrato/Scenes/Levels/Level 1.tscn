@@ -252,7 +252,7 @@ position = Vector2(172, 335)
 position = Vector2(224, 388)
 
 [node name="Godot5" parent="." instance=ExtResource("6_e57xo")]
-position = Vector2(282, 332)
+position = Vector2(311, 332)
 
 [node name="Npc2" parent="." instance=ExtResource("7_d80xo")]
 position = Vector2(505, 375)
@@ -276,7 +276,6 @@ texture = ExtResource("14_rlswe")
 script = ExtResource("15_5lx4c")
 
 [node name="Maletin" type="Sprite2D" parent="."]
-z_index = 1
 position = Vector2(681, 345)
 texture = ExtResource("15_3fva0")
 script = ExtResource("15_5lx4c")
