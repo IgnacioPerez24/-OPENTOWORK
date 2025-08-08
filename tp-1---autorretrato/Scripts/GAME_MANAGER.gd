@@ -26,7 +26,7 @@ var decisions : Array[String] = []
 var player : Player
 var player_can_moove : bool = true
 var battle_level = 0
-var level = 2
+var level = 1
 var current_phase : String = "World"
 var scene_transition
 var in_animation: bool = false
@@ -34,6 +34,7 @@ var Tiktok : bool = false
 var player_has_interacted : bool = false ## Si interactuo con el npc
 var player_name : String 
 var Tiktok_Canvas
+var Reg
 
 func _ready() -> void:
 	call_deferred("_init_scene_transition")

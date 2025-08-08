@@ -2,12 +2,12 @@ extends CanvasLayer
 
 var Tapa_reg : bool = true
 var NPC_reg : bool = false
-var PC_reg : bool = true
+var PC_reg : bool = false
 var Rec1_reg : bool = false
 var Rec2_reg : bool = false
-var Rec3_reg : bool = true
-var Dead_reg : bool = true
-var Mom_reg : bool = true
+var Rec3_reg : bool = false
+var Dead_reg : bool = false
+var Mom_reg : bool = false
 
 @onready var tapa_reg: TextureRect = $Panel/PanelContainer/Tapa
 @onready var npc_reg: TextureRect = $"Panel/PanelContainer/NPC Reg"
@@ -21,8 +21,10 @@ var Mom_reg : bool = true
 var pages: Array = []      
 var current_page: int = 0  
 
+signal Reg_Closed
+
 func _ready() -> void:
-	Start()
+	GAME_MANAGER.Reg = self
 
 func Start():
 	_load_pages()
@@ -32,6 +34,7 @@ func Start():
 func End():
 	layer = 0
 	hide()
+	Reg_Closed.emit()
 
 func _load_pages():
 	

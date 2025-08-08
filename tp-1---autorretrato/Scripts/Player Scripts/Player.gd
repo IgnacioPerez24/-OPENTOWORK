@@ -21,6 +21,7 @@ var godots_mined : int = 0
 var lvl_3_mining_dialog : bool = false
 var mining_dialog : bool = false
 var has_tiktok : bool = false
+var reg_active := false
 
 func _ready() -> void:
 	GAME_MANAGER.player = self
@@ -132,6 +133,14 @@ func get_input() -> Vector2:
 	
 	if Input.is_action_pressed("player_interact") and interactuable:
 		interactuable.interact()
+	
+	if Input.is_action_just_pressed("Registro"):
+		if reg_active:
+			GAME_MANAGER.Reg.End()
+			reg_active = false
+		else:
+			GAME_MANAGER.Reg.Start()
+			reg_active = true
 	
 	return input
 

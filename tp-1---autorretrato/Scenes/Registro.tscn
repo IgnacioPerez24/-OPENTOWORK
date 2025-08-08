@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://dqdyfxi7wy02j" path="res://Scenes/Registros/Mom Reg.tscn" id="9_poeh1"]
 
 [node name="Registro" type="CanvasLayer"]
+visible = false
 script = ExtResource("1_64vyi")
 
 [node name="Panel" type="Panel" parent="."]
