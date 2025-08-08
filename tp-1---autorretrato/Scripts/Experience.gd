@@ -5,6 +5,7 @@ extends Node2D
 @onready var godot: Sprite2D = $Godot
 @onready var area_2d: Area2D = $Area2D
 @onready var f_sprite: Sprite2D = $"F sprite"
+@onready var sound_collect: AudioStreamPlayer = $"Sound Collect"
 
 const GODOT_1 = preload("res://Sprites/World/Godot1.png")
 const GODOT_2 = preload("res://Sprites/World/Godot2.png")
@@ -68,6 +69,8 @@ func fly_to_player() -> void:
 func _on_tween_finished() -> void:
 	GAME_MANAGER.player.give_exp()
 	print("Player experience: " + str(GAME_MANAGER.player.godots_mined))
+	sound_collect.play()
+	await sound_collect.finished 
 	queue_free()
 
 func _on_area_1(area: Area2D) -> void:

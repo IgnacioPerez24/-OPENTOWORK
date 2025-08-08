@@ -1,4 +1,4 @@
-[gd_scene load_steps=22 format=3 uid="uid://1pocuejdvbag"]
+[gd_scene load_steps=25 format=3 uid="uid://1pocuejdvbag"]
 
 [ext_resource type="Script" uid="uid://btumnsg2uasen" path="res://Scripts/Experience.gd" id="1_vvhan"]
 [ext_resource type="Texture2D" uid="uid://cwfjtbjrxk6sm" path="res://Sprites/UI/Buttons/F.png" id="2_2wtty"]
@@ -10,6 +10,9 @@
 [ext_resource type="Texture2D" uid="uid://tc07215fls0j" path="res://Sprites/World/Godot10.png" id="7_2qteu"]
 [ext_resource type="Texture2D" uid="uid://ddaothk0luuwd" path="res://Sprites/World/Godot11.png" id="8_2wtty"]
 [ext_resource type="Texture2D" uid="uid://dnpro3ti1cp6w" path="res://Sprites/World/Godot12.png" id="9_2js11"]
+[ext_resource type="AudioStream" uid="uid://bmpln4ilejr20" path="res://Sounds/Godot hit (mp3cut.net).mp3" id="11_xgjux"]
+[ext_resource type="AudioStream" uid="uid://tooaevk2a6u6" path="res://Sounds/Godot drop.mp3" id="12_xgjux"]
+[ext_resource type="AudioStream" uid="uid://ctt0815qqcrqt" path="res://Sounds/Correct (mp3cut.net).mp3" id="13_xgjux"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_m7ykb"]
 radius = 16.0312
@@ -47,6 +50,30 @@ tracks/2/path = NodePath("StaticBody2D/CollisionShape2D:disabled")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sound Hit:playing")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Sound Drop:playing")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
@@ -95,6 +122,18 @@ tracks/2/keys = {
 "update": 1,
 "values": [true]
 }
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sound Drop:playing")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
 
 [sub_resource type="Animation" id="Animation_vvhan"]
 resource_name = "recibe_hit"
@@ -111,6 +150,18 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
 "values": [0.0, -0.171042, 0.167552, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sound Hit:playing")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_m7ykb"]
@@ -223,7 +274,20 @@ debug_color = Color(0.702957, 0.428936, 0.631235, 0.42)
 position = Vector2(0, -13)
 shape = SubResource("CircleShape2D_2wtty")
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+[node name="Sound Hit" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("11_xgjux")
+volume_db = -21.057
+pitch_scale = 0.7
+
+[node name="Sound Drop" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("12_xgjux")
+volume_db = -6.524
+pitch_scale = 0.97
+
+[node name="Sound Collect" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("13_xgjux")
+volume_db = -18.016
+pitch_scale = 1.84
 
 [connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
