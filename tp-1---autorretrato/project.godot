@@ -27,10 +27,11 @@ AUDIO_MANAGER="*res://Scripts/AUDIO_MANAGER.gd"
 [display]
 
 window/size/resizable=false
+window/stretch/mode="viewport"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/AsepriteWizard/plugin.cfg")
+enabled=PackedStringArray()
 
 [input]
 
