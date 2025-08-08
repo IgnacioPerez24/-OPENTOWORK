@@ -65,10 +65,12 @@ func interact():
 			
 			elif not is_pc:
 				load_dialogue(L1_NPC)
+				GAME_MANAGER.Reg.
 		
 		2:
 			if is_dead:
 				load_dialogue(Dead_Dialogue)
+				GAME_MANAGER.regNoti.Show_Notification(3)
 			
 			if is_pc and GAME_MANAGER.player.godots_mined == 5 and GAME_MANAGER.player_has_interacted:
 				load_dialogue(L2_PC_SI)

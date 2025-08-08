@@ -353,9 +353,14 @@ position = Vector2(311, 332)
 
 [node name="Npc2" parent="." instance=ExtResource("7_d80xo")]
 position = Vector2(505, 375)
+npc_name = null
+is_dead = null
 
 [node name="Npc" parent="." instance=ExtResource("6_gk1sg")]
 position = Vector2(412, 342)
+npc_name = null
+is_pc = null
+is_dead = null
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("11_uvw2q")
@@ -414,6 +419,8 @@ script = ExtResource("15_5lx4c")
 
 [node name="Npc3" parent="." instance=ExtResource("16_rlswe")]
 position = Vector2(811, 371)
+npc_name = null
+is_pc = null
 
 [node name="Registro" parent="." instance=ExtResource("19_ibjuy")]
 
