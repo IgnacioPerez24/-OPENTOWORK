@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://btpqj5imqac26"]
+[gd_scene load_steps=16 format=3 uid="uid://btpqj5imqac26"]
 
 [ext_resource type="Shader" uid="uid://ckamkwwofnalk" path="res://Shaders/MainMenuShader.gdshader" id="1_e4d8p"]
 [ext_resource type="Script" uid="uid://bj5cx3fx1lprh" path="res://Scripts/menu_inicial.gd" id="1_e8awb"]
@@ -25,6 +25,8 @@ shader_parameter/total_phases = 8
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_nomoh"]
 gradient = SubResource("Gradient_76ik2")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dlygv"]
 
 [node name="Menu inicial" type="Node2D"]
 script = ExtResource("1_e8awb")
@@ -96,12 +98,18 @@ texture_pressed = ExtResource("10_dlygv")
 stretch_mode = 5
 
 [node name="Panel" type="Panel" parent="CanvasLayer"]
-visible = false
-self_modulate = Color(0, 0.851473, 0.851473, 1)
-offset_left = 304.0
-offset_top = 250.0
-offset_right = 848.0
-offset_bottom = 394.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -277.0
+offset_top = -116.0
+offset_right = 277.0
+offset_bottom = 116.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dlygv")
 
 [node name="Label" type="Label" parent="CanvasLayer/Panel"]
 layout_mode = 1
@@ -110,14 +118,14 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -40.0
-offset_right = 20.0
-offset_bottom = -17.0
+offset_left = -251.0
+offset_top = -73.0
+offset_right = 256.0
+offset_bottom = -25.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_fonts/font = ExtResource("11_dlygv")
-theme_override_font_sizes/font_size = 26
+theme_override_font_sizes/font_size = 48
 text = "INGRESA TU NOMBRE:"
 
 [node name="LineEdit" type="LineEdit" parent="CanvasLayer/Panel"]
@@ -133,6 +141,8 @@ offset_right = 211.0
 offset_bottom = 19.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_fonts/font = ExtResource("11_dlygv")
+theme_override_font_sizes/font_size = 31
 placeholder_text = "Escribe aquí"
 alignment = 1
 
@@ -144,11 +154,13 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -51.0
-offset_top = 27.0
+offset_top = 62.0
 offset_right = 52.0
-offset_bottom = 58.0
+offset_bottom = 93.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_fonts/font = ExtResource("11_dlygv")
+theme_override_font_sizes/font_size = 36
 text = "CONFIRMAR"
 
 [connection signal="pressed" from="CanvasLayer/PanelContainer/VBoxContainer/JUGAR" to="." method="_on_jugar_pressed"]

@@ -1,5 +1,8 @@
 extends Node2D
 
+@onready var name_button: Button = $CanvasLayer/Panel/Button
+@onready var line_edit: LineEdit = $CanvasLayer/Panel/LineEdit
+
 func  _ready() -> void:
 	$CanvasLayer/Panel.hide()
 
@@ -10,6 +13,12 @@ func _on_jugar_pressed() -> void:
 	else:
 		$CanvasLayer/PanelContainer.hide()
 		$CanvasLayer/Panel.show()
+
+func _process(delta: float) -> void:
+	if line_edit.text == "" and name_button.disabled == false:
+		name_button.disabled = true
+	else : 
+		name_button.disabled = false
 
 func _on_salir_pressed() -> void:
 	get_tree().free()
