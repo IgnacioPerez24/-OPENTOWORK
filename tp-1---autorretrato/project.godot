@@ -17,6 +17,9 @@ warnings/check_invalid_track_paths=false
 config/name="TP 1 - Autorretrato"
 run/main_scene="uid://btpqj5imqac26"
 config/features=PackedStringArray("4.4", "GL Compatibility")
+boot_splash/bg_color=Color(1, 1, 1, 1)
+boot_splash/use_filter=false
+boot_splash/image="uid://8u334vcrfrlo"
 config/icon="res://icon.svg"
 
 [autoload]

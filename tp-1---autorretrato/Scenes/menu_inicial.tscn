@@ -1,30 +1,20 @@
-[gd_scene load_steps=16 format=3 uid="uid://btpqj5imqac26"]
+[gd_scene load_steps=17 format=3 uid="uid://btpqj5imqac26"]
 
-[ext_resource type="Shader" uid="uid://ckamkwwofnalk" path="res://Shaders/MainMenuShader.gdshader" id="1_e4d8p"]
 [ext_resource type="Script" uid="uid://bj5cx3fx1lprh" path="res://Scripts/menu_inicial.gd" id="1_e8awb"]
+[ext_resource type="Texture2D" uid="uid://7uxnkkw4fypa" path="res://Sprites/Menu/MenuUnlinked.png" id="2_dlygv"]
 [ext_resource type="Texture2D" uid="uid://syaj3vgkba4s" path="res://Sprites/UI/Buttons/Main menu/JUGAR1.png" id="2_e8awb"]
 [ext_resource type="Texture2D" uid="uid://d011mkqgsrra1" path="res://Sprites/UI/Buttons/Main menu/JUGAR3.png" id="3_u2tln"]
 [ext_resource type="Texture2D" uid="uid://dj3olegftpwfu" path="res://Sprites/UI/Buttons/Main menu/JUGAR2.png" id="4_3xty2"]
 [ext_resource type="Texture2D" uid="uid://ciuogtdwaqj3g" path="res://Sprites/UI/Buttons/Main menu/SALIR1.png" id="6_3xty2"]
 [ext_resource type="Texture2D" uid="uid://dy0cs2vummfgg" path="res://Sprites/UI/Buttons/Main menu/SALIR3.png" id="7_3xty2"]
 [ext_resource type="Texture2D" uid="uid://ca2qpesu41uc5" path="res://Sprites/UI/Buttons/Main menu/SALIR2.png" id="7_7o34l"]
-[ext_resource type="Texture2D" uid="uid://dfw6olnh7fp11" path="res://Sprites/UI/Buttons/TIKTOK/TikTok1.png" id="9_nomoh"]
-[ext_resource type="Texture2D" uid="uid://csl1n4geg2iy2" path="res://Sprites/UI/Buttons/TIKTOK/TikTok2.png" id="10_dlygv"]
 [ext_resource type="FontFile" uid="uid://b4frj08kn7c5y" path="res://Peaberry-Base.otf" id="11_dlygv"]
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_7o34l"]
-shader = ExtResource("1_e4d8p")
-shader_parameter/bottom_color = Color(0.117647, 0.0431373, 0.137255, 1)
-shader_parameter/top_color = Color(0.180392, 0.8, 0.443137, 1)
-shader_parameter/beam_distance = 0.067
-shader_parameter/beam_height = 0.025
-shader_parameter/beam_width = 0.26
-shader_parameter/total_phases = 8
-
-[sub_resource type="Gradient" id="Gradient_76ik2"]
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_nomoh"]
-gradient = SubResource("Gradient_76ik2")
+[ext_resource type="Texture2D" uid="uid://c5s4by4b7v7r8" path="res://Sprites/UI/Buttons/Main menu/Botones nuevos/Si1.png" id="11_o4lt6"]
+[ext_resource type="Texture2D" uid="uid://bvwtsqm5ojoku" path="res://Sprites/UI/Buttons/Main menu/Botones nuevos/Si3.png" id="12_uks8j"]
+[ext_resource type="Texture2D" uid="uid://kg6dysdctq5b" path="res://Sprites/UI/Buttons/Main menu/Botones nuevos/Si2.png" id="13_dm7th"]
+[ext_resource type="Texture2D" uid="uid://dtj4hy5x4unwm" path="res://Sprites/UI/Buttons/Main menu/Botones nuevos/No1.png" id="14_c8556"]
+[ext_resource type="Texture2D" uid="uid://bhvsj2rt6pv4q" path="res://Sprites/UI/Buttons/Main menu/Botones nuevos/No3.png" id="15_tlayu"]
+[ext_resource type="Texture2D" uid="uid://copugjl1kwtue" path="res://Sprites/UI/Buttons/Main menu/Botones nuevos/No2.png" id="16_m63mc"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dlygv"]
 
@@ -35,13 +25,12 @@ script = ExtResource("1_e8awb")
 layer = 106
 
 [node name="TextureRect" type="TextureRect" parent="CanvasLayer"]
-material = SubResource("ShaderMaterial_7o34l")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = SubResource("GradientTexture2D_nomoh")
+texture = ExtResource("2_dlygv")
 
 [node name="PanelContainer" type="PanelContainer" parent="CanvasLayer"]
 self_modulate = Color(1, 1, 1, 0)
@@ -50,15 +39,26 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -272.0
-offset_top = -288.5
-offset_right = 272.0
-offset_bottom = 288.5
+offset_left = -117.0
+offset_top = -39.0
+offset_right = 100.0
+offset_bottom = 112.0
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_vertical = 4
 
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/PanelContainer"]
+layout_mode = 2
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("11_dlygv")
+theme_override_font_sizes/normal_font_size = 21
+text = "Estas buscando trabajo?"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+
 [node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/PanelContainer"]
+visible = false
 layout_mode = 2
 theme_override_constants/separation = 15
 alignment = 1
@@ -85,28 +85,38 @@ texture_hover = ExtResource("7_3xty2")
 texture_focused = ExtResource("7_7o34l")
 stretch_mode = 5
 
-[node name="TikTok" type="TextureButton" parent="CanvasLayer/PanelContainer/VBoxContainer"]
-visible = false
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/PanelContainer"]
 layout_mode = 2
+theme_override_constants/separation = 15
+alignment = 1
+
+[node name="SI" type="TextureButton" parent="CanvasLayer/PanelContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
 size_flags_vertical = 3
-focus_neighbor_top = NodePath("../SALIR")
-focus_neighbor_bottom = NodePath("../SALIR")
-toggle_mode = true
-action_mode = 0
-texture_normal = ExtResource("9_nomoh")
-texture_pressed = ExtResource("10_dlygv")
+focus_neighbor_left = NodePath("../NO")
+focus_neighbor_right = NodePath("../NO")
+texture_normal = ExtResource("11_o4lt6")
+texture_pressed = ExtResource("12_uks8j")
+texture_hover = ExtResource("13_dm7th")
+stretch_mode = 5
+
+[node name="NO" type="TextureButton" parent="CanvasLayer/PanelContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+focus_neighbor_left = NodePath("../SI")
+focus_neighbor_right = NodePath("../SI")
+texture_normal = ExtResource("14_c8556")
+texture_pressed = ExtResource("15_tlayu")
+texture_hover = ExtResource("16_m63mc")
 stretch_mode = 5
 
 [node name="Panel" type="Panel" parent="CanvasLayer"]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -277.0
-offset_top = -116.0
-offset_right = 277.0
-offset_bottom = 116.0
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_dlygv")
@@ -163,7 +173,22 @@ theme_override_fonts/font = ExtResource("11_dlygv")
 theme_override_font_sizes/font_size = 36
 text = "CONFIRMAR"
 
+[node name="Panel2" type="PanelContainer" parent="CanvasLayer"]
+self_modulate = Color(1, 1, 1, 0)
+offset_left = 81.0
+offset_top = 193.0
+offset_right = 267.0
+offset_bottom = 267.0
+
+[node name="Name" type="RichTextLabel" parent="CanvasLayer/Panel2"]
+layout_mode = 2
+theme_override_colors/default_color = Color(0.241156, 0.241156, 0.241156, 1)
+theme_override_fonts/normal_font = ExtResource("11_dlygv")
+theme_override_font_sizes/normal_font_size = 25
+scroll_active = false
+
 [connection signal="pressed" from="CanvasLayer/PanelContainer/VBoxContainer/JUGAR" to="." method="_on_jugar_pressed"]
 [connection signal="pressed" from="CanvasLayer/PanelContainer/VBoxContainer/SALIR" to="." method="_on_salir_pressed"]
-[connection signal="pressed" from="CanvasLayer/PanelContainer/VBoxContainer/TikTok" to="." method="_on_tik_tok_pressed"]
+[connection signal="pressed" from="CanvasLayer/PanelContainer/HBoxContainer/SI" to="." method="_on_jugar_pressed"]
+[connection signal="pressed" from="CanvasLayer/PanelContainer/HBoxContainer/NO" to="." method="_on_salir_pressed"]
 [connection signal="pressed" from="CanvasLayer/Panel/Button" to="." method="_on_name_button_pressed"]
