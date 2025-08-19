@@ -1,8 +1,8 @@
-[gd_scene load_steps=17 format=3 uid="uid://btpqj5imqac26"]
+[gd_scene load_steps=34 format=3 uid="uid://btpqj5imqac26"]
 
 [ext_resource type="Script" uid="uid://bj5cx3fx1lprh" path="res://Scripts/menu_inicial.gd" id="1_e8awb"]
-[ext_resource type="Texture2D" uid="uid://7uxnkkw4fypa" path="res://Sprites/Menu/MenuUnlinked.png" id="2_dlygv"]
 [ext_resource type="Texture2D" uid="uid://syaj3vgkba4s" path="res://Sprites/UI/Buttons/Main menu/JUGAR1.png" id="2_e8awb"]
+[ext_resource type="Texture2D" uid="uid://g841x6olx07i" path="res://Sprites/Menu/MenuUnlinked1.png" id="2_uks8j"]
 [ext_resource type="Texture2D" uid="uid://d011mkqgsrra1" path="res://Sprites/UI/Buttons/Main menu/JUGAR3.png" id="3_u2tln"]
 [ext_resource type="Texture2D" uid="uid://dj3olegftpwfu" path="res://Sprites/UI/Buttons/Main menu/JUGAR2.png" id="4_3xty2"]
 [ext_resource type="Texture2D" uid="uid://ciuogtdwaqj3g" path="res://Sprites/UI/Buttons/Main menu/SALIR1.png" id="6_3xty2"]
@@ -14,9 +14,133 @@
 [ext_resource type="Texture2D" uid="uid://kg6dysdctq5b" path="res://Sprites/UI/Buttons/Main menu/Botones nuevos/Si2.png" id="13_dm7th"]
 [ext_resource type="Texture2D" uid="uid://dtj4hy5x4unwm" path="res://Sprites/UI/Buttons/Main menu/Botones nuevos/No1.png" id="14_c8556"]
 [ext_resource type="Texture2D" uid="uid://bhvsj2rt6pv4q" path="res://Sprites/UI/Buttons/Main menu/Botones nuevos/No3.png" id="15_tlayu"]
+[ext_resource type="Texture2D" uid="uid://cns2jlhvndn0c" path="res://Sprites/Loading/Unlinked/Unlinked1.png" id="16_dje6v"]
+[ext_resource type="Texture2D" uid="uid://bg4kof6i7ffq3" path="res://Sprites/Menu/MenuUnlinked2.png" id="16_dm7th"]
 [ext_resource type="Texture2D" uid="uid://copugjl1kwtue" path="res://Sprites/UI/Buttons/Main menu/Botones nuevos/No2.png" id="16_m63mc"]
+[ext_resource type="Texture2D" uid="uid://dhvkkykpxwkd" path="res://Sprites/Loading/Unlinked/Unlinked2.png" id="17_vpyfk"]
+[ext_resource type="Texture2D" uid="uid://bnwu30nmm2ach" path="res://Sprites/Loading/Unlinked/Unlinked3.png" id="18_hl20y"]
+[ext_resource type="Texture2D" uid="uid://d343spluxpyu2" path="res://Sprites/Loading/Unlinked/Unlinked4.png" id="19_vo136"]
+[ext_resource type="Texture2D" uid="uid://d1f6dsu18i0i" path="res://Sprites/Loading/Unlinked/Unlinked5.png" id="20_3n5hx"]
+[ext_resource type="Texture2D" uid="uid://cj64idop4exe0" path="res://Sprites/Loading/Unlinked/Unlinked6.png" id="21_qq8hs"]
+[ext_resource type="Texture2D" uid="uid://bpdjk6j31hyve" path="res://Sprites/Loading/Unlinked/Unlinked7.png" id="22_iagjk"]
+[ext_resource type="Texture2D" uid="uid://crxs3lbpw8co8" path="res://Sprites/Loading/Unlinked/Unlinked8.png" id="23_2iu2w"]
+[ext_resource type="Texture2D" uid="uid://bdbhqni4jg6sv" path="res://Sprites/Loading/Unlinked/Unlinked9.png" id="24_p7m7h"]
+[ext_resource type="Texture2D" uid="uid://cbnlrkqvbiltg" path="res://Sprites/Loading/Unlinked/Unlinked10.png" id="25_dm3q0"]
+[ext_resource type="Texture2D" uid="uid://cwewcrbfj1mfw" path="res://Sprites/Loading/Unlinked/Unlinked11.png" id="26_hxoo7"]
+[ext_resource type="Texture2D" uid="uid://cg7fag55pwqmo" path="res://Sprites/Loading/Unlinked/Unlinked12.png" id="27_7kdus"]
+[ext_resource type="Texture2D" uid="uid://bh6njwdjasxj4" path="res://Sprites/Loading/Unlinked/Unlinked13.png" id="28_unxol"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dlygv"]
+
+[sub_resource type="Animation" id="Animation_c8556"]
+resource_name = "Start"
+length = 2.5
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PanelContainer:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("TextureRect:texture")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.6, 2.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("16_dje6v"), ExtResource("17_vpyfk"), ExtResource("18_hl20y"), ExtResource("19_vo136"), ExtResource("20_3n5hx"), ExtResource("21_qq8hs"), ExtResource("22_iagjk"), ExtResource("23_2iu2w"), ExtResource("24_p7m7h"), ExtResource("25_dm3q0"), ExtResource("26_hxoo7"), ExtResource("27_7kdus"), ExtResource("28_unxol"), ExtResource("2_uks8j"), ExtResource("16_dm7th")]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Panel:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Panel2:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+
+[sub_resource type="Animation" id="Animation_tlayu"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PanelContainer:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("TextureRect:texture")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_uks8j")]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Panel:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Panel2:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_m63mc"]
+_data = {
+&"RESET": SubResource("Animation_tlayu"),
+&"Start": SubResource("Animation_c8556")
+}
 
 [node name="Menu inicial" type="Node2D"]
 script = ExtResource("1_e8awb")
@@ -30,9 +154,10 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("2_dlygv")
+texture = ExtResource("2_uks8j")
 
 [node name="PanelContainer" type="PanelContainer" parent="CanvasLayer"]
+visible = false
 self_modulate = Color(1, 1, 1, 0)
 anchors_preset = 8
 anchor_left = 0.5
@@ -113,7 +238,6 @@ texture_hover = ExtResource("16_m63mc")
 stretch_mode = 5
 
 [node name="Panel" type="Panel" parent="CanvasLayer"]
-visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -184,11 +308,20 @@ offset_bottom = 267.0
 layout_mode = 2
 theme_override_colors/default_color = Color(0.241156, 0.241156, 0.241156, 1)
 theme_override_fonts/normal_font = ExtResource("11_dlygv")
-theme_override_font_sizes/normal_font_size = 25
+theme_override_font_sizes/normal_font_size = 20
 scroll_active = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer"]
+libraries = {
+&"": SubResource("AnimationLibrary_m63mc")
+}
 
 [connection signal="pressed" from="CanvasLayer/PanelContainer/VBoxContainer/JUGAR" to="." method="_on_jugar_pressed"]
 [connection signal="pressed" from="CanvasLayer/PanelContainer/VBoxContainer/SALIR" to="." method="_on_salir_pressed"]
+[connection signal="mouse_entered" from="CanvasLayer/PanelContainer/HBoxContainer/SI" to="." method="_on_si_mouse_entered"]
+[connection signal="mouse_exited" from="CanvasLayer/PanelContainer/HBoxContainer/SI" to="." method="_on_si_mouse_exited"]
 [connection signal="pressed" from="CanvasLayer/PanelContainer/HBoxContainer/SI" to="." method="_on_jugar_pressed"]
+[connection signal="mouse_entered" from="CanvasLayer/PanelContainer/HBoxContainer/NO" to="." method="_on_si_mouse_entered"]
+[connection signal="mouse_exited" from="CanvasLayer/PanelContainer/HBoxContainer/NO" to="." method="_on_si_mouse_exited"]
 [connection signal="pressed" from="CanvasLayer/PanelContainer/HBoxContainer/NO" to="." method="_on_salir_pressed"]
 [connection signal="pressed" from="CanvasLayer/Panel/Button" to="." method="_on_name_button_pressed"]

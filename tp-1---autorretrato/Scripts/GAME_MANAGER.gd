@@ -16,6 +16,12 @@ var NPC_ICON = preload("res://Sprites/NPCs/NPC 1 Icon.png")
 
 const REGISTRO = preload("res://Scenes/Registro.tscn")
 
+##       MOUSE
+const BLANK = preload("res://Sprites/Mouse/Blank.png")
+const MOUSE = preload("res://Sprites/Mouse/Mouse.png")
+
+
+
 var ICONS := {
 	"player": PLAYER_ICON,
 	"recruiter": RECRUITER_ICON,
@@ -65,3 +71,9 @@ func _init_registro():
 		Reg = REGISTRO.instantiate()
 		get_tree().root.add_child(Reg)
 		Reg.hide()
+
+func toggle_mouse(state : bool = true):
+	if state:
+		Input.set_custom_mouse_cursor(MOUSE)
+	else:
+		Input.set_custom_mouse_cursor(BLANK)
